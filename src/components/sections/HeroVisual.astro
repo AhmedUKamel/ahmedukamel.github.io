@@ -79,6 +79,9 @@
     .label text {
       fill: var(--color-text-muted);
       font-family: var(--font-mono);
+
+      /* SVG user units, not CSS px: scales with the viewBox. */
+      /* stylelint-disable-next-line declaration-property-value-disallowed-list */
       font-size: 12px;
       text-anchor: middle;
     }

@@ -167,8 +167,14 @@ const socials = await getCollection('socials');
       font-weight: var(--weight-bold);
     }
 
+    /* Visually hidden, not display:none: the brand link needs its accessible name at every width. */
     .name {
-      display: none;
+      position: absolute;
+      overflow: hidden;
+      inline-size: 1px;
+      block-size: 1px;
+      clip-path: inset(50%);
+      white-space: nowrap;
     }
 
     .nav,
@@ -179,7 +185,11 @@ const socials = await getCollection('socials');
 
     @media (min-width: 40rem) {
       .name {
-        display: inline;
+        position: static;
+        overflow: visible;
+        inline-size: auto;
+        block-size: auto;
+        clip-path: none;
       }
     }
 

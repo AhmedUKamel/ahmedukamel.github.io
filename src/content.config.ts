@@ -1,8 +1,7 @@
 import { defineCollection, reference } from 'astro:content';
 import { z } from 'astro/zod';
 import { file, glob } from 'astro/loaders';
-
-const yearMonth = z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/, 'Use YYYY-MM');
+import { yearMonth } from './lib/year-month';
 
 const experience = defineCollection({
   loader: file('src/data/experience.json'),

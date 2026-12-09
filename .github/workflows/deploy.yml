@@ -20,6 +20,9 @@ jobs:
     env:
       # Repo → Settings → Variables → Actions. Public-safe Web3Forms access key.
       PUBLIC_WEB3FORMS_KEY: ${{ vars.PUBLIC_WEB3FORMS_KEY }}
+      # Cloudflare Web Analytics; only loads in production builds when the token variable is set.
+      PUBLIC_ANALYTICS: 'true'
+      PUBLIC_CF_ANALYTICS_TOKEN: ${{ vars.PUBLIC_CF_ANALYTICS_TOKEN }}
     steps:
       - uses: actions/checkout@v4
       - uses: withastro/action@v3

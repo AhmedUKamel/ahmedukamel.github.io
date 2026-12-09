@@ -19,11 +19,14 @@ Thumbs.db
 *.temp
 
 # Environment variables
-.env
-.env.local
-.env.production
+.env*
 
 # Build output
 node_modules/
 dist/
 .astro/
+
+# Test and CI output
+test-results/
+playwright-report/
+.lighthouseci/

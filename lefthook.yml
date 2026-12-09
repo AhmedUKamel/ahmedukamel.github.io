@@ -1,0 +1,9 @@
+pre-commit:
+  parallel: true
+  commands:
+    prettier:
+      glob: '*.{astro,ts,js,mjs,css,md,mdx,json,yml,yaml}'
+      run: pnpm exec prettier --check {staged_files}
+    stylelint:
+      glob: 'src/**/*.{css,astro}'
+      run: pnpm exec stylelint {staged_files}

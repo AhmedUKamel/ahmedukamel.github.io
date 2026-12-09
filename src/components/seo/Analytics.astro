@@ -1,0 +1,16 @@
+---
+// Cloudflare Web Analytics: cookieless, no banner needed. Off unless explicitly enabled, so local
+// builds, CI and Lighthouse runs never load it. Set both in the deploy environment:
+//   PUBLIC_ANALYTICS=true   PUBLIC_CF_ANALYTICS_TOKEN=<site token>
+const token = import.meta.env.PUBLIC_CF_ANALYTICS_TOKEN as string | undefined;
+const enabled = import.meta.env.PUBLIC_ANALYTICS === 'true' && Boolean(token);
+---
+
+{enabled && (
+  <script
+    is:inline
+    defer
+    src="https://static.cloudflareinsights.com/beacon.min.js"
+    data-cf-beacon={JSON.stringify({ token })}
+  />
+)}
