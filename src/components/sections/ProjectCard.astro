@@ -47,7 +47,9 @@ const extra = data.stack.length - tags.length;
     <div class="body">
       <p class="meta">
         <span>{data.categories.join(' · ')}</span>
-        <span class="tabular">{formatYears(data.period.start, data.period.end)}</span>
+        <time class="tabular" datetime={data.period.start}>
+          {formatYears(data.period.start, data.period.end)}
+        </time>
       </p>
       <h3>
         <a

@@ -18,7 +18,7 @@ const description = clip(
 
 <BaseLayout description={description} type="profile">
   <JsonLd slot="head" data={await homeGraph()} />
-  <main id="main">
+  <main id="main" tabindex="-1">
     <Hero />
     <SelectedWork />
     <Experience />

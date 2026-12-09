@@ -34,7 +34,8 @@ function apply(mode: Mode) {
 
 function render(btn: HTMLElement) {
   const mode = current();
-  btn.setAttribute('aria-label', `Theme: ${LABEL[mode]}. Activate to change.`);
+  const next = ORDER[(ORDER.indexOf(mode) + 1) % ORDER.length];
+  btn.setAttribute('aria-label', `Theme: ${LABEL[mode]} (click to switch to ${LABEL[next]})`);
   btn.dataset.mode = mode;
 }
 

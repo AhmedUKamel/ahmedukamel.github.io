@@ -39,7 +39,7 @@ const external = [
   modifiedTime={`${data.period.end ?? data.period.start}-01`}
 >
   <JsonLd slot="head" data={caseStudyGraph(project)} />
-  <main id="main" class="case">
+  <main id="main" tabindex="-1" class="case">
     <article class="container container--narrow">
       <p class="back">
         <a href="/#projects">← Back to work</a>
@@ -47,8 +47,11 @@ const external = [
 
       <header class="head">
         <p class="meta mono tabular">
-          {data.categories.join(' · ')} · {formatYears(data.period.start, data.period.end)} ·{' '}
-          {data.context} · {data.role}
+          {data.categories.join(' · ')} ·{' '}
+          <time datetime={data.period.start}>
+            {formatYears(data.period.start, data.period.end)}
+          </time>{' '}
+          · {data.context} · {data.role}
         </p>
         <h1 style={`view-transition-name: project-title-${project.id}`}>{data.title}</h1>
         <p class="lead">{data.tagline}</p>

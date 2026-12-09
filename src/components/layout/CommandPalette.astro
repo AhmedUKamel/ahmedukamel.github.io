@@ -73,6 +73,11 @@ const commands = [
   const isMac = /Mac|iPhone|iPad/.test(navigator.userAgent);
   document.querySelectorAll('[data-cmdk-hint]').forEach((el) => {
     el.textContent = isMac ? '⌘ K' : 'Ctrl K';
+    // Keep the accessible name in step with the visible shortcut (WCAG 2.5.3).
+    el.closest('[data-cmdk-open]')?.setAttribute(
+      'aria-label',
+      `Open command palette ${el.textContent}`,
+    );
   });
 
   // Keystrokes typed while the module is still loading are replayed into the input.
@@ -174,7 +179,15 @@ const commands = [
       padding-block: var(--space-4);
       border: 0;
       background: transparent;
+    }
+
+    .cmdk-search input:focus-visible {
       outline: none;
+    }
+
+    .cmdk-search:focus-within {
+      outline: 2px solid var(--color-accent);
+      outline-offset: -2px;
     }
 
     #cmdk-list {

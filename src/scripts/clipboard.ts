@@ -1,6 +1,6 @@
 /** Announce a message to assistive tech via the shared live region in BaseLayout. */
 export function announce(message: string) {
-  const region = document.getElementById('live-region');
+  const region = document.getElementById('announcer');
   if (!region) return;
   region.textContent = '';
   // Re-set on the next frame so repeated identical messages are announced again.
