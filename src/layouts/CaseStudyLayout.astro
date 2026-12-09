@@ -41,7 +41,7 @@ const external = [
           {data.categories.join(' · ')} · {formatYears(data.period.start, data.period.end)} ·{' '}
           {data.context} · {data.role}
         </p>
-        <h1>{data.title}</h1>
+        <h1 style={`view-transition-name: project-title-${project.id}`}>{data.title}</h1>
         <p class="lead">{data.tagline}</p>
         {external.length > 0 && (
           <div class="cluster">
@@ -73,6 +73,7 @@ const external = [
           widths={[480, 800, 1200, 1600]}
           sizes="(min-width: 46rem) 46rem, 100vw"
           class="cover"
+          style={`view-transition-name: project-cover-${project.id}`}
           loading="eager"
           fetchpriority="high"
         />
