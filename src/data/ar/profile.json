@@ -1,15 +1,15 @@
 {
-  "_notice": "Machine-generated Arabic translation of the English data in ../ (generated 2026-12-09). The English source data is itself out of date and will be updated later; regenerate / review this file after that update. English remains the source of truth.",
+  "_notice": "Machine-generated Arabic translation of the English data in ../ (regenerated 2026-12-09 after the English data update). Not yet reviewed by a human translator. English remains the source of truth.",
   "name": "أحمد كامل",
   "role": "مهندس برمجيات أول",
-  "headline": "بناء أنظمة موزعة قابلة للتوسع وبنية تحتية سحابية",
+  "headline": "أصمّم أنظمة خلفية موزّعة ومنصات سحابية، وأقود الفرق التي تبنيها",
   "location": "القاهرة، مصر",
   "availability": {
     "open": true,
     "label": "متاح لفرص الواجهة الخلفية بمستوى أول"
   },
   "about": [
-    "مهندس برمجيات أول متخصص في معمارية الخدمات المصغّرة والمنصات السحابية والأنظمة الموزعة. لديّ خبرة في قيادة التحولات التقنية وبناء حلول SaaS قابلة للتوسع باستخدام تقنيات حديثة.",
-    "بأساس متين في علوم الحاسب وخبرة عملية في قيادة عمليات الترحيل المعماري وبناء منصات الاستضافة السحابية، أحرص على تقديم حلول عالية الجودة وقابلة للتوسع تحقق قيمة حقيقية للأعمال."
+    "مهندس واجهة خلفية أول وقائد تقني. أصمّم وأبني منصات سحابية متعددة المستأجرين باستخدام TypeScript وNestJS: خدمات مصغّرة موحّدة عبر GraphQL Federation تتواصل عبر gRPC وKafka، مبنية على Clean Architecture وDDD وCQRS، وتعتمد على PostgreSQL وClickHouse وRedis.",
+    "في SkyGate Cloud بنيتُ منصة الاستضافة من الصفر، ثم قدتُ انتقالها من نظام متجانس (Monolith) إلى 12 خدمة مصغّرة والحزم المشتركة التي تقوم عليها. أقود ثلاثة فرق، فريقًا لكل من SkyGate Cloud وSmartCEM وCemTrix: أكتب التصاميم والخطط المرحلية، وأراجع الشيفرة، وأضع المعايير، وأدير توظيف مهندسي الواجهة الخلفية."
   ]
 }

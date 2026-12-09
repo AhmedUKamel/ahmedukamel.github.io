@@ -2,6 +2,20 @@
 updated: 2026-12-09
 ---
 
+## At work
+
+- Leading SkyGate Cloud's move to microservices: the last services are in progress, and the
+  GraphQL gateway is next. It moves to Hive Gateway with strict parity first, so federated
+  subscriptions can follow.
+- Making every service safe to call twice, with one idempotency plan across gRPC, Kafka, BullMQ and
+  cron jobs.
+- Building **code-reviewer**, an AI merge-request reviewer for self-hosted GitLab. It runs in Docker:
+  GitLab webhooks queue each merge request, a separate Claude Code session reviews each one, and the
+  findings come back as inline comments, with a protected status page. The design and a seven-phase
+  plan are done, and the plan is split so agents can build four phases in parallel without touching
+  the same files. The first phase is starting.
+- Continuing SmartCEM, the corporate training platform, including its AI learning features.
+
 ## Focus
 
 - Open to senior backend roles: distributed systems, cloud infrastructure and SaaS platforms.

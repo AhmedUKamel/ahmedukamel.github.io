@@ -1,0 +1,50 @@
+---
+title: 'SmartCEM'
+tagline: 'A multi-tenant corporate training platform with gated course modules and video progress tracking'
+role: 'Tech lead and backend engineer'
+period:
+  start: '2026-07'
+context: Employment
+company: skygate-senior
+featured: true
+order: 15
+stack:
+  - 'TypeScript'
+  - 'NestJS'
+  - 'Fastify'
+  - 'GraphQL (Mercurius)'
+  - 'TypeORM'
+  - 'PostgreSQL'
+  - 'BullMQ'
+  - 'MinIO'
+  - 'CASL'
+categories:
+  - backend
+  - api
+  - saas
+---
+
+## Context
+
+SmartCEM is a learning platform that companies use to train their employees. Each company is a
+tenant with its own departments, courses and people. I built the backend from its initial setup.
+
+## What I built
+
+- **Courses.** Four-level course delivery, lessons as video, PDF or text, quizzes, and video
+  progress tracking. Transcripts are validated and accepted only as SubRip or WebVTT.
+- **Prerequisites.** Course modules form a prerequisite graph: a module opens only when the
+  modules it depends on are complete.
+- **Departments.** Courses are assigned to departments, and employees get them through their
+  department.
+- **Tenant isolation.** A `UserAccessScope` pattern scopes every query to the caller's tenant and
+  role, with CASL for authorisation and argon2 for passwords.
+- **Transactions.** A Unit-of-Work port in the domain layer decides where a transaction starts
+  and ends, separate from how the database runs it.
+
+## AI learning
+
+I wrote the specification for the platform's AI features: which providers may be used, token
+budgets per tenant and role, and an AI Companion that answers questions grounded in the lesson.
+The Companion keeps no chat state, summarises large lessons with map-reduce instead of embeddings,
+and streams its answers over GraphQL subscriptions. The specification closes ten design decisions.

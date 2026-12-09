@@ -1,28 +1,100 @@
 ---
-title: 'Cloud Hosting Platform'
-tagline: 'Greenfield cloud hosting platform with VPS and Kubernetes provisioning, comprehensive networking (DNS, firewall, VPN), u'
-role: 'Backend engineer'
+title: 'SkyGate Cloud'
+tagline: 'A public cloud platform built from scratch, then moved from a monolith to 12 GraphQL-federated microservices'
+impact: 'VPS in 30 s and Kubernetes clusters in 100 s: over 70% faster'
+role: 'Backend engineer, then tech lead'
 period:
   start: '2024-10'
-  end: '2025-12'
 context: Employment
-company: skygate-mid
+company: skygate-senior
 featured: true
 order: 10
 logo: '../../assets/logos/skygate-logo.png'
 stack:
   - 'TypeScript'
   - 'NestJS'
+  - 'Express.js'
+  - 'GraphQL Federation'
+  - 'gRPC'
+  - 'Kafka'
+  - 'PostgreSQL'
+  - 'YugabyteDB'
+  - 'ClickHouse'
+  - 'Redis'
   - 'Docker'
   - 'Kubernetes'
-  - 'KVM/QEMU'
-  - 'PostgreSQL'
-  - 'MongoDB'
-  - 'Redis'
-  - 'n8n'
+  - 'Proxmox'
 categories:
   - backend
   - infra
+  - saas
+  - api
+metrics:
+  - { value: '30 s', label: 'VPS provisioning' }
+  - { value: '100 s', label: 'Kubernetes cluster provisioning' }
+  - { value: '12', label: 'microservices' }
+  - { value: '4', label: 'shared platform packages' }
 ---
 
-Greenfield cloud hosting platform with VPS and Kubernetes provisioning, comprehensive networking (DNS, firewall, VPN), unified Block/Object storage management, subscription lifecycle management, and automated billing system with audit logging.
+## Context
+
+SkyGate Cloud is a public cloud (IaaS) product: virtual machines, networks, block and object
+storage, managed Kubernetes, subscriptions and billing. I joined at the greenfield stage and have
+worked on it since, first as an engineer on the original platform and now as tech lead of its
+move to microservices.
+
+## The platform
+
+- **Provisioning.** VPS and Kubernetes clusters on Proxmox, with a standard error-handling and
+  automatic rollback framework so a failed provisioning attempt leaves nothing behind. Provisioning
+  went from minutes to **30 s for a VPS and 100 s for a cluster**, more than 70% faster.
+- **Networking.** DNS management, firewall rule orchestration, IP address management, security
+  groups and isolated VPNs for traffic between servers.
+- **Storage.** One management layer over block and object storage: disks, backups and
+  object-storage shares.
+- **Business logic.** Subscription lifecycles, automated billing, user wallets and granular audit
+  logging, with an admin operations center for resource allocation, user governance, finance and
+  real-time telemetry.
+
+## From a monolith to microservices
+
+The first version was two Express + TypeScript monoliths (user and admin APIs). I now lead their
+decomposition into **12 NestJS services** (networking, compute, machines, authentication, gateway,
+search, audit, notifications, object storage, organization, registry and billing) behind a GraphQL
+federation gateway. Services talk over gRPC and Kafka with Confluent Schema Registry, and each one
+splits into user, admin, RPC, schedule and consumer apps. Both monoliths kept running until cutover.
+
+Underneath sit four shared packages that every service consumes, so cross-cutting behaviour changes
+in one place:
+
+- `@skygatecloud/environment`: validated configuration for every app (Kafka, ClickHouse, logging).
+- `@skygatecloud/persistence`: the TypeORM base, a single transactional outbox and migration guards.
+- `@skygatecloud/common`: caller decorators for every transport and the shared gateway context.
+- `@skygatecloud/exceptions`: one exception contract, with i18n.
+
+## Standards across all services
+
+Platform-wide changes go through every repository in one pass: Node 22, ESLint/Prettier and Husky
+hooks, ECS-JSON structured logging, OpenTelemetry trace propagation, a unified ClickHouse
+configuration, free-text search, and create-only baseline migrations so a deploy **fails fast**
+when a migration does not apply. An ESLint layer-boundary rule enforces Clean Architecture; its first
+run fixed 27 violations in the machines service.
+
+## Key decisions
+
+- **No retries on unsafe writes.** Before adding retries to inter-service gRPC I classified all 25
+  RPCs (9 reads, 6 idempotent writes, 10 unsafe). Deadlines apply to all of them; retries only to the
+  15 safe ones, configured through gRPC service config with no new dependency and no circuit breaker
+  at current volume.
+- **Poll now, move to subscriptions once.** Live data is served as polled queries until the gateway
+  supports federated subscriptions, then every endpoint migrates in one pass instead of adding
+  one-off subscriptions per feature.
+- **One DataLoader design for the platform**, not separate loaders in each service.
+- **Plain files for shared config.** A first draft of the shared config packages copied a full
+  library toolchain; I rejected it because the packages only hold configuration.
+
+## Results
+
+About 2,000 commits of mine across the monoliths, the services and the shared packages. The result
+is a codebase with one structure and one set of rules in every service, and deployments that stop
+rather than half-apply.

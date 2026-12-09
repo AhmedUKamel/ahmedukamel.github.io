@@ -1,5 +1,5 @@
 {
-  "_notice": "Machine-generated Arabic translation of the English data in ../ (generated 2026-12-09). The English source data is itself out of date and will be updated later; regenerate / review this file after that update. English remains the source of truth.",
+  "_notice": "Machine-generated Arabic translation of the English data in ../ (regenerated 2026-12-09 after the English data update). Not yet reviewed by a human translator. English remains the source of truth.",
   "entries": {
     "programming-languages": {
       "label": "لغات البرمجة"
@@ -10,32 +10,48 @@
     "java-spring": {
       "label": "Java وSpring"
     },
+    "architecture-design": {
+      "label": "المعمارية والتصميم",
+      "items": {
+        "Microservices": "الخدمات المصغّرة",
+        "Domain-Driven Design (DDD)": "التصميم الموجّه بالمجال (DDD)",
+        "Event-Driven Architecture (EDA)": "المعمارية الموجّهة بالأحداث (EDA)",
+        "SaaS Multi-Tenancy": "تعدد المستأجرين في SaaS",
+        "Outbox/Inbox Pattern": "نمط Outbox/Inbox",
+        "SOLID & Design Patterns": "مبادئ SOLID وأنماط التصميم"
+      }
+    },
+    "apis-messaging": {
+      "label": "الواجهات البرمجية والمراسلة"
+    },
     "databases-streaming": {
-      "label": "قواعد البيانات وتدفق البيانات"
+      "label": "قواعد البيانات والتخزين"
     },
     "cloud-infrastructure": {
-      "label": "السحابة والبنية التحتية"
-    },
-    "architecture-design": {
-      "label": "العمارة والتصميم",
+      "label": "السحابة والبنية التحتية",
       "items": {
-        "SaaS Multi-Tenancy": "تعدد المستأجرين في SaaS"
+        "Proxmox/KVM Virtualization": "المحاكاة الافتراضية (Proxmox/KVM)",
+        "Structured Logging (ECS, Pino)": "السجلات المهيكلة (ECS وPino)",
+        "n8n Automation": "الأتمتة باستخدام n8n"
       }
     },
     "networking-security": {
       "label": "الشبكات والأمان",
       "items": {
-        "DNS Management": "إدارة DNS",
-        "Firewall/VPN Configuration": "إعداد جدار الحماية وVPN"
+        "Firewall/VPN Configuration": "إعداد جدار الحماية وVPN",
+        "CSRF & Session Security": "حماية CSRF وأمان الجلسات",
+        "Security Auditing": "التدقيق الأمني"
       }
     },
     "tools-leadership": {
       "label": "الأدوات والقيادة",
       "items": {
         "Team Leadership": "قيادة الفرق",
+        "Architecture & Code Review": "مراجعة المعمارية والشيفرة",
         "Technical Mentoring": "الإرشاد التقني",
+        "Technical Hiring": "التوظيف التقني",
         "Strategic Roadmap Planning": "تخطيط خارطة الطريق الاستراتيجية",
-        "n8n Automation": "الأتمتة باستخدام n8n"
+        "AI-assisted Engineering (Claude Code)": "الهندسة بمساعدة الذكاء الاصطناعي (Claude Code)"
       }
     }
   }

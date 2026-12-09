@@ -4,26 +4,11 @@
     "label": "Programming Languages",
     "order": 1,
     "items": [
-      {
-        "name": "JavaScript",
-        "primary": true
-      },
-      {
-        "name": "TypeScript",
-        "primary": true
-      },
-      {
-        "name": "Java",
-        "primary": true
-      },
-      {
-        "name": "SQL",
-        "primary": false
-      },
-      {
-        "name": "Bash/Shell",
-        "primary": false
-      }
+      { "name": "TypeScript", "primary": true },
+      { "name": "JavaScript", "primary": true },
+      { "name": "Java", "primary": true },
+      { "name": "SQL", "primary": true },
+      { "name": "Bash/Shell", "primary": false }
     ]
   },
   {
@@ -31,18 +16,13 @@
     "label": "Node.js Ecosystem",
     "order": 2,
     "items": [
-      {
-        "name": "NestJS",
-        "primary": true
-      },
-      {
-        "name": "Express.js",
-        "primary": true
-      },
-      {
-        "name": "Fastify",
-        "primary": true
-      }
+      { "name": "NestJS", "primary": true },
+      { "name": "Fastify", "primary": true },
+      { "name": "Express.js", "primary": true },
+      { "name": "TypeORM", "primary": false },
+      { "name": "BullMQ", "primary": false },
+      { "name": "Jest", "primary": false },
+      { "name": "pnpm/npm", "primary": false }
     ]
   },
   {
@@ -50,189 +30,105 @@
     "label": "Java & Spring",
     "order": 3,
     "items": [
-      {
-        "name": "Spring Boot",
-        "primary": true
-      },
-      {
-        "name": "Spring Security",
-        "primary": true
-      },
-      {
-        "name": "Spring Data JPA",
-        "primary": true
-      },
-      {
-        "name": "Hibernate",
-        "primary": false
-      }
-    ]
-  },
-  {
-    "id": "databases-streaming",
-    "label": "Databases & Streaming",
-    "order": 4,
-    "items": [
-      {
-        "name": "MySQL",
-        "primary": true
-      },
-      {
-        "name": "PostgreSQL",
-        "primary": true
-      },
-      {
-        "name": "MongoDB",
-        "primary": true
-      },
-      {
-        "name": "Elasticsearch",
-        "primary": false
-      },
-      {
-        "name": "Redis",
-        "primary": false
-      },
-      {
-        "name": "Apache Kafka",
-        "primary": false
-      }
-    ]
-  },
-  {
-    "id": "cloud-infrastructure",
-    "label": "Cloud & Infrastructure",
-    "order": 5,
-    "items": [
-      {
-        "name": "Docker",
-        "primary": true
-      },
-      {
-        "name": "Kubernetes",
-        "primary": true
-      },
-      {
-        "name": "Linux",
-        "primary": true
-      },
-      {
-        "name": "KVM/QEMU",
-        "primary": false
-      }
+      { "name": "Spring Boot", "primary": true },
+      { "name": "Spring Security", "primary": true },
+      { "name": "Spring Data JPA", "primary": true },
+      { "name": "Hibernate", "primary": false },
+      { "name": "Spring MVC", "primary": false },
+      { "name": "Thymeleaf", "primary": false },
+      { "name": "Maven", "primary": false }
     ]
   },
   {
     "id": "architecture-design",
     "label": "Architecture & Design",
+    "order": 4,
+    "items": [
+      { "name": "Microservices", "primary": true },
+      { "name": "Clean Architecture", "primary": true },
+      { "name": "Domain-Driven Design (DDD)", "primary": true },
+      { "name": "CQRS", "primary": true },
+      { "name": "Event-Driven Architecture (EDA)", "primary": true },
+      { "name": "SaaS Multi-Tenancy", "primary": true },
+      { "name": "Hexagonal Architecture", "primary": false },
+      { "name": "Outbox/Inbox Pattern", "primary": false },
+      { "name": "SOLID & Design Patterns", "primary": false }
+    ]
+  },
+  {
+    "id": "apis-messaging",
+    "label": "APIs & Messaging",
+    "order": 5,
+    "items": [
+      { "name": "GraphQL (Apollo Federation, Mercurius)", "primary": true },
+      { "name": "gRPC", "primary": true },
+      { "name": "Apache Kafka", "primary": true },
+      { "name": "RESTful APIs", "primary": true },
+      { "name": "Avro & Schema Registry", "primary": false },
+      { "name": "WebSockets", "primary": false },
+      { "name": "Webhooks", "primary": false },
+      { "name": "LiveKit", "primary": false },
+      { "name": "Shopify API", "primary": false }
+    ]
+  },
+  {
+    "id": "databases-streaming",
+    "label": "Databases & Storage",
     "order": 6,
     "items": [
-      {
-        "name": "Microservices",
-        "primary": true
-      },
-      {
-        "name": "SaaS Multi-Tenancy",
-        "primary": true
-      },
-      {
-        "name": "Event-Driven Design (EDD)",
-        "primary": true
-      },
-      {
-        "name": "Domain-Driven Design (DDD)",
-        "primary": false
-      },
-      {
-        "name": "CQRS",
-        "primary": false
-      },
-      {
-        "name": "Hexagonal Architecture",
-        "primary": false
-      },
-      {
-        "name": "Clean Architecture",
-        "primary": false
-      }
+      { "name": "PostgreSQL", "primary": true },
+      { "name": "ClickHouse", "primary": true },
+      { "name": "Redis", "primary": true },
+      { "name": "MySQL", "primary": true },
+      { "name": "YugabyteDB", "primary": false },
+      { "name": "MongoDB", "primary": false },
+      { "name": "Elasticsearch", "primary": false },
+      { "name": "SQLite", "primary": false },
+      { "name": "MinIO/S3", "primary": false }
+    ]
+  },
+  {
+    "id": "cloud-infrastructure",
+    "label": "Cloud & Infrastructure",
+    "order": 7,
+    "items": [
+      { "name": "Docker", "primary": true },
+      { "name": "Kubernetes", "primary": true },
+      { "name": "Linux", "primary": true },
+      { "name": "Proxmox/KVM Virtualization", "primary": false },
+      { "name": "GitLab CI/CD", "primary": false },
+      { "name": "OpenTelemetry", "primary": false },
+      { "name": "Structured Logging (ECS, Pino)", "primary": false },
+      { "name": "n8n Automation", "primary": false }
     ]
   },
   {
     "id": "networking-security",
     "label": "Networking & Security",
-    "order": 7,
+    "order": 8,
     "items": [
-      {
-        "name": "gRPC",
-        "primary": true
-      },
-      {
-        "name": "GraphQL",
-        "primary": true
-      },
-      {
-        "name": "RESTful APIs",
-        "primary": true
-      },
-      {
-        "name": "OAuth 2.0",
-        "primary": false
-      },
-      {
-        "name": "SSL/TLS",
-        "primary": false
-      },
-      {
-        "name": "DNS Management",
-        "primary": false
-      },
-      {
-        "name": "Firewall/VPN Configuration",
-        "primary": false
-      },
-      {
-        "name": "WebSockets",
-        "primary": false
-      }
+      { "name": "OAuth 2.0", "primary": true },
+      { "name": "RBAC & CASL", "primary": true },
+      { "name": "PowerDNS", "primary": false },
+      { "name": "Firewall/VPN Configuration", "primary": false },
+      { "name": "CSRF & Session Security", "primary": false },
+      { "name": "Security Auditing", "primary": false }
     ]
   },
   {
     "id": "tools-leadership",
     "label": "Tools & Leadership",
-    "order": 8,
+    "order": 9,
     "items": [
-      {
-        "name": "Git",
-        "primary": true
-      },
-      {
-        "name": "GitHub/GitLab",
-        "primary": true
-      },
-      {
-        "name": "Team Leadership",
-        "primary": true
-      },
-      {
-        "name": "Technical Mentoring",
-        "primary": false
-      },
-      {
-        "name": "Agile/Scrum",
-        "primary": false
-      },
-      {
-        "name": "Strategic Roadmap Planning",
-        "primary": false
-      },
-      {
-        "name": "CI/CD",
-        "primary": false
-      },
-      {
-        "name": "n8n Automation",
-        "primary": false
-      }
+      { "name": "Git", "primary": true },
+      { "name": "GitHub/GitLab", "primary": true },
+      { "name": "Team Leadership", "primary": true },
+      { "name": "Architecture & Code Review", "primary": true },
+      { "name": "Technical Mentoring", "primary": false },
+      { "name": "Technical Hiring", "primary": false },
+      { "name": "Strategic Roadmap Planning", "primary": false },
+      { "name": "Agile", "primary": false },
+      { "name": "AI-assisted Engineering (Claude Code)", "primary": false }
     ]
   }
 ]

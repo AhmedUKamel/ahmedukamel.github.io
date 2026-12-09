@@ -1,7 +1,7 @@
 {
   "name": "Ahmed Kamel",
   "role": "Senior Software Engineer",
-  "headline": "Building scalable distributed systems and cloud infrastructure",
+  "headline": "Designing distributed backends and cloud platforms, and leading the teams that build them",
   "location": "Cairo, Egypt",
   "timezone": "Africa/Cairo",
   "availability": {
@@ -11,19 +11,28 @@
   "email": "dev.ahmedkamel@gmail.com",
   "resume": "/resume/Ahmed-Kamel-Resume.pdf",
   "about": [
-    "Senior Software Engineer specializing in microservices architecture, cloud platforms, and distributed systems. Experienced in leading technical transformations and building scalable SaaS solutions with modern technologies.",
-    "With a strong foundation in computer science and hands-on experience leading architectural migrations and building cloud hosting platforms, I'm dedicated to delivering high-quality, scalable solutions that drive business value."
+    "Senior backend engineer and tech lead. I design and build multi-tenant cloud platforms in TypeScript and NestJS: GraphQL-federated microservices over gRPC and Kafka, built on Clean Architecture, DDD and CQRS, with PostgreSQL, ClickHouse and Redis underneath.",
+    "At SkyGate Cloud I built the hosting platform from a greenfield start, then led its move from a monolith to 12 microservices and the shared packages they run on. I lead three teams, one each for SkyGate Cloud, SmartCEM and CemTrix: I write the designs and phased plans, review the code, set the standards and run backend hiring."
   ],
   "keywords": [
     "Senior Software Engineer",
+    "Tech Lead",
+    "Backend Engineer",
     "Node.js",
-    "Java",
-    "Microservices",
-    "Cloud Architecture",
-    "Kubernetes",
+    "TypeScript",
     "NestJS",
-    "Spring Boot",
+    "Microservices",
+    "GraphQL Federation",
+    "gRPC",
+    "Kafka",
+    "Domain-Driven Design",
+    "CQRS",
+    "Cloud Platforms",
+    "Kubernetes",
     "PostgreSQL",
+    "ClickHouse",
+    "Java",
+    "Spring Boot",
     "Distributed Systems",
     "SaaS"
   ]

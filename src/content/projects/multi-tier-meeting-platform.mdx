@@ -1,10 +1,10 @@
 ---
-title: 'Multi-tier Meeting Platform'
-tagline: 'Secure meeting platform with tailored performance modes, robust session management, encrypted recording with granular sh'
+title: 'Meet'
+tagline: 'A multi-tier video meeting platform with performance modes, encrypted recording and domain-based access'
 role: 'Backend engineer'
 period:
-  start: '2024-10'
-  end: '2025-12'
+  start: '2025-10'
+  end: '2026-10'
 context: Employment
 company: skygate-mid
 featured: true
@@ -12,14 +12,21 @@ order: 20
 logo: '../../assets/logos/skygate-logo.png'
 stack:
   - 'TypeScript'
-  - 'NestJS'
-  - 'WebRTC'
-  - 'PostgreSQL'
-  - 'Redis'
-  - 'WebSockets'
-  - 'Encryption'
+  - 'Fastify'
+  - 'Awilix'
+  - 'TypeORM'
+  - 'MySQL'
+  - 'BullMQ'
+  - 'LiveKit'
 categories:
   - backend
 ---
 
-Secure meeting platform with tailored performance modes, robust session management, encrypted recording with granular sharing controls, and domain-based security filtration.
+Meet is a video meeting platform with tiers for different kinds of customer. I architected its backend
+on Fastify with Awilix for dependency injection, TypeORM over MySQL, BullMQ for background jobs and
+LiveKit for real-time media.
+
+- **Performance modes** tailored to each tier.
+- **Session management** for rooms, participants and their permissions.
+- **Encrypted recording** with granular sharing controls.
+- **Domain-based security filtering**, so an organization can limit who joins its meetings.
