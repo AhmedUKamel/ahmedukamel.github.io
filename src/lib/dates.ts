@@ -1,4 +1,8 @@
-const formatter = new Intl.DateTimeFormat('en', { month: 'short', year: 'numeric', timeZone: 'UTC' });
+const formatter = new Intl.DateTimeFormat('en', {
+  month: 'short',
+  year: 'numeric',
+  timeZone: 'UTC',
+});
 
 /** Formats a `YYYY-MM` string as e.g. "Jan 2026". */
 export function formatYearMonth(value: string): string {
