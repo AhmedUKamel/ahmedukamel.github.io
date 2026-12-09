@@ -1,0 +1,39 @@
+---
+title: 'CemTrix'
+tagline: 'An industrial operations portal: secure access, a factory hierarchy and ClickHouse production dashboards'
+role: 'Tech lead and backend engineer'
+period:
+  start: '2026-09'
+  end: '2026-11'
+context: Employment
+company: skygate-senior
+featured: false
+order: 25
+stack:
+  - 'TypeScript'
+  - 'NestJS'
+  - 'ClickHouse'
+  - 'RBAC'
+categories:
+  - backend
+  - api
+  - data
+---
+
+## Context
+
+CemTrix is a portal for industrial plants. It shows managers and operators how each part of the
+plant is producing, and controls who can see and change what.
+
+## What I built
+
+- **Authentication.** Cookie sessions with CSRF protection, account lockout with alert e-mails, and
+  revoking live sessions.
+- **Access control.** RBAC with user groups and permissions per module and operation.
+- **Operations.** Versioned settings, an SMTP test, a mail outbox with retry, and a full audit trail.
+- **Plant model.** A factory → line → equipment hierarchy.
+- **Analytics.** A ClickHouse store with seeded reports and a dashboard for each production area
+  (crusher, raw mill and others).
+
+I also wrote the delivery notes and API reference for the frontend team, and extracted the
+ClickHouse client and migration runner into a reusable package, `@skygate/analytical`.

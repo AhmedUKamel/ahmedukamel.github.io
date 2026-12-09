@@ -1,7 +1,7 @@
 [
   {
     "id": "skygate-senior",
-    "company": "SkyGate Company",
+    "company": "E-VAS TEL · SkyGate Cloud",
     "companyUrl": "https://skygatecloud.com",
     "logo": "../assets/logos/skygate-logo.png",
     "role": "Senior Software Engineer",
@@ -9,29 +9,33 @@
     "location": "Cairo, Egypt",
     "remote": false,
     "start": "2026-01",
-    "summary": "Leading the architectural transformation from monolithic to microservices, directing a team of junior developers and establishing engineering standards through code reviews, mentorship, and Agile delivery management.",
+    "summary": "Tech lead of three cross-functional teams, one each for SkyGate Cloud, SmartCEM and CemTrix. I own the architecture of SkyGate Cloud's move to 12 microservices and of both other backends, and set the standards all three build to.",
     "highlights": [
-      "Spearheaded architectural transformation to distributed microservices framework",
-      "Architected high-availability patterns ensuring zero-downtime deployments",
-      "Directed team of junior developers while establishing engineering standards"
+      "Leading the split of the SkyGate Cloud monolith into 12 NestJS microservices behind a GraphQL federation gateway, talking over gRPC and Kafka",
+      "Built four shared platform packages on a private registry and a transactional outbox/inbox for reliable cross-service messaging",
+      "Set the engineering standards: code reviews, a written Clean Architecture, DDD, CQRS and security rulebook, and pre-commit/pre-push gates for lint, type-check, tests and build",
+      "Turn each design into a phased plan for the team, with a branch per phase, critical-path planning and checkable acceptance criteria; designed and graded the backend hiring assessment",
+      "Built SmartCEM, a multi-tenant corporate training platform: 4-level course delivery, quizzes, a prerequisite graph between modules and video progress tracking"
     ],
     "stack": [
       "TypeScript",
       "Node.js",
       "NestJS",
-      "Microservices",
-      "Docker",
-      "Kubernetes",
-      "PostgreSQL",
-      "Redis",
-      "Kafka",
+      "GraphQL Federation",
       "gRPC",
-      "GraphQL"
+      "Kafka",
+      "PostgreSQL",
+      "YugabyteDB",
+      "ClickHouse",
+      "Redis",
+      "BullMQ",
+      "Docker",
+      "Kubernetes"
     ]
   },
   {
     "id": "skygate-mid",
-    "company": "SkyGate Company",
+    "company": "E-VAS TEL · SkyGate Cloud",
     "companyUrl": "https://skygatecloud.com",
     "logo": "../assets/logos/skygate-logo.png",
     "role": "Mid-level Software Engineer",
@@ -39,30 +43,34 @@
     "location": "Cairo, Egypt",
     "remote": false,
     "start": "2024-10",
-    "summary": "Architected and deployed a greenfield cloud hosting platform with comprehensive networking, storage management, and business logic for subscription lifecycles, billing, and resource allocation.",
+    "end": "2025-12",
+    "summary": "Built SkyGate Cloud, a greenfield cloud hosting platform: VPS and Kubernetes provisioning, networking, storage, subscriptions and billing, and an admin operations center. Also built the backend of Meet.",
     "highlights": [
-      "Reduced VPS deployment time by 70% (down to 30s)",
-      "Reduced Kubernetes cluster deployment time by 70% (down to 100s)",
-      "Engineered comprehensive networking layer with DNS, firewall, and VPN",
-      "Developed unified Block and Object storage management; built multi-tenant corporate branding and governance engine",
-      "Architected secure multi-tier meeting platform with encrypted recording"
+      "Cut VPS and Kubernetes cluster provisioning time by over 70%, to 30 s and 100 s respectively, with a standard error-handling and automatic rollback framework for failed provisioning",
+      "Engineered the networking layer (DNS, firewall rule orchestration, isolated VPNs) and unified Block and Object storage management",
+      "Designed subscription lifecycles, automated billing, user wallets and granular audit logging",
+      "Built the admin operations center for resource allocation, user governance, financial oversight and real-time telemetry",
+      "Architected Meet, a multi-tier meeting platform with encrypted recording, and a white-label branding and governance engine for organizations"
     ],
     "stack": [
       "TypeScript",
       "Node.js",
-      "NestJS",
+      "Express.js",
+      "Fastify",
       "Docker",
       "Kubernetes",
-      "KVM/QEMU",
+      "Proxmox",
       "PostgreSQL",
+      "MySQL",
       "MongoDB",
       "Elasticsearch",
       "Redis",
+      "BullMQ",
+      "LiveKit",
+      "PowerDNS",
       "n8n",
-      "OAuth 2.0",
-      "SSL/TLS"
-    ],
-    "end": "2025-12"
+      "OAuth 2.0"
+    ]
   },
   {
     "id": "xtech-junior",
@@ -74,12 +82,13 @@
     "location": "Cairo, Egypt",
     "remote": false,
     "start": "2024-01",
-    "summary": "Developed core backend infrastructure for multi-platform e-commerce and built scalable multi-tenant LMS from the ground up with granular 4-tier RBAC system.",
+    "end": "2024-09",
+    "summary": "Built the core backend of a multi-platform e-commerce product and, from the ground up, a multi-tenant Learning Management System with a granular 4-tier RBAC model.",
     "highlights": [
-      "Developed multi-platform e-commerce backend with inventory tracking and order fulfillment",
-      "Built scalable multi-tenant Learning Management System (LMS) from scratch",
-      "Implemented granular 4-tier RBAC system (Student, Parent, Teacher, Employee)",
-      "Delivered specialized features including multilingual support and student registration"
+      "Developed the e-commerce backend: inventory tracking, sales processing and real-time order fulfillment",
+      "Built a scalable multi-tenant Learning Management System (LMS) from scratch",
+      "Implemented granular 4-tier RBAC for Student, Parent, Teacher and Employee roles",
+      "Delivered multilingual support and student registration, and guided peers on the team's code-quality standards"
     ],
     "stack": [
       "Java",
@@ -87,10 +96,10 @@
       "Spring Security",
       "Spring Data JPA",
       "Hibernate",
+      "Maven",
       "MySQL",
       "Docker",
       "REST API"
-    ],
-    "end": "2024-09"
+    ]
   }
 ]

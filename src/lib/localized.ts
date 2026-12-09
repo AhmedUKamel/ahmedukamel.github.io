@@ -3,8 +3,8 @@
  * translatable strings and are overlaid onto the English entries by id, so dates, stacks, links
  * and logos can never drift between languages.
  *
- * The Arabic overlays are machine-generated and the English data they derive from is itself
- * out of date; both will be reviewed later (see `specs/phase-7-extensions.md`, §7.4).
+ * The Arabic overlays are machine-generated and await human review
+ * (see `specs/phase-7-extensions.md`, §7.4).
  */
 import { getCollection, getEntry, render, type CollectionEntry } from 'astro:content';
 import { z } from 'astro/zod';

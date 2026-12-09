@@ -2,7 +2,7 @@
 
 > **Status:** 7.1 writing, 7.2 `/uses`, 7.3 GitHub strip, 7.4 Arabic/RTL (machine-generated, see below), 7.5 résumé and 7.7 `/now` are implemented. **7.6 testimonials is the remaining point** (needs real, permissioned quotes). Seed content for `/uses`, `/now` and the first post is limited to facts verifiable from this repository; edit it freely.
 >
-> **⚠ Content is out of date.** The English data in `src/data/*.json`, `src/content/**` and the seed pages is **not current** and **will be updated later**. The Arabic content (7.4) was machine-generated from that out-of-date English on 2026-12-09, so it is stale in the same way and is additionally **unreviewed by a human translator**. After the English update: re-generate or review everything listed under "Arabic content inventory" in §7.4 and bump the `translatedFrom` dates.
+> **Content updated 2026-12-09.** The English data in `src/data/*.json`, `src/content/projects/**` and `/now` was brought up to date from the current résumé and a work-history summary (both kept locally, outside git). The Arabic content (7.4) was re-generated from it the same day; it is still **machine-generated and unreviewed by a human translator**. Whenever the English changes, re-generate or review the matching files under "Arabic content inventory" in §7.4 and bump their `translatedFrom` dates.
 
 Independent add-ons, each shippable on its own after Phases 0–6. Ordered by value for a senior-engineer profile.
 
@@ -73,13 +73,13 @@ Relevant if targeting MENA clients/employers.
 - Font: **IBM Plex Sans Arabic** (400/500/700, Arabic subset only), self-hosted through `@fontsource/ibm-plex-sans-arabic` and emitted only on `/ar/*` (`ArabicSupport.astro`); Latin text keeps Inter.
 - Language switcher in the header and the command palette. It lands on the same page when a translation exists, otherwise on the other language's home. `hreflang` alternates + `x-default` in `<head>` (only for pages that exist in both languages) and sitemap `i18n` alternates.
 - Dates and numbers: `Intl` with `ar-EG-u-nu-latn`. **Decision: Latin digits everywhere** (years, durations, metrics), month names in Arabic.
-- Every Arabic page shows a notice (`TranslationNotice.astro`) that the text is machine-translated, that the source content is itself out of date, and links to the English page.
+- Every Arabic page shows a notice (`TranslationNotice.astro`) that the text is machine-translated and not yet reviewed, and links to the English page.
 - Tests: unit (`tests/unit/i18n.test.ts`), e2e (`tests/e2e/i18n.spec.ts`), and every Arabic page is in the axe scans for both themes and in Lighthouse CI.
 
 **Translated pages:** `/ar` (all sections), `/ar/projects/<slug>`, `/ar/uses`, `/ar/now`.
 **English only (by design, for now):** `/writing` and posts, `/rss.xml`, `/resume` (and its PDF), `/404`, OG images. On Arabic pages these are linked with `hreflang="en"`, and post cards are marked `lang="en" dir="ltr"`.
 
-**Arabic content inventory (re-generate / review after the English update)**
+**Arabic content inventory (re-generate / review whenever the English changes)**
 
 | File | Source it was generated from |
 | --- | --- |
@@ -98,7 +98,6 @@ Each data file carries a `_notice` field and each MDX file `machineTranslated: t
 
 - Human review of all Arabic text (technical terms deliberately kept in English: stack names, Kubernetes, RBAC, …).
 - Arabic résumé (`/ar/resume` + PDF), Arabic OG images (needs an Arabic font in the Satori pipeline), and Arabic writing.
-- Re-generation after the English data update (see the status note at the top).
 
 ---
 
