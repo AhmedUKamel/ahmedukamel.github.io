@@ -5,15 +5,18 @@ import Header from '../components/layout/Header.astro';
 import SkipLink from '../components/layout/SkipLink.astro';
 import Footer from '../components/layout/Footer.astro';
 import CommandPalette from '../components/layout/CommandPalette.astro';
-import { SITE_NAME } from '../lib/site';
+import Seo from '../components/seo/Seo.astro';
 
 interface Props {
   title?: string;
-  description?: string;
+  description: string;
   noindex?: boolean;
+  type?: 'website' | 'article' | 'profile';
+  publishedTime?: string;
+  modifiedTime?: string;
 }
 
-const { title = SITE_NAME, description, noindex = false } = Astro.props;
+const { title, description, noindex, type, publishedTime, modifiedTime } = Astro.props;
 ---
 
 <!doctype html>
@@ -29,12 +32,8 @@ const { title = SITE_NAME, description, noindex = false } = Astro.props;
         }
       })();
     </script>
-    <title>{title}</title>
-    {description && <meta name="description" content={description} />}
-    {noindex && <meta name="robots" content="noindex" />}
-    <meta name="theme-color" content="#fbf8f5" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0d1620" media="(prefers-color-scheme: dark)" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <Seo {title} {description} {noindex} {type} {publishedTime} {modifiedTime} />
+    <slot name="head" />
     <link rel="preload" as="font" type="font/woff2" href={interLatin} crossorigin />
   </head>
   <body>

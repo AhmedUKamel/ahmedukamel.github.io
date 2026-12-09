@@ -5,7 +5,9 @@ import BaseLayout from './BaseLayout.astro';
 import Button from '../components/ui/Button.astro';
 import Tag from '../components/ui/Tag.astro';
 import { formatYears } from '../lib/dates';
-import { SITE_NAME } from '../lib/site';
+import JsonLd from '../components/seo/JsonLd.astro';
+import { clip } from '../lib/site';
+import { caseStudyGraph } from '../lib/structured-data';
 
 interface Props {
   project: CollectionEntry<'projects'>;
@@ -29,7 +31,14 @@ const external = [
 ].filter(Boolean) as { href: string; label: string; icon: string }[];
 ---
 
-<BaseLayout title={`${data.title} — ${SITE_NAME}`} description={data.tagline}>
+<BaseLayout
+  title={data.title}
+  description={clip(data.impact ? `${data.tagline}. ${data.impact}` : data.tagline)}
+  type="article"
+  publishedTime={`${data.period.start}-01`}
+  modifiedTime={`${data.period.end ?? data.period.start}-01`}
+>
+  <JsonLd slot="head" data={caseStudyGraph(project)} />
   <main id="main" class="case">
     <article class="container container--narrow">
       <p class="back">
