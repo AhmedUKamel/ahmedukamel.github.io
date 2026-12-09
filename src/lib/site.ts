@@ -1,5 +1,6 @@
 export const SITE_URL = 'https://ahmedukamel.me';
 export const SITE_NAME = 'Ahmed Kamel';
+export const GITHUB_LOGIN = 'AhmedUKamel';
 export const REPO_URL = 'https://github.com/AhmedUKamel/ahmedukamel.github.io';
 
 /** Absolute URL on the production origin. */
@@ -13,7 +14,9 @@ export function absoluteUrl(path: string): string {
 export function ogImagePath(pathname: string): string {
   const clean = pathname.replace(/^\/|\/$/g, '').replace(/\.html$/, '');
   if (clean === '') return '/og/index.png';
-  if (clean.startsWith('projects/')) return `/og/${clean}.png`;
+  if (/^(projects|writing)\/[^/]+$/.test(clean) && !clean.startsWith('writing/tags/')) {
+    return `/og/${clean}.png`;
+  }
   return '/og/index.png';
 }
 

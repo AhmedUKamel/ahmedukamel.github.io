@@ -3,9 +3,11 @@ import { getCollection } from 'astro:content';
 import { profile } from '../../lib/profile';
 import { SITE_NAME, REPO_URL } from '../../lib/site';
 import { lastUpdated } from '../../lib/build-info';
+import { getPosts } from '../../lib/posts';
 import Icon from '../ui/Icon.astro';
 
 const socials = await getCollection('socials');
+const hasPosts = (await getPosts()).length > 0;
 const now = new Date();
 const updated = new Intl.DateTimeFormat('en-US', { month: 'short', year: 'numeric' }).format(
   lastUpdated(),
@@ -20,6 +22,29 @@ const updated = new Intl.DateTimeFormat('en-US', { month: 'short', year: 'numeri
       </span>
       <strong>{SITE_NAME}</strong> — {profile.role}
     </p>
+    <nav aria-label="Site">
+      <ul role="list" class="cluster pages">
+        {hasPosts && (
+          <li>
+            <a href="/writing">Writing</a>
+          </li>
+        )}
+        <li>
+          <a href="/uses">Uses</a>
+        </li>
+        <li>
+          <a href="/now">Now</a>
+        </li>
+        <li>
+          <a href="/resume">Résumé</a>
+        </li>
+        {hasPosts && (
+          <li>
+            <a href="/rss.xml">RSS</a>
+          </li>
+        )}
+      </ul>
+    </nav>
     <nav aria-label="Social">
       <ul role="list" class="cluster icons">
         {socials.map(({ data: s }) => (
@@ -69,6 +94,18 @@ const updated = new Intl.DateTimeFormat('en-US', { month: 'short', year: 'numeri
       color: var(--color-accent-fg);
       font-size: var(--text-xs);
       font-weight: var(--weight-bold);
+    }
+
+    .pages {
+      gap: var(--space-5);
+      font-size: var(--text-sm);
+    }
+
+    .pages a {
+      display: inline-flex;
+      align-items: center;
+      min-block-size: 2.75rem;
+      color: var(--color-text-muted);
     }
 
     .icons {

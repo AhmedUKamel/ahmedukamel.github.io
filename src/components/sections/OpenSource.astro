@@ -1,0 +1,119 @@
+---
+import { loadPinnedRepos } from '../../lib/github';
+import { GITHUB_LOGIN } from '../../lib/site';
+import SectionHeading from '../ui/SectionHeading.astro';
+import Card from '../ui/Card.astro';
+import Icon from '../ui/Icon.astro';
+
+const repos = (await loadPinnedRepos()).slice(0, 6);
+const month = new Intl.DateTimeFormat('en-US', {
+  month: 'short',
+  year: 'numeric',
+  timeZone: 'UTC',
+});
+---
+
+{repos.length > 0 && (
+  <section id="open-source" class="section" aria-labelledby="open-source-title">
+    <div class="container">
+      <div data-reveal>
+        <SectionHeading eyebrow="Open source" title="On GitHub" id="open-source-title" />
+      </div>
+      <ul role="list" class="grid">
+        {repos.map((r, i) => (
+          <li data-reveal style={`--i: ${i}`}>
+            <Card as="article" interactive>
+              <h3 class="mono">
+                <a href={r.url} data-card-link target="_blank" rel="noopener noreferrer">
+                  {r.name}
+                  <span class="visually-hidden"> (opens in new tab)</span>
+                </a>
+              </h3>
+              {r.description && <p class="desc">{r.description}</p>}
+              <p class="stats mono tabular">
+                {r.language && (
+                  <span class="lang">
+                    <span
+                      class="dot"
+                      style={r.language.color ? `--lang: ${r.language.color}` : undefined}
+                      aria-hidden="true"
+                    />
+                    {r.language.name}
+                  </span>
+                )}
+                <span class="stars">
+                  <Icon name="lucide:star" size="14px" />
+                  <span class="visually-hidden">Stars: </span>
+                  {r.stars}
+                </span>
+                <span>Updated {month.format(new Date(r.pushedAt))}</span>
+              </p>
+            </Card>
+          </li>
+        ))}
+      </ul>
+      <p class="all">
+        <a href={`https://github.com/${GITHUB_LOGIN}`} target="_blank" rel="noopener noreferrer">
+          All repositories on GitHub<span class="visually-hidden"> (opens in new tab)</span> ↗
+        </a>
+      </p>
+    </div>
+  </section>
+)}
+
+<style>
+  @layer components {
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+      gap: var(--space-5);
+    }
+
+    .grid :global(.card) {
+      block-size: 100%;
+    }
+
+    h3 {
+      font-size: var(--text-base);
+    }
+
+    h3 a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .desc {
+      margin-block-start: var(--space-2);
+      font-size: var(--text-sm);
+      color: var(--color-text-muted);
+    }
+
+    .stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-1) var(--space-4);
+      margin-block-start: var(--space-4);
+      font-size: var(--text-xs);
+      color: var(--color-text-subtle);
+    }
+
+    .lang,
+    .stars {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-1);
+    }
+
+    .dot {
+      inline-size: 0.6rem;
+      block-size: 0.6rem;
+      border-radius: var(--radius-full);
+      background: var(--lang, var(--color-border-strong));
+    }
+
+    .all {
+      margin-block-start: var(--space-5);
+      font-size: var(--text-sm);
+    }
+  }
+</style>

@@ -1,5 +1,7 @@
 # Phase 7 — Optional Extensions
 
+> **Status:** 7.1 writing, 7.2 `/uses`, 7.3 GitHub strip, 7.5 résumé and 7.7 `/now` are implemented. **7.4 Arabic/RTL** is deferred (needs real translations and an audience decision) and **7.6 testimonials** is deferred (needs real, permissioned quotes). Seed content for `/uses`, `/now` and the first post is limited to facts verifiable from this repository; edit it freely.
+
 Independent add-ons, each shippable on its own after Phases 0–6. Ordered by value for a senior-engineer profile.
 
 ---

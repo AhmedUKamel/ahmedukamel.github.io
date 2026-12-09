@@ -1,0 +1,58 @@
+---
+import { getEntry, render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionHeading from '../components/ui/SectionHeading.astro';
+import Prose from '../components/layout/Prose.astro';
+import H2 from '../components/mdx/H2.astro';
+import { profile } from '../lib/profile';
+import { formatPostDate, isoDate } from '../lib/writing';
+
+const entry = (await getEntry('now', 'now'))!;
+const { Content } = await render(entry);
+const { updated } = entry.data;
+---
+
+<BaseLayout
+  title="Now"
+  description={`What ${profile.name} is focused on at the moment.`}
+  modifiedTime={updated.toISOString()}
+>
+  <main id="main" tabindex="-1" class="section">
+    <div class="container container--narrow">
+      <SectionHeading eyebrow="Now" title="Now" id="now-title" as="h1" />
+      <p class="updated mono tabular">
+        Last updated <time datetime={isoDate(updated)}>{formatPostDate(updated)}</time>
+      </p>
+      <Prose>
+        <Content components={{ h2: H2 }} />
+      </Prose>
+      <p class="about">
+        Inspired by{' '}
+        <a href="https://nownownow.com/about" target="_blank" rel="noopener noreferrer">
+          the /now movement<span class="visually-hidden"> (opens in new tab)</span>
+        </a>
+        .
+      </p>
+    </div>
+  </main>
+</BaseLayout>
+
+<style>
+  @layer components {
+    .updated {
+      display: inline-block;
+      margin-block: calc(-1 * var(--space-5)) var(--space-6);
+      padding: var(--space-1) var(--space-3);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-full);
+      background: var(--color-accent-soft);
+      font-size: var(--text-sm);
+    }
+
+    .about {
+      margin-block-start: var(--space-7);
+      font-size: var(--text-sm);
+      color: var(--color-text-muted);
+    }
+  }
+</style>

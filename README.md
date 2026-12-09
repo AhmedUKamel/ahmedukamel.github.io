@@ -29,7 +29,10 @@ A pre-commit hook ([Lefthook](https://lefthook.dev), installed by `pnpm i`) runs
 
 - **Add a project:** copy `src/content/projects/_template.mdx` to `src/content/projects/<slug>.mdx` (no leading underscore), fill in the front matter, and set `draft: false`. The case-study page, command-palette entry, sitemap entry and OG image are generated from it.
 - **Experience, education, skills, socials, profile:** edit the JSON in `src/data/`. Dates are `YYYY-MM`; a missing `end` means "Present". Schemas live in `src/content.config.ts`, and an invalid value fails the build with a readable error.
-- **Résumé:** replace the PDF in `public/resume/`.
+- **Write a post:** add `src/content/posts/<slug>.mdx` (front matter: `title`, `description` ≤ 160 chars, `published`, optional `updated`, `tags`, `canonical`, `draft`). Drafts show in `astro dev` only and are never emitted by a production build. Fence a code block as ` ```ts title="app.ts" ` to get a filename tab; every block gets a copy button. Posts appear at `/writing`, in `/rss.xml`, the sitemap, the command palette and the home page strip, with an OG image per post. The Writing nav link and home strip appear only once a post is published.
+- **Résumé:** `/resume` is rendered from `profile.json`, `experience.json`, `education.json` and `skills.json`, with an A4 print stylesheet. `pnpm build && pnpm resume:pdf` prints it to `dist/resume/Ahmed-Kamel-Resume.pdf` (needs `pnpm exec playwright install chromium`); the deploy workflow does this on every publish. The copy in `public/resume/` is only a fallback: refresh it with `pnpm resume:pdf --out public/resume/Ahmed-Kamel-Resume.pdf`.
+- **`/uses`:** edit `src/data/uses.json`. **`/now`:** edit `src/content/now/now.mdx` and bump `updated`.
+- **GitHub strip:** pinned repositories are fetched at build time (never in the browser) with the `GH_READ_TOKEN` secret. Without it, or if the API fails, the strip is hidden and the build continues. Responses are cached for an hour in `node_modules/.cache/github.json`.
 
 ## Design rules
 
@@ -38,7 +41,7 @@ Stylelint enforces the design system: no hex or `rgb()`/`hsl()` colors, no `px` 
 ## CI and deploy
 
 - `.github/workflows/ci.yml` runs on pull requests and pushes to `main`: `verify` (lint, check, unit tests, build, budgets), then `e2e` (Playwright + axe), `lighthouse` (Lighthouse CI, thresholds in `lighthouserc.cjs`) and `links` (lychee over the built HTML).
-- `.github/workflows/deploy.yml` publishes `main` to GitHub Pages.
+- `.github/workflows/deploy.yml` publishes `main` to GitHub Pages on every push and weekly (Mondays 06:00 UTC) so the GitHub stats stay fresh.
 - **Branch protection (manual, repo settings):** require the `verify`, `e2e`, `lighthouse` and `links` checks on `main` so a failing check blocks merges and therefore deploys.
 
 Repository variables (Settings → Secrets and variables → Actions → Variables):
@@ -47,6 +50,8 @@ Repository variables (Settings → Secrets and variables → Actions → Variabl
 | --------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `PUBLIC_WEB3FORMS_KEY`      | Web3Forms access key (public-safe). Without it the form falls back to `mailto:`                                                                           |
 | `PUBLIC_CF_ANALYTICS_TOKEN` | Cloudflare Web Analytics site token. Analytics is cookieless and loads only in the deploy build (`PUBLIC_ANALYTICS=true`), never in CI or Lighthouse runs |
+
+Repository secrets: `GH_READ_TOKEN`, a read-only fine-grained personal access token (public repositories, no extra permissions) used at build time for the GitHub strip.
 
 ## License
 

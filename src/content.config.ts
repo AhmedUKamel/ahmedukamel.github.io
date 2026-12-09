@@ -106,4 +106,47 @@ const projects = defineCollection({
       .refine((p) => !p.cover || p.coverAlt, { message: 'coverAlt required when cover is set' }),
 });
 
-export const collections = { experience, education, skills, socials, projects };
+const posts = defineCollection({
+  loader: glob({ pattern: '**/*.mdx', base: './src/content/posts' }),
+  schema: ({ image }) =>
+    z
+      .object({
+        title: z.string(),
+        description: z.string().max(160),
+        published: z.coerce.date(),
+        updated: z.coerce.date().optional(),
+        tags: z.array(z.string()).default([]),
+        cover: image().optional(),
+        coverAlt: z.string().optional(),
+        canonical: z.url().optional(), // set when cross-posted from dev.to / Medium
+        draft: z.boolean().default(false),
+      })
+      .refine((p) => !p.updated || p.updated >= p.published, {
+        message: '`updated` must not be before `published`',
+      })
+      .refine((p) => !p.cover || p.coverAlt, { message: 'coverAlt required when cover is set' }),
+});
+
+const uses = defineCollection({
+  loader: file('src/data/uses.json'),
+  schema: z.object({
+    id: z.string(),
+    label: z.string(),
+    order: z.number(),
+    items: z.array(
+      z.object({
+        name: z.string(),
+        note: z.string().optional(),
+        url: z.url().optional(),
+      }),
+    ),
+  }),
+});
+
+// A single Markdown file; the `updated` date is shown prominently on the page.
+const now = defineCollection({
+  loader: glob({ pattern: 'now.mdx', base: './src/content/now' }),
+  schema: z.object({ updated: z.coerce.date() }),
+});
+
+export const collections = { experience, education, skills, socials, projects, posts, uses, now };

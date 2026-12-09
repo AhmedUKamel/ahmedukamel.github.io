@@ -5,10 +5,14 @@ import Icon from '../ui/Icon.astro';
 import Button from '../ui/Button.astro';
 import { SITE_NAME } from '../../lib/site';
 import { sections } from '../../lib/sections';
+import { getPosts } from '../../lib/posts';
 
 const links = sections.filter((s) => s.nav === true);
 const cta = sections.find((s) => s.nav === 'cta');
 const socials = await getCollection('socials');
+const hasPosts = (await getPosts()).length > 0;
+const path = Astro.url.pathname;
+const onWriting = path.startsWith('/writing');
 ---
 
 <div class="sentinel" data-header-sentinel aria-hidden="true"></div>
@@ -26,6 +30,11 @@ const socials = await getCollection('socials');
           {s.label}
         </a>
       ))}
+      {hasPosts && (
+        <a href="/writing" aria-current={onWriting ? 'page' : undefined}>
+          Writing
+        </a>
+      )}
     </nav>
     <div class="tools">
       <button
@@ -89,6 +98,13 @@ const socials = await getCollection('socials');
           </a>
         </li>
       ))}
+      {hasPosts && (
+        <li>
+          <a href="/writing" aria-current={onWriting ? 'page' : undefined}>
+            Writing
+          </a>
+        </li>
+      )}
     </ul>
   </nav>
   {cta && (

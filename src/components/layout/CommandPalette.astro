@@ -2,12 +2,14 @@
 import { getCollection } from 'astro:content';
 import { profile } from '../../lib/profile';
 import { sections } from '../../lib/sections';
+import { getPosts } from '../../lib/posts';
 import Icon from '../ui/Icon.astro';
 
 const projects = (await getCollection('projects', (p) => !p.data.draft)).sort(
   (a, b) => b.data.order - a.data.order,
 );
 const socials = await getCollection('socials');
+const posts = await getPosts();
 
 // Serialised at build time; no runtime fetch.
 const commands = [
@@ -26,6 +28,42 @@ const commands = [
     kind: 'link',
     href: `/projects/${p.id}`,
   })),
+  ...(posts.length > 0
+    ? [
+        {
+          id: 'page-writing',
+          group: 'Pages',
+          label: 'Writing',
+          keywords: 'blog posts articles',
+          kind: 'link',
+          href: '/writing',
+        },
+        ...posts.map((p) => ({
+          id: `post-${p.id}`,
+          group: 'Pages',
+          label: p.data.title,
+          keywords: p.data.tags.join(' '),
+          kind: 'link',
+          href: `/writing/${p.id}`,
+        })),
+      ]
+    : []),
+  {
+    id: 'page-uses',
+    group: 'Pages',
+    label: 'Uses',
+    keywords: 'tools setup hardware',
+    kind: 'link',
+    href: '/uses',
+  },
+  {
+    id: 'page-now',
+    group: 'Pages',
+    label: 'Now',
+    keywords: 'focus current',
+    kind: 'link',
+    href: '/now',
+  },
   { id: 'copy-email', group: 'Actions', label: 'Copy email', kind: 'copy', value: profile.email },
   {
     id: 'resume',

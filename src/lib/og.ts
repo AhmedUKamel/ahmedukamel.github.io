@@ -41,9 +41,11 @@ export interface OgCard {
   highlight?: string;
   footer?: string;
   titleSize?: number;
+  /** Top-left label; defaults to the monogram. */
+  eyebrow?: string;
 }
 
-function card({ title, subtitle, highlight, footer, titleSize = 72 }: OgCard): Node {
+function card({ title, subtitle, highlight, footer, titleSize = 72, eyebrow }: OgCard): Node {
   return h(
     'div',
     {
@@ -67,7 +69,7 @@ function card({ title, subtitle, highlight, footer, titleSize = 72 }: OgCard): N
               fontSize: 26,
               color: C.muted,
             },
-            [h('div', {}, 'AK'), h('div', {}, 'ahmedukamel.me')],
+            [h('div', {}, eyebrow ?? 'AK'), h('div', {}, 'ahmedukamel.me')],
           ),
           h('div', { flexDirection: 'column', gap: 20 }, [
             h('div', { fontSize: titleSize, fontWeight: 700, lineHeight: 1.1 }, title),

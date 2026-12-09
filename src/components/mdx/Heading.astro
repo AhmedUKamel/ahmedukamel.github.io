@@ -1,0 +1,20 @@
+---
+// Replaces h2/h3 in MDX so every heading is a link to itself (shareable anchors).
+interface Props {
+  level: 2 | 3;
+  id?: string;
+}
+
+const { level, id } = Astro.props;
+const Tag = `h${level}` as 'h2' | 'h3';
+---
+
+<Tag {id}>
+  {id ? (
+    <a class="anchor" href={`#${id}`}>
+      <slot />
+    </a>
+  ) : (
+    <slot />
+  )}
+</Tag>

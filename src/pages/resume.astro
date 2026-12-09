@@ -1,0 +1,309 @@
+---
+// Résumé rendered from the same data as the site, so the two can never drift apart.
+// Print stylesheet → A4, single column, black on white. `scripts/build-resume-pdf.mjs` prints this page.
+import '../styles/global.css';
+import { getCollection } from 'astro:content';
+import Seo from '../components/seo/Seo.astro';
+import { profile } from '../lib/profile';
+import { formatRange } from '../lib/dates';
+import { SITE_URL } from '../lib/site';
+
+const experience = (await getCollection('experience')).sort((a, b) =>
+  b.data.start.localeCompare(a.data.start),
+);
+const education = (await getCollection('education')).sort((a, b) =>
+  b.data.start.localeCompare(a.data.start),
+);
+const skills = (await getCollection('skills')).sort((a, b) => a.data.order - b.data.order);
+const socials = await getCollection('socials');
+
+const bare = (url: string) => url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
+const contact = [
+  { label: 'Email', text: profile.email, href: `mailto:${profile.email}` },
+  { label: 'Web', text: bare(SITE_URL), href: SITE_URL },
+  ...socials
+    .filter((s) => ['github', 'linkedin'].includes(s.id))
+    .map((s) => ({ label: s.data.label, text: bare(s.data.url), href: s.data.url })),
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <Seo
+      title="Résumé"
+      description={`Résumé of ${profile.name}, ${profile.role}. Printable and ATS-friendly.`}
+    />
+  </head>
+  <body class="resume-page">
+    <a class="skip" href="#main">
+      Skip to résumé
+    </a>
+    <nav class="toolbar" aria-label="Résumé actions">
+      <a href="/">← Back to site</a>
+      <a href={profile.resume} download>
+        Download PDF
+      </a>
+    </nav>
+
+    <main id="main" tabindex="-1" class="sheet">
+      <header>
+        <h1>{profile.name}</h1>
+        <p class="role">{profile.role}</p>
+        <p class="contact">
+          <span>{profile.location}</span>
+          {contact.map((c) => (
+            <span>
+              <a href={c.href}>{c.text}</a>
+            </span>
+          ))}
+        </p>
+      </header>
+
+      <section aria-labelledby="r-summary">
+        <h2 id="r-summary">Summary</h2>
+        {profile.about.map((p) => (
+          <p>{p}</p>
+        ))}
+      </section>
+
+      <section aria-labelledby="r-experience">
+        <h2 id="r-experience">Experience</h2>
+        {experience.map(({ data: e }) => (
+          <article class="entry">
+            <div class="entry-head">
+              <h3>
+                {e.role}, {e.company}
+              </h3>
+              <p class="when">{formatRange(e.start, e.end)}</p>
+            </div>
+            <p class="where">
+              {e.employmentType}
+              {e.location && ` · ${e.location}`}
+              {e.remote && ' · Remote'}
+            </p>
+            <p>{e.summary}</p>
+            {e.highlights.length > 0 && (
+              <ul>
+                {e.highlights.map((h) => (
+                  <li>{h}</li>
+                ))}
+              </ul>
+            )}
+            {e.stack.length > 0 && (
+              <p class="stack">
+                <strong>Technologies:</strong> {e.stack.join(', ')}
+              </p>
+            )}
+          </article>
+        ))}
+      </section>
+
+      <section aria-labelledby="r-education">
+        <h2 id="r-education">Education</h2>
+        {education.map(({ data: e }) => (
+          <article class="entry">
+            <div class="entry-head">
+              <h3>
+                {e.degree}
+                {e.field && `, ${e.field}`}, {e.institution}
+              </h3>
+              <p class="when">{formatRange(e.start, e.end)}</p>
+            </div>
+            {e.grade && <p class="where">{e.grade}</p>}
+            {e.notes.length > 0 && (
+              <ul>
+                {e.notes.map((n) => (
+                  <li>{n}</li>
+                ))}
+              </ul>
+            )}
+          </article>
+        ))}
+      </section>
+
+      <section aria-labelledby="r-skills">
+        <h2 id="r-skills">Skills</h2>
+        <dl class="skills">
+          {skills.map(({ data: g }) => (
+            <>
+              <dt>{g.label}</dt>
+              <dd>{g.items.map((i) => i.name).join(', ')}</dd>
+            </>
+          ))}
+        </dl>
+      </section>
+    </main>
+  </body>
+</html>
+
+<style is:global>
+  /* Always a light, paper-like page, whatever the visitor's theme: the PDF is generated from this. */
+  html {
+    color-scheme: light;
+  }
+
+  .resume-page {
+    padding-block: var(--space-5);
+    background: var(--color-surface-muted);
+  }
+
+  .resume-page .skip {
+    position: absolute;
+    inset-inline-start: var(--space-3);
+    inset-block-start: -4rem;
+    padding: var(--space-2) var(--space-3);
+    background: var(--color-bg);
+  }
+
+  .resume-page .skip:focus {
+    inset-block-start: var(--space-3);
+  }
+
+  .resume-page .toolbar {
+    display: flex;
+    justify-content: space-between;
+    inline-size: min(100% - 2 * var(--gutter), 52rem);
+    margin: 0 auto var(--space-4);
+    font-size: var(--text-sm);
+  }
+
+  .resume-page .toolbar a {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 2.75rem;
+  }
+
+  .resume-page .sheet {
+    inline-size: min(100% - 2 * var(--gutter), 52rem);
+    margin-inline: auto;
+    padding: var(--space-7);
+    border: 1px solid var(--color-border);
+    background: var(--white);
+    box-shadow: var(--shadow-sm);
+    color: var(--navy-900);
+    font-size: var(--text-sm);
+    line-height: 1.5;
+  }
+
+  .resume-page .sheet :is(h1, h2, h3, p, ul, dl) {
+    margin: 0;
+  }
+
+  .resume-page .sheet h1 {
+    font-size: var(--text-3xl);
+    line-height: 1.1;
+  }
+
+  .resume-page .role {
+    font-size: var(--text-lg);
+    color: var(--navy-700);
+  }
+
+  .resume-page .contact {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1) var(--space-4);
+    margin-block-start: var(--space-2);
+  }
+
+  .resume-page .sheet section {
+    margin-block-start: var(--space-5);
+  }
+
+  .resume-page .sheet h2 {
+    margin-block-end: var(--space-2);
+    padding-block-end: var(--space-1);
+    border-block-end: 1px solid currentcolor;
+    font-size: var(--text-sm);
+    letter-spacing: var(--tracking-wide);
+    text-transform: uppercase;
+  }
+
+  .resume-page .sheet h3 {
+    font-size: var(--text-base);
+  }
+
+  .resume-page .entry {
+    break-inside: avoid;
+  }
+
+  .resume-page .entry + .entry {
+    margin-block-start: var(--space-4);
+  }
+
+  .resume-page .entry-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-1) var(--space-4);
+  }
+
+  .resume-page .when,
+  .resume-page .where {
+    color: var(--navy-700);
+  }
+
+  .resume-page .sheet ul {
+    padding-inline-start: var(--space-5);
+    margin-block-start: var(--space-1);
+  }
+
+  .resume-page .stack {
+    margin-block-start: var(--space-1);
+  }
+
+  .resume-page .sheet a {
+    color: inherit;
+  }
+
+  .resume-page .skills {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: var(--space-1) var(--space-4);
+  }
+
+  .resume-page .skills dt {
+    font-weight: var(--weight-semibold);
+  }
+
+  .resume-page .skills dd {
+    margin: 0;
+  }
+
+  @media print {
+    @page {
+      size: a4;
+      margin: 14mm;
+    }
+
+    .resume-page {
+      padding: 0;
+      background: none;
+    }
+
+    .resume-page :is(.toolbar, .skip) {
+      display: none;
+    }
+
+    .resume-page .sheet {
+      inline-size: auto;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      box-shadow: none;
+      color: black;
+      font-size: 10pt;
+    }
+
+    .resume-page .sheet :is(.role, .when, .where) {
+      color: black;
+    }
+
+    .resume-page .sheet h1 {
+      font-size: 22pt;
+    }
+  }
+</style>

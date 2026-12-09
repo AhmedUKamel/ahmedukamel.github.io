@@ -4,14 +4,16 @@ interface Props {
   title: string;
   id: string;
   description?: string;
+  /** Standalone pages use `h1`; home sections keep `h2`. */
+  as?: 'h1' | 'h2';
 }
 
-const { eyebrow, title, id, description } = Astro.props;
+const { eyebrow, title, id, description, as: Heading = 'h2' } = Astro.props;
 ---
 
 <header class="section-heading">
   <p class="eyebrow">{eyebrow}</p>
-  <h2 {id}>{title}</h2>
+  <Heading {id}>{title}</Heading>
   {description && <p class="lead">{description}</p>}
 </header>
 
@@ -21,6 +23,10 @@ const { eyebrow, title, id, description } = Astro.props;
       display: grid;
       gap: var(--space-3);
       margin-block-end: var(--space-7);
+    }
+
+    h1 {
+      font-size: var(--text-3xl);
     }
 
     .eyebrow {

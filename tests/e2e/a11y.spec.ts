@@ -1,6 +1,13 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { form, formReady, projectSlugs, setStoredTheme } from './helpers';
+import {
+  extensionPages,
+  form,
+  formReady,
+  postSlugs,
+  projectSlugs,
+  setStoredTheme,
+} from './helpers';
 
 const themes = ['light', 'dark'] as const;
 
@@ -26,6 +33,9 @@ for (const theme of themes) {
       '/',
       '/404-page-that-does-not-exist',
       ...projectSlugs.map((s) => `/projects/${s}`),
+      ...extensionPages,
+      ...postSlugs.map((s) => `/writing/${s}`),
+      '/writing/tags/astro',
     ];
     for (const path of pages) {
       test(`${path}`, async ({ page }) => {

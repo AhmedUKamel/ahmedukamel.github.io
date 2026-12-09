@@ -1,0 +1,50 @@
+[
+  {
+    "id": "system",
+    "label": "System",
+    "order": 1,
+    "items": [
+      {
+        "name": "Omarchy",
+        "note": "Arch Linux with Hyprland, on my daily machine",
+        "url": "https://omarchy.org"
+      }
+    ]
+  },
+  {
+    "id": "ai",
+    "label": "AI tooling",
+    "order": 2,
+    "items": [
+      {
+        "name": "Claude Code",
+        "note": "Pair programming in the terminal; used to build this site",
+        "url": "https://claude.com/claude-code"
+      }
+    ]
+  },
+  {
+    "id": "site",
+    "label": "This site",
+    "order": 3,
+    "items": [
+      {
+        "name": "Astro",
+        "note": "Static output, typed content collections",
+        "url": "https://astro.build"
+      },
+      { "name": "pnpm", "note": "Package manager", "url": "https://pnpm.io" },
+      { "name": "Vitest", "note": "Unit tests", "url": "https://vitest.dev" },
+      {
+        "name": "Playwright + axe-core",
+        "note": "End-to-end and accessibility tests in both themes",
+        "url": "https://playwright.dev"
+      },
+      {
+        "name": "Lighthouse CI",
+        "note": "Performance budgets on every pull request",
+        "url": "https://github.com/GoogleChrome/lighthouse-ci"
+      }
+    ]
+  }
+]
