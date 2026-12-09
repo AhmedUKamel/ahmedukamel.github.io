@@ -1,0 +1,30 @@
+{
+  "name": "Ahmed Kamel",
+  "role": "Senior Software Engineer",
+  "headline": "Building scalable distributed systems and cloud infrastructure",
+  "location": "Cairo, Egypt",
+  "timezone": "Africa/Cairo",
+  "availability": {
+    "open": true,
+    "label": "Open to senior backend roles"
+  },
+  "email": "dev.ahmedkamel@gmail.com",
+  "resume": "/resume/Ahmed-Kamel-Resume.pdf",
+  "about": [
+    "Senior Software Engineer specializing in microservices architecture, cloud platforms, and distributed systems. Experienced in leading technical transformations and building scalable SaaS solutions with modern technologies.",
+    "With a strong foundation in computer science and hands-on experience leading architectural migrations and building cloud hosting platforms, I'm dedicated to delivering high-quality, scalable solutions that drive business value."
+  ],
+  "keywords": [
+    "Senior Software Engineer",
+    "Node.js",
+    "Java",
+    "Microservices",
+    "Cloud Architecture",
+    "Kubernetes",
+    "NestJS",
+    "Spring Boot",
+    "PostgreSQL",
+    "Distributed Systems",
+    "SaaS"
+  ]
+}

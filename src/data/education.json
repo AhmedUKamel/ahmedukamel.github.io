@@ -1,0 +1,23 @@
+[
+  {
+    "id": "bsu-cs",
+    "institution": "Faculty of Computers and Artificial Intelligence, Beni Suef University",
+    "institutionUrl": "https://fcai.bsu.edu.eg",
+    "logo": "../assets/logos/fcai-logo.jpg",
+    "degree": "Bachelor of Science",
+    "field": "Computer Science",
+    "start": "2020-10",
+    "end": "2024-07",
+    "grade": "Very Good",
+    "notes": [
+      "Object-oriented Programming",
+      "Data Structures & Algorithms",
+      "Software Engineering & Testing",
+      "Database Systems",
+      "Computer Networks",
+      "Operating Systems",
+      "System Design",
+      "Machine Learning"
+    ]
+  }
+]

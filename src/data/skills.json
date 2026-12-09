@@ -1,0 +1,238 @@
+[
+  {
+    "id": "programming-languages",
+    "label": "Programming Languages",
+    "order": 1,
+    "items": [
+      {
+        "name": "JavaScript",
+        "primary": true
+      },
+      {
+        "name": "TypeScript",
+        "primary": true
+      },
+      {
+        "name": "Java",
+        "primary": true
+      },
+      {
+        "name": "SQL",
+        "primary": false
+      },
+      {
+        "name": "Bash/Shell",
+        "primary": false
+      }
+    ]
+  },
+  {
+    "id": "node-js-ecosystem",
+    "label": "Node.js Ecosystem",
+    "order": 2,
+    "items": [
+      {
+        "name": "NestJS",
+        "primary": true
+      },
+      {
+        "name": "Express.js",
+        "primary": true
+      },
+      {
+        "name": "Fastify",
+        "primary": true
+      }
+    ]
+  },
+  {
+    "id": "java-spring",
+    "label": "Java & Spring",
+    "order": 3,
+    "items": [
+      {
+        "name": "Spring Boot",
+        "primary": true
+      },
+      {
+        "name": "Spring Security",
+        "primary": true
+      },
+      {
+        "name": "Spring Data JPA",
+        "primary": true
+      },
+      {
+        "name": "Hibernate",
+        "primary": false
+      }
+    ]
+  },
+  {
+    "id": "databases-streaming",
+    "label": "Databases & Streaming",
+    "order": 4,
+    "items": [
+      {
+        "name": "MySQL",
+        "primary": true
+      },
+      {
+        "name": "PostgreSQL",
+        "primary": true
+      },
+      {
+        "name": "MongoDB",
+        "primary": true
+      },
+      {
+        "name": "Elasticsearch",
+        "primary": false
+      },
+      {
+        "name": "Redis",
+        "primary": false
+      },
+      {
+        "name": "Apache Kafka",
+        "primary": false
+      }
+    ]
+  },
+  {
+    "id": "cloud-infrastructure",
+    "label": "Cloud & Infrastructure",
+    "order": 5,
+    "items": [
+      {
+        "name": "Docker",
+        "primary": true
+      },
+      {
+        "name": "Kubernetes",
+        "primary": true
+      },
+      {
+        "name": "Linux",
+        "primary": true
+      },
+      {
+        "name": "KVM/QEMU",
+        "primary": false
+      }
+    ]
+  },
+  {
+    "id": "architecture-design",
+    "label": "Architecture & Design",
+    "order": 6,
+    "items": [
+      {
+        "name": "Microservices",
+        "primary": true
+      },
+      {
+        "name": "SaaS Multi-Tenancy",
+        "primary": true
+      },
+      {
+        "name": "Event-Driven Design (EDD)",
+        "primary": true
+      },
+      {
+        "name": "Domain-Driven Design (DDD)",
+        "primary": false
+      },
+      {
+        "name": "CQRS",
+        "primary": false
+      },
+      {
+        "name": "Hexagonal Architecture",
+        "primary": false
+      },
+      {
+        "name": "Clean Architecture",
+        "primary": false
+      }
+    ]
+  },
+  {
+    "id": "networking-security",
+    "label": "Networking & Security",
+    "order": 7,
+    "items": [
+      {
+        "name": "gRPC",
+        "primary": true
+      },
+      {
+        "name": "GraphQL",
+        "primary": true
+      },
+      {
+        "name": "RESTful APIs",
+        "primary": true
+      },
+      {
+        "name": "OAuth 2.0",
+        "primary": false
+      },
+      {
+        "name": "SSL/TLS",
+        "primary": false
+      },
+      {
+        "name": "DNS Management",
+        "primary": false
+      },
+      {
+        "name": "Firewall/VPN Configuration",
+        "primary": false
+      },
+      {
+        "name": "WebSockets",
+        "primary": false
+      }
+    ]
+  },
+  {
+    "id": "tools-leadership",
+    "label": "Tools & Leadership",
+    "order": 8,
+    "items": [
+      {
+        "name": "Git",
+        "primary": true
+      },
+      {
+        "name": "GitHub/GitLab",
+        "primary": true
+      },
+      {
+        "name": "Team Leadership",
+        "primary": true
+      },
+      {
+        "name": "Technical Mentoring",
+        "primary": false
+      },
+      {
+        "name": "Agile/Scrum",
+        "primary": false
+      },
+      {
+        "name": "Strategic Roadmap Planning",
+        "primary": false
+      },
+      {
+        "name": "CI/CD",
+        "primary": false
+      },
+      {
+        "name": "n8n Automation",
+        "primary": false
+      }
+    ]
+  }
+]
