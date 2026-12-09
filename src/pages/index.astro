@@ -6,10 +6,18 @@ import Experience from '../components/sections/Experience.astro';
 import Skills from '../components/sections/Skills.astro';
 import About from '../components/sections/About.astro';
 import Contact from '../components/sections/Contact.astro';
+import JsonLd from '../components/seo/JsonLd.astro';
 import { profile } from '../lib/profile';
+import { homeGraph } from '../lib/structured-data';
+import { clip } from '../lib/site';
+
+const description = clip(
+  `${profile.role} in ${profile.location}. ${profile.headline}, with deep experience in microservices, Kubernetes and SaaS platforms.`,
+);
 ---
 
-<BaseLayout title={`${profile.name} — ${profile.role}`} description={profile.headline}>
+<BaseLayout description={description} type="profile">
+  <JsonLd slot="head" data={await homeGraph()} />
   <main id="main">
     <Hero />
     <SelectedWork />
