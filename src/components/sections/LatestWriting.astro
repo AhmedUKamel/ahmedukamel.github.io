@@ -1,0 +1,79 @@
+---
+import { getPosts, minutesFor } from '../../lib/posts';
+import { formatPostDate, isoDate } from '../../lib/writing';
+import SectionHeading from '../ui/SectionHeading.astro';
+import Card from '../ui/Card.astro';
+
+const posts = (await getPosts()).slice(0, 3);
+---
+
+{posts.length > 0 && (
+  <section id="writing" class="section" aria-labelledby="writing-title">
+    <div class="container">
+      <div data-reveal>
+        <SectionHeading eyebrow="Latest writing" title="Writing" id="writing-title" />
+      </div>
+      <ul role="list" class="grid">
+        {posts.map((p, i) => (
+          <li data-reveal style={`--i: ${i}`}>
+            <Card as="article" interactive>
+              <p class="meta mono tabular">
+                <time datetime={isoDate(p.data.published)}>{formatPostDate(p.data.published)}</time>
+                {' · '}
+                {minutesFor(p)} min read
+              </p>
+              <h3>
+                <a href={`/writing/${p.id}`} data-card-link>
+                  {p.data.title}
+                </a>
+              </h3>
+              <p class="desc">{p.data.description}</p>
+            </Card>
+          </li>
+        ))}
+      </ul>
+      <p class="all">
+        <a href="/writing">All writing →</a>
+      </p>
+    </div>
+  </section>
+)}
+
+<style>
+  @layer components {
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+      gap: var(--space-5);
+    }
+
+    .grid :global(.card) {
+      block-size: 100%;
+    }
+
+    .meta {
+      font-size: var(--text-xs);
+      color: var(--color-text-subtle);
+    }
+
+    h3 {
+      margin-block: var(--space-2);
+      font-size: var(--text-lg);
+    }
+
+    h3 a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .desc {
+      font-size: var(--text-sm);
+      color: var(--color-text-muted);
+    }
+
+    .all {
+      margin-block-start: var(--space-5);
+      font-size: var(--text-sm);
+    }
+  }
+</style>

@@ -8,6 +8,10 @@ const projects = readdirSync('./dist/projects')
   .filter((f) => f.endsWith('.html'))
   .map((f) => `/projects/${f.replace(/\.html$/, '')}`);
 
+const posts = readdirSync('./dist/writing')
+  .filter((f) => f.endsWith('.html'))
+  .map((f) => `/writing/${f.replace(/\.html$/, '')}`);
+
 module.exports = {
   ci: {
     collect: {
@@ -15,7 +19,12 @@ module.exports = {
       // such as /projects/lms. `astro preview` serves uncompressed, which skews simulated LCP.
       startServerCommand: 'pnpm exec serve dist --listen 4398 --no-clipboard',
       startServerReadyPattern: 'Accepting connections',
-      url: [`${ORIGIN}/`, ...projects.slice(0, 2).map((p) => `${ORIGIN}${p}`)],
+      url: [
+        `${ORIGIN}/`,
+        ...projects.slice(0, 2).map((p) => `${ORIGIN}${p}`),
+        `${ORIGIN}/writing`,
+        ...posts.slice(0, 1).map((p) => `${ORIGIN}${p}`),
+      ],
       numberOfRuns: 3,
       // No preset: Lighthouse's default is mobile emulation with simulated throttling.
       settings: { chromeFlags: '--no-sandbox' },

@@ -10,6 +10,9 @@ describe('site helpers', () => {
   it('maps routes to OG images', () => {
     expect(ogImagePath('/')).toBe('/og/index.png');
     expect(ogImagePath('/projects/lms')).toBe('/og/projects/lms.png');
+    expect(ogImagePath('/writing/my-post')).toBe('/og/writing/my-post.png');
+    expect(ogImagePath('/writing')).toBe('/og/index.png');
+    expect(ogImagePath('/writing/tags/astro')).toBe('/og/index.png');
     expect(ogImagePath('/styleguide')).toBe('/og/index.png');
   });
   it('clips on a word boundary', () => {

@@ -14,9 +14,12 @@ interface Props {
   type?: 'website' | 'article' | 'profile';
   publishedTime?: string;
   modifiedTime?: string;
+  canonical?: string;
+  tags?: string[];
 }
 
-const { title, description, noindex, type, publishedTime, modifiedTime } = Astro.props;
+const { title, description, noindex, type, publishedTime, modifiedTime, canonical, tags } =
+  Astro.props;
 ---
 
 <!doctype html>
@@ -32,7 +35,7 @@ const { title, description, noindex, type, publishedTime, modifiedTime } = Astro
         }
       })();
     </script>
-    <Seo {title} {description} {noindex} {type} {publishedTime} {modifiedTime} />
+    <Seo {title} {description} {noindex} {type} {publishedTime} {modifiedTime} {canonical} {tags} />
     <slot name="head" />
     {/* No font preload on purpose: it made the hero headline wait for the 48 KB font on slow links
         (LCP ≈ 1.8 s vs ≈ 1.1 s). `Inter Fallback` is metric-matched, so the swap costs CLS ≈ 0.01. */}

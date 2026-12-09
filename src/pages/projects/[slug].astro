@@ -5,6 +5,8 @@ import Figure from '../../components/mdx/Figure.astro';
 import Diagram from '../../components/mdx/Diagram.astro';
 import Callout from '../../components/mdx/Callout.astro';
 import Metric from '../../components/mdx/Metric.astro';
+import H2 from '../../components/mdx/H2.astro';
+import H3 from '../../components/mdx/H3.astro';
 
 export async function getStaticPaths() {
   const projects = (await getCollection('projects', (p) => !p.data.draft)).sort(
@@ -21,5 +23,5 @@ const { Content } = await render(project);
 ---
 
 <CaseStudyLayout project={project} prev={prev} next={next}>
-  <Content components={{ Figure, Diagram, Callout, Metric }} />
+  <Content components={{ Figure, Diagram, Callout, Metric, h2: H2, h3: H3 }} />
 </CaseStudyLayout>

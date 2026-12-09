@@ -1,0 +1,26 @@
+---
+import { render } from 'astro:content';
+import PostLayout from '../../layouts/PostLayout.astro';
+import Figure from '../../components/mdx/Figure.astro';
+import Diagram from '../../components/mdx/Diagram.astro';
+import Callout from '../../components/mdx/Callout.astro';
+import Metric from '../../components/mdx/Metric.astro';
+import H2 from '../../components/mdx/H2.astro';
+import H3 from '../../components/mdx/H3.astro';
+import { getPosts, minutesFor } from '../../lib/posts';
+
+export async function getStaticPaths() {
+  const posts = await getPosts(); // newest first
+  return posts.map((post, i) => ({
+    params: { slug: post.id },
+    props: { post, newer: posts[i - 1], older: posts[i + 1] },
+  }));
+}
+
+const { post, newer, older } = Astro.props;
+const { Content, headings } = await render(post);
+---
+
+<PostLayout post={post} headings={headings} minutes={minutesFor(post)} older={older} newer={newer}>
+  <Content components={{ Figure, Diagram, Callout, Metric, h2: H2, h3: H3 }} />
+</PostLayout>

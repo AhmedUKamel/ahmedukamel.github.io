@@ -1,0 +1,80 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import SectionHeading from '../../../components/ui/SectionHeading.astro';
+import { getPosts, getTags, minutesFor } from '../../../lib/posts';
+import { formatPostDate, isoDate, tagSlug } from '../../../lib/writing';
+
+export async function getStaticPaths() {
+  const [tags, posts] = [await getTags(), await getPosts()];
+  return tags.map(({ tag, slug }) => ({
+    params: { tag: slug },
+    props: { tag, posts: posts.filter((p) => p.data.tags.some((t) => tagSlug(t) === slug)) },
+  }));
+}
+
+const { tag, posts } = Astro.props;
+---
+
+<BaseLayout title={`Writing: ${tag}`} description={`Posts tagged “${tag}”.`}>
+  <main id="main" tabindex="-1" class="section">
+    <div class="container container--narrow">
+      <p class="back">
+        <a href="/writing">← All writing</a>
+      </p>
+      <SectionHeading eyebrow="Tag" title={tag} id="tag-title" as="h1" />
+      <ul role="list" class="posts">
+        {posts.map((p) => (
+          <li>
+            <time class="mono tabular" datetime={isoDate(p.data.published)}>
+              {formatPostDate(p.data.published)}
+            </time>
+            <a class="title" href={`/writing/${p.id}`}>
+              {p.data.title}
+            </a>
+            <span class="mono tabular read">{minutesFor(p)} min</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </main>
+</BaseLayout>
+
+<style>
+  @layer components {
+    .back {
+      margin-block-end: var(--space-5);
+      font-size: var(--text-sm);
+    }
+
+    .posts li {
+      display: grid;
+      grid-template-columns: 8rem 1fr auto;
+      gap: var(--space-4);
+      align-items: baseline;
+      padding-block: var(--space-3);
+      border-block-end: 1px solid var(--color-border);
+    }
+
+    .posts li time,
+    .read {
+      font-size: var(--text-sm);
+      color: var(--color-text-subtle);
+    }
+
+    .title {
+      color: var(--color-text);
+      font-weight: var(--weight-medium);
+      text-decoration: none;
+    }
+
+    @media (max-width: 40rem) {
+      .posts li {
+        grid-template-columns: 1fr auto;
+      }
+
+      .posts li time {
+        grid-column: 1 / -1;
+      }
+    }
+  }
+</style>

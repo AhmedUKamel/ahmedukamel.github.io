@@ -1,0 +1,50 @@
+---
+title: Rebuilding this site as a static, tested, budgeted portfolio
+description: Why the portfolio moved to Astro with typed content, and the checks that keep it fast and accessible.
+published: 2026-12-09
+tags: [astro, performance, accessibility]
+---
+
+The previous version of this site rendered everything on the client from a JSON file. The
+rebuild keeps the content in the repository but ships it as plain HTML, then makes the
+quality bar something a CI job enforces rather than something I remember to check.
+
+## Content is data, and data is validated
+
+Every section is driven by a typed content collection. A malformed date or a missing field
+fails the build instead of producing a half-empty page.
+
+```ts title="src/content.config.ts"
+const posts = defineCollection({
+  loader: glob({ pattern: '**/*.mdx', base: './src/content/posts' }),
+  schema: z.object({
+    title: z.string(),
+    description: z.string().max(160),
+    published: z.coerce.date(),
+    draft: z.boolean().default(false),
+  }),
+});
+```
+
+The `description` limit is deliberate: it is the length search engines show as a snippet, so
+the schema enforces it at the source.
+
+## Budgets instead of intentions
+
+The home page has hard budgets, checked after every build:
+
+- Eager JavaScript stays under 15 KB gzipped.
+- CSS for any page stays under 20 KB gzipped.
+- Lighthouse runs in CI against the built site.
+
+### Accessibility is a test, not a review
+
+Every page is scanned with axe-core in both the light and dark theme, and the interactive
+states (command palette, mobile menu, form errors) are scanned too. A contrast regression
+fails the pipeline the same way a type error does.
+
+## What I would do differently
+
+I would add the budget checks first. Retrofitting limits onto an existing bundle means
+arguing with numbers that already exist; setting them up front means the first feature that
+breaks one is the one that has to justify itself.

@@ -91,3 +91,50 @@ export function caseStudyGraph(project: CollectionEntry<'projects'>) {
     ],
   };
 }
+
+/** BlogPosting + BreadcrumbList for a post. */
+export function postGraph(
+  post: {
+    id: string;
+    data: {
+      title: string;
+      description: string;
+      published: Date;
+      updated?: Date;
+      tags: string[];
+      canonical?: string;
+    };
+  },
+  minutes: number,
+) {
+  const { data, id } = post;
+  const url = absoluteUrl(`/writing/${id}`);
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'BlogPosting',
+        headline: data.title,
+        description: data.description,
+        url: data.canonical ?? url,
+        mainEntityOfPage: data.canonical ?? url,
+        image: absoluteUrl(`/og/writing/${id}.png`),
+        datePublished: data.published.toISOString(),
+        dateModified: (data.updated ?? data.published).toISOString(),
+        author: { '@id': PERSON_ID },
+        publisher: { '@id': PERSON_ID },
+        keywords: data.tags.join(', '),
+        timeRequired: `PT${minutes}M`,
+        inLanguage: 'en',
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL },
+          { '@type': 'ListItem', position: 2, name: 'Writing', item: `${SITE_URL}/writing` },
+          { '@type': 'ListItem', position: 3, name: data.title, item: url },
+        ],
+      },
+    ],
+  };
+}

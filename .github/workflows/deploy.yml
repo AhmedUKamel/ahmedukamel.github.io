@@ -4,6 +4,9 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # Weekly rebuild keeps the GitHub stats on the home page fresh.
+  schedule:
+    - cron: '0 6 * * 1'
 
 permissions:
   contents: read
@@ -23,9 +26,14 @@ jobs:
       # Cloudflare Web Analytics; only loads in production builds when the token variable is set.
       PUBLIC_ANALYTICS: 'true'
       PUBLIC_CF_ANALYTICS_TOKEN: ${{ vars.PUBLIC_CF_ANALYTICS_TOKEN }}
+      # Read-only fine-grained token (Actions secret). Build-time only; the strip is hidden without it.
+      GH_READ_TOKEN: ${{ secrets.GH_READ_TOKEN }}
     steps:
       - uses: actions/checkout@v4
       - uses: withastro/action@v3
+        with:
+          # Also renders the résumé PDF from /resume so it can never drift from the site data.
+          build-cmd: pnpm build && pnpm exec playwright install --with-deps chromium && pnpm resume:pdf --strict
 
   deploy:
     needs: build

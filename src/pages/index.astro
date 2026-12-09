@@ -2,8 +2,10 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/sections/Hero.astro';
 import SelectedWork from '../components/sections/SelectedWork.astro';
+import OpenSource from '../components/sections/OpenSource.astro';
 import Experience from '../components/sections/Experience.astro';
 import Skills from '../components/sections/Skills.astro';
+import LatestWriting from '../components/sections/LatestWriting.astro';
 import About from '../components/sections/About.astro';
 import Contact from '../components/sections/Contact.astro';
 import JsonLd from '../components/seo/JsonLd.astro';
@@ -21,8 +23,10 @@ const description = clip(
   <main id="main" tabindex="-1">
     <Hero />
     <SelectedWork />
+    <OpenSource />
     <Experience />
     <Skills />
+    <LatestWriting />
     <About />
     <Contact />
   </main>

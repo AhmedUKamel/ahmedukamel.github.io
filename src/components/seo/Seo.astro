@@ -11,6 +11,9 @@ interface Props {
   modifiedTime?: string;
   noindex?: boolean;
   xHandle?: string;
+  /** Overrides the canonical URL, e.g. for a post first published elsewhere. */
+  canonical?: string;
+  tags?: string[];
 }
 
 const {
@@ -23,10 +26,12 @@ const {
   modifiedTime,
   noindex = false,
   xHandle,
+  canonical: canonicalOverride,
+  tags = [],
 } = Astro.props;
 
 const fullTitle = title ? `${title} — ${SITE_NAME}` : `${SITE_NAME} — Senior Software Engineer`;
-const canonical = absoluteUrl(Astro.url.pathname);
+const canonical = canonicalOverride ?? absoluteUrl(Astro.url.pathname);
 const ogImage = image ?? absoluteUrl(ogImagePath(Astro.url.pathname));
 const ogAlt = imageAlt ?? `${title ?? SITE_NAME} — preview card`;
 ---
@@ -56,6 +61,7 @@ const ogAlt = imageAlt ?? `${title ?? SITE_NAME} — preview card`;
 )}
 {publishedTime && <meta property="article:published_time" content={publishedTime} />}
 {modifiedTime && <meta property="article:modified_time" content={modifiedTime} />}
+{type === 'article' && tags.map((t) => <meta property="article:tag" content={t} />)}
 
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content={fullTitle} />
@@ -71,3 +77,4 @@ const ogAlt = imageAlt ?? `${title ?? SITE_NAME} — preview card`;
 <meta name="theme-color" content="#fbf8f5" media="(prefers-color-scheme: light)" />
 <meta name="theme-color" content="#0d1620" media="(prefers-color-scheme: dark)" />
 <link rel="sitemap" href="/sitemap-index.xml" />
+<link rel="alternate" type="application/rss+xml" title={`${SITE_NAME} — Writing`} href="/rss.xml" />

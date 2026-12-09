@@ -1,0 +1,301 @@
+---
+import type { MarkdownHeading } from 'astro';
+import { Picture } from 'astro:assets';
+import BaseLayout from './BaseLayout.astro';
+import Prose from '../components/layout/Prose.astro';
+import JsonLd from '../components/seo/JsonLd.astro';
+import Button from '../components/ui/Button.astro';
+import type { Post } from '../lib/posts';
+import { postGraph } from '../lib/structured-data';
+import { formatPostDate, isoDate, tagSlug } from '../lib/writing';
+
+interface Props {
+  post: Post;
+  headings: MarkdownHeading[];
+  minutes: number;
+  /** Older / newer neighbours in publication order. */
+  older?: Post;
+  newer?: Post;
+}
+
+const { post, headings, minutes, older, newer } = Astro.props;
+const { data } = post;
+const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
+const showUpdated = data.updated && isoDate(data.updated) !== isoDate(data.published);
+---
+
+<BaseLayout
+  title={data.title}
+  description={data.description}
+  type="article"
+  publishedTime={data.published.toISOString()}
+  modifiedTime={(data.updated ?? data.published).toISOString()}
+  canonical={data.canonical}
+  tags={data.tags}
+>
+  <JsonLd slot="head" data={postGraph(post, minutes)} />
+  <main id="main" tabindex="-1" class="post">
+    <div class="shell">
+      <article class="article">
+        <p class="back">
+          <a href="/writing">← All writing</a>
+        </p>
+
+        <header class="head">
+          <p class="meta mono tabular">
+            <time datetime={isoDate(data.published)}>{formatPostDate(data.published)}</time>
+            {' · '}
+            {minutes} min read
+            {showUpdated && (
+              <>
+                {' · '}Updated{' '}
+                <time datetime={isoDate(data.updated!)}>{formatPostDate(data.updated!)}</time>
+              </>
+            )}
+          </p>
+          <h1>{data.title}</h1>
+          <p class="lead">{data.description}</p>
+          {data.tags.length > 0 && (
+            <ul role="list" class="cluster">
+              {data.tags.map((t) => (
+                <li>
+                  <a class="chip" href={`/writing/tags/${tagSlug(t)}`}>
+                    {t}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )}
+          {data.canonical && (
+            <p class="note">
+              Originally published at{' '}
+              <a href={data.canonical}>{new URL(data.canonical).hostname}</a>.
+            </p>
+          )}
+        </header>
+
+        {toc.length > 1 && (
+          <details class="toc-inline">
+            <summary>On this page</summary>
+            <ol role="list">
+              {toc.map((h) => (
+                <li class:list={{ sub: h.depth === 3 }}>
+                  <a href={`#${h.slug}`}>{h.text}</a>
+                </li>
+              ))}
+            </ol>
+          </details>
+        )}
+
+        {data.cover && (
+          <Picture
+            src={data.cover}
+            alt={data.coverAlt ?? ''}
+            formats={['avif', 'webp']}
+            widths={[480, 800, 1200]}
+            sizes="(min-width: 46rem) 46rem, 100vw"
+            class="cover"
+            loading="eager"
+            fetchpriority="high"
+          />
+        )}
+
+        <Prose>
+          <slot />
+        </Prose>
+
+        <nav class="pager" aria-label="More writing">
+          {older ? <a href={`/writing/${older.id}`}>← {older.data.title}</a> : <span />}
+          {newer && <a href={`/writing/${newer.id}`}>{newer.data.title} →</a>}
+        </nav>
+      </article>
+
+      {toc.length > 1 && (
+        <aside class="rail" aria-label="Table of contents">
+          <p class="rail-title mono">On this page</p>
+          <ol role="list">
+            {toc.map((h) => (
+              <li class:list={{ sub: h.depth === 3 }}>
+                <a href={`#${h.slug}`}>{h.text}</a>
+              </li>
+            ))}
+          </ol>
+        </aside>
+      )}
+    </div>
+
+    <aside class="band">
+      <div class="container container--narrow band-inner">
+        <h2>Want to talk about this?</h2>
+        <Button href="/#contact" variant="primary" icon="lucide:arrow-right" iconPosition="end">
+          Get in touch
+        </Button>
+      </div>
+    </aside>
+  </main>
+</BaseLayout>
+
+<style>
+  @layer components {
+    .post {
+      padding-block-start: var(--space-7);
+    }
+
+    .shell {
+      inline-size: min(100% - 2 * var(--gutter), var(--container-narrow));
+      margin-inline: auto;
+    }
+
+    @media (min-width: 80rem) {
+      .shell {
+        display: grid;
+        grid-template-columns: minmax(0, var(--container-narrow)) 14rem;
+        gap: var(--space-8);
+        inline-size: min(100% - 2 * var(--gutter), 66rem);
+        align-items: start;
+      }
+    }
+
+    .back {
+      margin-block-end: var(--space-6);
+      font-size: var(--text-sm);
+    }
+
+    .head {
+      display: grid;
+      gap: var(--space-4);
+      justify-items: start;
+      margin-block-end: var(--space-7);
+    }
+
+    .meta {
+      font-size: var(--text-sm);
+      color: var(--color-text-subtle);
+    }
+
+    .lead {
+      font-size: var(--text-xl);
+      color: var(--color-text-muted);
+    }
+
+    .note {
+      font-size: var(--text-sm);
+      color: var(--color-text-muted);
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      min-block-size: 2.75rem;
+      padding-inline: var(--space-3);
+      border-radius: var(--radius-full);
+      background: var(--color-surface-muted);
+      color: var(--color-text-muted);
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      text-decoration: none;
+    }
+
+    .chip:hover {
+      color: var(--color-text);
+    }
+
+    .post :global(.cover) {
+      inline-size: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      margin-block-end: var(--space-7);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+    }
+
+    .toc-inline {
+      margin-block-end: var(--space-6);
+      padding: var(--space-3) var(--space-4);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      background: var(--color-surface);
+    }
+
+    .toc-inline summary {
+      min-block-size: 2.75rem;
+      display: flex;
+      align-items: center;
+      cursor: pointer;
+      font-weight: var(--weight-medium);
+    }
+
+    .toc-inline ol,
+    .rail ol {
+      display: grid;
+      gap: var(--space-1);
+    }
+
+    .toc-inline a,
+    .rail a {
+      display: block;
+      padding-block: var(--space-2);
+      color: var(--color-text-muted);
+      font-size: var(--text-sm);
+      text-decoration: none;
+    }
+
+    .toc-inline a:hover,
+    .rail a:hover {
+      color: var(--color-text);
+    }
+
+    .sub {
+      padding-inline-start: var(--space-4);
+    }
+
+    .rail {
+      display: none;
+    }
+
+    @media (min-width: 80rem) {
+      .toc-inline {
+        display: none;
+      }
+
+      .rail {
+        display: block;
+        position: sticky;
+        inset-block-start: calc(var(--header-h) + var(--space-6));
+        max-block-size: calc(100dvh - var(--header-h) - var(--space-8));
+        overflow-y: auto;
+        padding-block-start: var(--space-8);
+      }
+    }
+
+    .rail-title {
+      margin-block-end: var(--space-2);
+      font-size: var(--text-xs);
+      letter-spacing: var(--tracking-wide);
+      text-transform: uppercase;
+      color: var(--color-text-subtle);
+    }
+
+    .pager {
+      display: flex;
+      justify-content: space-between;
+      gap: var(--space-4);
+      margin-block: var(--space-8);
+      padding-block-start: var(--space-5);
+      border-block-start: 1px solid var(--color-border);
+    }
+
+    .band {
+      padding-block: var(--space-8);
+      background: var(--color-surface-muted);
+    }
+
+    .band-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-4);
+    }
+  }
+</style>

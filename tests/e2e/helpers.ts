@@ -9,6 +9,16 @@ export const projectSlugs: string[] = readdirSync(
   .filter((f) => f.endsWith('.html'))
   .map((f) => f.replace(/\.html$/, ''));
 
+/** Slugs of every built post (`dist/writing/*.html`). */
+export const postSlugs: string[] = readdirSync(
+  fileURLToPath(new URL('../../dist/writing', import.meta.url)),
+)
+  .filter((f) => f.endsWith('.html'))
+  .map((f) => f.replace(/\.html$/, ''));
+
+/** Pages added by the Phase 7 extensions. */
+export const extensionPages = ['/writing', '/uses', '/now', '/resume'];
+
 export const SECTION_IDS = ['projects', 'experience', 'skills', 'about', 'contact'];
 
 /** Persist a theme choice before any page script runs (mirrors what the toggle stores). */
