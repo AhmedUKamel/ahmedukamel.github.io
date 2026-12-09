@@ -30,10 +30,19 @@ jobs:
       GH_READ_TOKEN: ${{ secrets.GH_READ_TOKEN }}
     steps:
       - uses: actions/checkout@v4
-      - uses: withastro/action@v3
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
         with:
-          # Also renders the résumé PDF from /resume so it can never drift from the site data.
-          build-cmd: pnpm build && pnpm exec playwright install --with-deps chromium && pnpm resume:pdf --strict
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      # Also renders the résumé PDF from /resume so it can never drift from the site data.
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm resume:pdf --strict
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
 
   deploy:
     needs: build
