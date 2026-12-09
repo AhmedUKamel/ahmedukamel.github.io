@@ -1,0 +1,96 @@
+[
+  {
+    "id": "skygate-senior",
+    "company": "SkyGate Company",
+    "companyUrl": "https://skygatecloud.com",
+    "logo": "../assets/logos/skygate-logo.svg",
+    "role": "Senior Software Engineer",
+    "employmentType": "Full-time",
+    "location": "Cairo, Egypt",
+    "remote": false,
+    "start": "2026-01",
+    "summary": "Leading the architectural transformation from monolithic to microservices, directing a team of junior developers and establishing engineering standards through code reviews, mentorship, and Agile delivery management.",
+    "highlights": [
+      "Spearheaded architectural transformation to distributed microservices framework",
+      "Architected high-availability patterns ensuring zero-downtime deployments",
+      "Directed team of junior developers while establishing engineering standards"
+    ],
+    "stack": [
+      "TypeScript",
+      "Node.js",
+      "NestJS",
+      "Microservices",
+      "Docker",
+      "Kubernetes",
+      "PostgreSQL",
+      "Redis",
+      "Kafka",
+      "gRPC",
+      "GraphQL"
+    ]
+  },
+  {
+    "id": "skygate-mid",
+    "company": "SkyGate Company",
+    "companyUrl": "https://skygatecloud.com",
+    "logo": "../assets/logos/skygate-logo.svg",
+    "role": "Mid-level Software Engineer",
+    "employmentType": "Full-time",
+    "location": "Cairo, Egypt",
+    "remote": false,
+    "start": "2024-10",
+    "summary": "Architected and deployed a greenfield cloud hosting platform with comprehensive networking, storage management, and business logic for subscription lifecycles, billing, and resource allocation.",
+    "highlights": [
+      "Reduced VPS deployment time by 70% (down to 30s)",
+      "Reduced Kubernetes cluster deployment time by 70% (down to 100s)",
+      "Engineered comprehensive networking layer with DNS, firewall, and VPN",
+      "Developed unified Block and Object storage management; built multi-tenant corporate branding and governance engine",
+      "Architected secure multi-tier meeting platform with encrypted recording"
+    ],
+    "stack": [
+      "TypeScript",
+      "Node.js",
+      "NestJS",
+      "Docker",
+      "Kubernetes",
+      "KVM/QEMU",
+      "PostgreSQL",
+      "MongoDB",
+      "Elasticsearch",
+      "Redis",
+      "n8n",
+      "OAuth 2.0",
+      "SSL/TLS"
+    ],
+    "end": "2025-12"
+  },
+  {
+    "id": "xtech-junior",
+    "company": "XTECH Company",
+    "companyUrl": "https://expotech.online",
+    "logo": "../assets/logos/expotech-logo.svg",
+    "role": "Junior Software Engineer",
+    "employmentType": "Full-time",
+    "location": "Cairo, Egypt",
+    "remote": false,
+    "start": "2024-01",
+    "summary": "Developed core backend infrastructure for multi-platform e-commerce and built scalable multi-tenant LMS from the ground up with granular 4-tier RBAC system.",
+    "highlights": [
+      "Developed multi-platform e-commerce backend with inventory tracking and order fulfillment",
+      "Built scalable multi-tenant Learning Management System (LMS) from scratch",
+      "Implemented granular 4-tier RBAC system (Student, Parent, Teacher, Employee)",
+      "Delivered specialized features including multilingual support and student registration"
+    ],
+    "stack": [
+      "Java",
+      "Spring Boot",
+      "Spring Security",
+      "Spring Data JPA",
+      "Hibernate",
+      "MySQL",
+      "Docker",
+      "REST API"
+    ],
+    "end": "2024-09"
+  }
+]

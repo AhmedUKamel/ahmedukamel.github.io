@@ -1,0 +1,60 @@
+[
+  {
+    "id": "github",
+    "label": "GitHub",
+    "url": "https://github.com/AhmedUKamel",
+    "icon": "simple-icons:github",
+    "handle": "AhmedUKamel",
+    "showInHero": true
+  },
+  {
+    "id": "linkedin",
+    "label": "LinkedIn",
+    "url": "https://www.linkedin.com/in/ahmedukamel",
+    "icon": "simple-icons:linkedin",
+    "handle": "ahmedukamel",
+    "showInHero": true
+  },
+  {
+    "id": "youtube",
+    "label": "YouTube",
+    "url": "https://www.youtube.com/@ahmedukamel",
+    "icon": "simple-icons:youtube",
+    "handle": "ahmedukamel"
+  },
+  {
+    "id": "telegram",
+    "label": "Telegram",
+    "url": "https://t.me/ahmedukamel",
+    "icon": "simple-icons:telegram",
+    "handle": "ahmedukamel"
+  },
+  {
+    "id": "codeforces",
+    "label": "Codeforces",
+    "url": "https://codeforces.com/profile/AhmedUKamel",
+    "icon": "simple-icons:codeforces",
+    "handle": "AhmedUKamel"
+  },
+  {
+    "id": "leetcode",
+    "label": "LeetCode",
+    "url": "https://leetcode.com/ahmedukamel",
+    "icon": "simple-icons:leetcode",
+    "handle": "ahmedukamel"
+  },
+  {
+    "id": "hackerrank",
+    "label": "HackerRank",
+    "url": "https://www.hackerrank.com/profile/ahmedukamel",
+    "icon": "simple-icons:hackerrank",
+    "handle": "ahmedukamel"
+  },
+  {
+    "id": "devto",
+    "label": "DEV.to",
+    "url": "https://dev.to/ahmedukamel",
+    "icon": "simple-icons:devdotto",
+    "handle": "ahmedukamel"
+  }
+]
