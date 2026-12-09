@@ -1,0 +1,254 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { Picture } from 'astro:assets';
+import BaseLayout from './BaseLayout.astro';
+import Button from '../components/ui/Button.astro';
+import Tag from '../components/ui/Tag.astro';
+import { formatYears } from '../lib/dates';
+import { SITE_NAME } from '../lib/site';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+  prev?: CollectionEntry<'projects'>;
+  next?: CollectionEntry<'projects'>;
+}
+
+const { project, prev, next } = Astro.props;
+const { data } = project;
+const l = data.links;
+const external = [
+  l.live && { href: l.live, label: 'Live', icon: 'lucide:globe' },
+  l.repo && { href: l.repo, label: 'Source', icon: 'simple-icons:github' },
+  l.googlePlay && { href: l.googlePlay, label: 'Google Play', icon: 'simple-icons:googleplay' },
+  l.appStore && { href: l.appStore, label: 'App Store', icon: 'simple-icons:appstore' },
+  l.caseStudyExternal && {
+    href: l.caseStudyExternal,
+    label: 'Case study',
+    icon: 'lucide:file-text',
+  },
+].filter(Boolean) as { href: string; label: string; icon: string }[];
+---
+
+<BaseLayout title={`${data.title} — ${SITE_NAME}`} description={data.tagline}>
+  <main id="main" class="case">
+    <article class="container container--narrow">
+      <p class="back">
+        <a href="/#projects">← Back to work</a>
+      </p>
+
+      <header class="head">
+        <p class="meta mono tabular">
+          {data.categories.join(' · ')} · {formatYears(data.period.start, data.period.end)} ·{' '}
+          {data.context} · {data.role}
+        </p>
+        <h1>{data.title}</h1>
+        <p class="lead">{data.tagline}</p>
+        {external.length > 0 && (
+          <div class="cluster">
+            {external.map((x) => (
+              <Button href={x.href} icon={x.icon} external>
+                {x.label}
+              </Button>
+            ))}
+          </div>
+        )}
+      </header>
+
+      {data.metrics.length > 0 && (
+        <dl class="metrics">
+          {data.metrics.map((m) => (
+            <div>
+              <dt>{m.label}</dt>
+              <dd>{m.value}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
+
+      {data.cover && (
+        <Picture
+          src={data.cover}
+          alt={data.coverAlt ?? ''}
+          formats={['avif', 'webp']}
+          widths={[480, 800, 1200, 1600]}
+          sizes="(min-width: 46rem) 46rem, 100vw"
+          class="cover"
+          loading="eager"
+          fetchpriority="high"
+        />
+      )}
+
+      <div class="prose">
+        <slot />
+      </div>
+
+      <p class="stack-label mono">Stack</p>
+      <div class="cluster">
+        {data.stack.map((t) => (
+          <Tag label={t} />
+        ))}
+      </div>
+
+      <nav class="pager" aria-label="Other projects">
+        {prev ? <a href={`/projects/${prev.id}`}>← {prev.data.title}</a> : <span />}
+        {next && <a href={`/projects/${next.id}`}>{next.data.title} →</a>}
+      </nav>
+    </article>
+
+    <aside class="band">
+      <div class="container container--narrow band-inner">
+        <h2>Like what you see?</h2>
+        <Button href="/#contact" variant="primary" icon="lucide:arrow-right" iconPosition="end">
+          Get in touch
+        </Button>
+      </div>
+    </aside>
+  </main>
+</BaseLayout>
+
+<style>
+  @layer components {
+    .case {
+      padding-block-start: var(--space-7);
+    }
+
+    .back {
+      margin-block-end: var(--space-6);
+      font-size: var(--text-sm);
+    }
+
+    .head {
+      display: grid;
+      gap: var(--space-4);
+      justify-items: start;
+      margin-block-end: var(--space-7);
+    }
+
+    .meta {
+      font-size: var(--text-sm);
+      color: var(--color-text-subtle);
+      text-transform: uppercase;
+      letter-spacing: var(--tracking-wide);
+    }
+
+    .lead {
+      font-size: var(--text-xl);
+      color: var(--color-text-muted);
+    }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
+      gap: var(--space-4);
+      margin-block-end: var(--space-7);
+      padding: var(--space-5);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      background: var(--color-surface);
+    }
+
+    .metrics dd {
+      margin: 0;
+      font-family: var(--font-mono);
+      font-size: var(--text-2xl);
+      font-weight: var(--weight-semibold);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .metrics dt {
+      order: 2;
+      font-size: var(--text-sm);
+      color: var(--color-text-muted);
+    }
+
+    .metrics div {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .case :global(.cover) {
+      inline-size: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      margin-block-end: var(--space-7);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+    }
+
+    .prose :global(h2) {
+      margin-block-start: var(--space-8);
+      padding-block-start: var(--space-4);
+      border-block-start: 1px solid var(--color-border);
+      font-size: var(--text-2xl);
+    }
+
+    .prose :global(h2:first-child) {
+      margin-block-start: 0;
+    }
+
+    .prose :global(p),
+    .prose :global(ul),
+    .prose :global(ol) {
+      margin-block-start: var(--space-4);
+    }
+
+    .prose :global(ul),
+    .prose :global(ol) {
+      padding-inline-start: var(--space-5);
+    }
+
+    .prose :global(li::marker) {
+      color: var(--color-accent);
+    }
+
+    .prose :global(a) {
+      text-decoration: underline;
+      text-decoration-color: var(--color-accent);
+    }
+
+    .prose :global(pre) {
+      margin-block-start: var(--space-4);
+      padding: var(--space-4);
+      overflow-x: auto;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      background: var(--color-surface);
+      font-size: var(--text-sm);
+    }
+
+    .prose :global(.astro-code),
+    .prose :global(.astro-code span) {
+      color: light-dark(var(--shiki-light), var(--shiki-dark));
+    }
+
+    .stack-label {
+      margin-block: var(--space-7) var(--space-3);
+      font-size: var(--text-xs);
+      letter-spacing: var(--tracking-wide);
+      text-transform: uppercase;
+      color: var(--color-text-subtle);
+    }
+
+    .pager {
+      display: flex;
+      justify-content: space-between;
+      gap: var(--space-4);
+      margin-block: var(--space-8);
+      padding-block-start: var(--space-5);
+      border-block-start: 1px solid var(--color-border);
+    }
+
+    .band {
+      padding-block: var(--space-8);
+      background: var(--color-surface-muted);
+    }
+
+    .band-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-4);
+    }
+  }
+</style>

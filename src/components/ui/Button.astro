@@ -1,0 +1,115 @@
+---
+import Icon from './Icon.astro';
+import VisuallyHidden from './VisuallyHidden.astro';
+
+interface Props {
+  href?: string;
+  variant?: 'primary' | 'secondary' | 'ghost';
+  size?: 'sm' | 'md';
+  icon?: string;
+  iconPosition?: 'start' | 'end';
+  external?: boolean;
+  download?: string;
+  type?: 'button' | 'submit';
+  class?: string;
+}
+
+const {
+  href,
+  variant = 'secondary',
+  size = 'md',
+  icon,
+  iconPosition = 'start',
+  external = false,
+  type = 'button',
+  class: className,
+  ...rest
+} = Astro.props;
+
+const Tag = href ? 'a' : 'button';
+const attrs = href
+  ? { href, ...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {}) }
+  : { type };
+---
+
+<Tag class:list={['btn', `btn--${variant}`, `btn--${size}`, className]} {...attrs} {...rest}>
+  {icon && iconPosition === 'start' && <Icon name={icon} />}
+  <span>
+    <slot />
+  </span>
+  {icon && iconPosition === 'end' && <Icon name={icon} />}
+  {external && <VisuallyHidden>(opens in new tab)</VisuallyHidden>}
+</Tag>
+
+<style>
+  @layer components {
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-2);
+      border: 1px solid transparent;
+      border-radius: var(--radius-md);
+      font-weight: var(--weight-medium);
+      line-height: 1;
+      text-decoration: none;
+      cursor: pointer;
+      transition:
+        background-color var(--duration-fast) var(--ease-out),
+        border-color var(--duration-fast) var(--ease-out),
+        translate var(--duration-fast) var(--ease-out);
+    }
+
+    .btn--md {
+      padding: var(--space-3) var(--space-5);
+      font-size: var(--text-base);
+    }
+
+    .btn--sm {
+      padding: var(--space-2) var(--space-4);
+      font-size: var(--text-sm);
+    }
+
+    .btn:hover {
+      text-decoration: none;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .btn:hover {
+        translate: 0 -1px;
+      }
+
+      .btn:active {
+        translate: 0 1px;
+      }
+    }
+
+    .btn--primary {
+      background: var(--color-accent);
+      color: var(--color-accent-fg);
+    }
+
+    .btn--primary:hover {
+      background: color-mix(in oklch, var(--color-accent) 88%, var(--color-text));
+    }
+
+    .btn--secondary {
+      background: var(--color-surface);
+      color: var(--color-text);
+      border-color: var(--color-border-strong);
+    }
+
+    .btn--secondary:hover {
+      background: var(--color-surface-muted);
+    }
+
+    .btn--ghost {
+      background: transparent;
+      color: var(--color-text);
+    }
+
+    .btn--ghost:hover {
+      background: var(--color-accent-soft);
+    }
+  }
+</style>

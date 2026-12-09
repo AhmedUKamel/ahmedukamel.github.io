@@ -1,0 +1,86 @@
+---
+// Static "system diagram": services and queues drawn from tokens; decorative only.
+---
+
+<div class="visual" aria-hidden="true">
+  <svg viewBox="0 0 400 320" fill="none">
+    <g class="link">
+      <path d="M200 70 V120" />
+      <path d="M200 160 L90 215" />
+      <path d="M200 160 V215" />
+      <path d="M200 160 L310 215" />
+      <path d="M90 255 V285" />
+      <path d="M310 255 V285" />
+    </g>
+    <g class="node">
+      <rect x="140" y="30" width="120" height="40" rx="10" class="accent" />
+      <rect x="140" y="120" width="120" height="40" rx="10" />
+      <rect x="30" y="215" width="120" height="40" rx="10" />
+      <rect x="140" y="215" width="120" height="40" rx="10" />
+      <rect x="250" y="215" width="120" height="40" rx="10" />
+    </g>
+    <g class="db">
+      <ellipse cx="90" cy="285" rx="30" ry="9" />
+      <ellipse cx="310" cy="285" rx="30" ry="9" />
+    </g>
+    <g class="label">
+      <text x="200" y="55">
+        gateway
+      </text>
+      <text x="200" y="145">
+        orchestrator
+      </text>
+      <text x="90" y="240">
+        auth
+      </text>
+      <text x="200" y="240">
+        billing
+      </text>
+      <text x="310" y="240">
+        events
+      </text>
+    </g>
+  </svg>
+</div>
+
+<style>
+  @layer components {
+    .visual {
+      padding: var(--space-5);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      background-color: var(--color-surface);
+      background-image: radial-gradient(var(--color-border) 1px, transparent 1px);
+      background-size: 16px 16px;
+    }
+
+    svg {
+      inline-size: 100%;
+    }
+
+    .link path {
+      stroke: var(--color-border-strong);
+      stroke-width: 1.5;
+      stroke-dasharray: 4 4;
+    }
+
+    .node rect,
+    .db ellipse {
+      fill: var(--color-surface);
+      stroke: var(--color-border-strong);
+      stroke-width: 1.5;
+    }
+
+    .node .accent {
+      fill: var(--color-accent-soft);
+      stroke: var(--color-accent);
+    }
+
+    .label text {
+      fill: var(--color-text-muted);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      text-anchor: middle;
+    }
+  }
+</style>

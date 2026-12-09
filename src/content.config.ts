@@ -1,4 +1,5 @@
-import { defineCollection, reference, z } from 'astro:content';
+import { defineCollection, reference } from 'astro:content';
+import { z } from 'astro/zod';
 import { file, glob } from 'astro/loaders';
 
 const yearMonth = z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/, 'Use YYYY-MM');
@@ -9,7 +10,7 @@ const experience = defineCollection({
     z.object({
       id: z.string(),
       company: z.string(),
-      companyUrl: z.string().url().optional(),
+      companyUrl: z.url().optional(),
       logo: image().optional(),
       role: z.string(),
       employmentType: z.enum(['Full-time', 'Part-time', 'Contract', 'Freelance', 'Internship']),
@@ -29,7 +30,7 @@ const education = defineCollection({
     z.object({
       id: z.string(),
       institution: z.string(),
-      institutionUrl: z.string().url().optional(),
+      institutionUrl: z.url().optional(),
       logo: image().optional(),
       degree: z.string(),
       field: z.string().optional(),
@@ -61,7 +62,7 @@ const socials = defineCollection({
   schema: z.object({
     id: z.string(),
     label: z.string(),
-    url: z.string().url(),
+    url: z.url(),
     icon: z.string(),
     handle: z.string().optional(),
     showInHero: z.boolean().default(false),
@@ -93,11 +94,11 @@ const projects = defineCollection({
           .default([]),
         links: z
           .object({
-            repo: z.string().url(),
-            live: z.string().url(),
-            googlePlay: z.string().url(),
-            appStore: z.string().url(),
-            caseStudyExternal: z.string().url(),
+            repo: z.url(),
+            live: z.url(),
+            googlePlay: z.url(),
+            appStore: z.url(),
+            caseStudyExternal: z.url(),
           })
           .partial()
           .default({}),

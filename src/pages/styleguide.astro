@@ -1,0 +1,129 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Button from '../components/ui/Button.astro';
+import Tag from '../components/ui/Tag.astro';
+import Card from '../components/ui/Card.astro';
+import Badge from '../components/ui/Badge.astro';
+import Icon from '../components/ui/Icon.astro';
+import SectionHeading from '../components/ui/SectionHeading.astro';
+
+const swatches = [
+  'bg',
+  'surface',
+  'surface-muted',
+  'border',
+  'border-strong',
+  'text',
+  'text-muted',
+  'text-subtle',
+  'accent',
+  'accent-soft',
+  'success',
+];
+const sizes = ['xs', 'sm', 'base', 'lg', 'xl', '2xl', '3xl', '4xl'];
+---
+
+<BaseLayout title="Styleguide" noindex>
+  <main id="main" class="container sg">
+    <SectionHeading
+      eyebrow="Internal"
+      title="Styleguide"
+      id="styleguide"
+      description="Tokens and base components. Not indexed."
+    />
+
+    <section class="stack" aria-labelledby="colors">
+      <h3 id="colors">Color</h3>
+      <ul class="swatches" role="list">
+        {swatches.map((s) => (
+          <li>
+            <span class="swatch" style={`background: var(--color-${s})`}></span>
+            <code>--color-{s}</code>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="stack" aria-labelledby="type">
+      <h3 id="type">Typography</h3>
+      {sizes.map((s) => (
+        <p style={`font-size: var(--text-${s}); max-inline-size: none`}>
+          --text-{s} — Distributed systems, quietly
+        </p>
+      ))}
+      <p class="mono tabular">
+        Mono · 2026-01 · 1,234,567 · <code>const x = 1</code>
+      </p>
+    </section>
+
+    <section class="stack" aria-labelledby="buttons">
+      <h3 id="buttons">Buttons</h3>
+      <div class="cluster">
+        <Button variant="primary" icon="lucide:mail">
+          Primary
+        </Button>
+        <Button variant="secondary">Secondary</Button>
+        <Button variant="ghost">Ghost</Button>
+        <Button
+          variant="secondary"
+          size="sm"
+          href="https://github.com"
+          external
+          icon="simple-icons:github"
+        >
+          External
+        </Button>
+        <Button variant="primary" size="sm">
+          Small
+        </Button>
+      </div>
+    </section>
+
+    <section class="stack" aria-labelledby="chips">
+      <h3 id="chips">Tags, badge, icons</h3>
+      <div class="cluster">
+        <Tag label="NestJS" primary />
+        <Tag label="PostgreSQL" />
+        <Tag label="Docker" />
+        <Badge tone="success" pulse>
+          Open to senior backend roles
+        </Badge>
+        <Icon name="lucide:mail" label="Email" />
+        <Icon name="simple-icons:linkedin" label="LinkedIn" />
+      </div>
+    </section>
+
+    <section class="stack" aria-labelledby="cards">
+      <h3 id="cards">Card</h3>
+      <Card interactive>
+        <h3>
+          <a href="#cards" data-card-link>
+            Interactive card
+          </a>
+        </h3>
+        <p class="muted">Whole card is clickable via one stretched link.</p>
+      </Card>
+    </section>
+  </main>
+</BaseLayout>
+
+<style>
+  .sg {
+    display: grid;
+    gap: var(--space-8);
+    padding-block: var(--space-7);
+  }
+  .swatches {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+    gap: var(--space-4);
+    padding: 0;
+  }
+  .swatch {
+    display: block;
+    block-size: 3rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    margin-block-end: var(--space-2);
+  }
+</style>

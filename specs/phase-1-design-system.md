@@ -28,15 +28,17 @@ Define with OKLCH for perceptual uniformity; provide hex fallbacks only if a tar
 | `--navy-900` | | `oklch(0.22 0.03 245)` | `#152231` |
 | `--navy-800` | | `oklch(0.29 0.04 245)` | `#1f3346` |
 | `--navy-700` | brand navy (current `#1b3c53` family) | `oklch(0.35 0.06 240)` | `#1b3c53` |
-| `--navy-500` | | `oklch(0.52 0.06 240)` | `#456882` |
+| `--navy-500` | | `oklch(0.50 0.06 240)` | tuned for 4.5:1 muted text |
 | `--sand-50` | lightest bg (light theme) | `oklch(0.98 0.008 70)` | `#fbf8f5` |
 | `--sand-100` | | `oklch(0.96 0.012 65)` | `#f6f0ea` |
 | `--sand-200` | | `oklch(0.91 0.02 60)` | `#e9ddd2` |
-| `--sand-400` | | `oklch(0.80 0.03 55)` | `#d2c1b6` |
+| `--sand-400` | | `oklch(0.64 0.03 55)` | tuned for 3:1 input borders |
 | `--amber-400` | accent (dark theme) | `oklch(0.78 0.11 70)` | `#e0a96a` |
-| `--amber-600` | accent (light theme) | `oklch(0.58 0.13 55)` | `#b06a2c` |
+| `--amber-600` | accent (light theme) | `oklch(0.50 0.12 55)` | tuned for 4.5:1 links / button |
 
 Exact values MUST be tuned so every text/background pair below meets contrast targets (verify with a contrast checker; record final values in this file).
+
+**Final values** live in `src/styles/tokens.css`; the three tuned primitives above differ from the original draft. Additional tuned semantic values: light `--color-text-subtle` = `oklch(0.50 0.03 240)`, dark `--color-border-strong` = `oklch(0.55 0.03 245)`, dark `--color-text-subtle` = `oklch(0.70 0.02 80)`.
 
 ### 2.2 Semantic tokens
 
@@ -86,6 +88,19 @@ Exact values MUST be tuned so every text/background pair below meets contrast ta
 | `--color-border-strong` on `--color-bg` (input borders) | 3:1 |
 
 **Banned:** any gradient using `#667eea`, `#764ba2`, `#f093fb`, `#f5576c`, `#28a745`/`#20c997`. No raw colors outside `tokens.css` (enforced by Stylelint, Phase 6).
+
+### 2.4 Verified contrast (OKLCH→sRGB, WCAG 2.x)
+
+| Pair | Light | Dark | Target |
+|---|---|---|---|
+| text / bg | 10.6 | 16.5 | 7 |
+| text / surface | 11.2 | 14.9 | 7 |
+| muted / bg | 5.6 | 9.5 | 4.5 |
+| muted / surface-muted | 5.3 | 7.0 | 4.5 |
+| subtle / bg | 5.6 | 7.1 | 4.5 |
+| accent / bg | 5.9 | 9.4 | 4.5 |
+| accent-fg / accent | 6.3 | 9.4 | 4.5 |
+| border-strong / bg | 3.2 | 4.0 | 3 |
 
 ## 3. Typography
 

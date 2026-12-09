@@ -1,0 +1,54 @@
+---
+interface Props {
+  tone?: 'success' | 'neutral';
+  pulse?: boolean;
+}
+
+const { tone = 'neutral', pulse = false } = Astro.props;
+---
+
+<span class:list={['badge', `badge--${tone}`, { 'badge--pulse': pulse }]}>
+  <span class="dot" aria-hidden="true"></span>
+  <slot />
+</span>
+
+<style>
+  @layer components {
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+      padding: var(--space-1) var(--space-3);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-full);
+      background: var(--color-surface);
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      color: var(--color-text-muted);
+    }
+
+    .dot {
+      inline-size: 0.5rem;
+      block-size: 0.5rem;
+      border-radius: var(--radius-full);
+      background: var(--color-text-subtle);
+    }
+
+    .badge--success .dot {
+      background: var(--color-success);
+    }
+
+    /* M8: slow opacity pulse on the dot only */
+    @media (prefers-reduced-motion: no-preference) {
+      .badge--pulse .dot {
+        animation: badge-pulse 2.4s ease-in-out infinite;
+      }
+    }
+
+    @keyframes badge-pulse {
+      50% {
+        opacity: 0.35;
+      }
+    }
+  }
+</style>

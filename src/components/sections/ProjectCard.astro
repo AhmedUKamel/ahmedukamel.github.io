@@ -1,0 +1,178 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { Image, Picture } from 'astro:assets';
+import { formatYears } from '../../lib/dates';
+import Card from '../ui/Card.astro';
+import Tag from '../ui/Tag.astro';
+import Icon from '../ui/Icon.astro';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+}
+
+const { project } = Astro.props;
+const { data } = project;
+const MAX_TAGS = 4;
+const tags = data.stack.slice(0, MAX_TAGS);
+const extra = data.stack.length - tags.length;
+---
+
+<Card as="article" interactive flush>
+  <div class="layout">
+    <div class="media" data-card-cover>
+      {data.cover ? (
+        <Picture
+          src={data.cover}
+          alt={data.coverAlt ?? ''}
+          formats={['avif', 'webp']}
+          widths={[480, 800, 1200, 1600]}
+          sizes="(min-width: 60rem) 50vw, 100vw"
+          loading="lazy"
+          decoding="async"
+        />
+      ) : (
+        <div class="placeholder" aria-hidden="true">
+          {data.logo ? (
+            <Image src={data.logo} alt="" width={96} class="logo" loading="lazy" />
+          ) : (
+            <span class="monogram">{data.title.slice(0, 2)}</span>
+          )}
+        </div>
+      )}
+    </div>
+    <div class="body">
+      <p class="meta">
+        <span>{data.categories.join(' · ')}</span>
+        <span class="tabular">{formatYears(data.period.start, data.period.end)}</span>
+      </p>
+      <h3>
+        <a href={`/projects/${project.id}`} data-card-link>
+          {data.title}
+        </a>
+      </h3>
+      <p class="tagline">{data.tagline}</p>
+      {data.impact && (
+        <p class="impact">
+          <Icon name="lucide:trending-up" />
+          {data.impact}
+        </p>
+      )}
+      <div class="cluster tags">
+        {tags.map((t) => (
+          <Tag label={t} />
+        ))}
+        {extra > 0 && <Tag label={`+${extra}`} />}
+      </div>
+      <p class="more">
+        Read case study{' '}
+        <span data-card-arrow aria-hidden="true">
+          →
+        </span>
+      </p>
+    </div>
+  </div>
+</Card>
+
+<style>
+  @layer components {
+    .layout {
+      display: grid;
+      block-size: 100%;
+    }
+
+    .media {
+      overflow: hidden;
+      aspect-ratio: 16 / 10;
+      background: var(--color-surface-muted);
+    }
+
+    .media :global(img) {
+      inline-size: 100%;
+      block-size: 100%;
+      object-fit: cover;
+    }
+
+    .placeholder {
+      display: grid;
+      place-items: center;
+      block-size: 100%;
+      background-image: radial-gradient(var(--color-border) 1px, transparent 1px);
+      background-size: 16px 16px;
+    }
+
+    .placeholder :global(.logo) {
+      inline-size: 5rem;
+      block-size: auto;
+      border-radius: var(--radius-md);
+    }
+
+    .monogram {
+      font-family: var(--font-mono);
+      font-size: var(--text-3xl);
+      color: var(--color-text-subtle);
+      text-transform: uppercase;
+    }
+
+    .body {
+      display: grid;
+      align-content: start;
+      gap: var(--space-3);
+      padding: var(--space-5);
+    }
+
+    .meta {
+      display: flex;
+      justify-content: space-between;
+      gap: var(--space-3);
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      letter-spacing: var(--tracking-wide);
+      text-transform: uppercase;
+      color: var(--color-text-subtle);
+    }
+
+    h3 a {
+      color: var(--color-text);
+      text-decoration: none;
+    }
+
+    .tagline {
+      color: var(--color-text-muted);
+    }
+
+    .impact {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      font-size: var(--text-sm);
+      font-weight: var(--weight-medium);
+    }
+
+    .impact :global(svg) {
+      color: var(--color-accent);
+    }
+
+    .more {
+      align-self: end;
+      justify-self: end;
+      font-size: var(--text-sm);
+      color: var(--color-accent);
+    }
+
+    .more [data-card-arrow] {
+      display: inline-block;
+    }
+
+    /* Wide card goes horizontal when its own container is large enough. */
+    @container (min-width: 50rem) {
+      .layout {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .media {
+        aspect-ratio: auto;
+        min-block-size: 100%;
+      }
+    }
+  }
+</style>

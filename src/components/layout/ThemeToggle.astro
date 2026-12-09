@@ -1,0 +1,50 @@
+---
+import Icon from '../ui/Icon.astro';
+---
+
+<button
+  type="button"
+  class="theme-toggle"
+  data-theme-toggle
+  aria-label="Theme: system. Activate to change."
+>
+  <Icon name="lucide:monitor" class="i-system" />
+  <Icon name="lucide:sun" class="i-light" />
+  <Icon name="lucide:moon" class="i-dark" />
+</button>
+
+<script>
+  import '../../scripts/theme';
+</script>
+
+<style>
+  @layer components {
+    .theme-toggle {
+      display: inline-grid;
+      place-items: center;
+      inline-size: 2.5rem;
+      block-size: 2.5rem;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      background: var(--color-surface);
+      color: var(--color-text);
+      cursor: pointer;
+    }
+
+    .theme-toggle:hover {
+      background: var(--color-surface-muted);
+    }
+
+    .theme-toggle :global(svg) {
+      grid-area: 1 / 1;
+      display: none;
+    }
+
+    .theme-toggle:not([data-mode]) :global(.i-system),
+    .theme-toggle[data-mode='system'] :global(.i-system),
+    .theme-toggle[data-mode='light'] :global(.i-light),
+    .theme-toggle[data-mode='dark'] :global(.i-dark) {
+      display: block;
+    }
+  }
+</style>

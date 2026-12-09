@@ -1,0 +1,82 @@
+---
+interface Props {
+  caption?: string;
+}
+const { caption } = Astro.props;
+const html = await Astro.slots.render('default');
+---
+
+<figure class="diagram" data-diagram>
+  <button type="button" class="open" data-diagram-open aria-label="Enlarge diagram">
+    <div set:html={html} />
+  </button>
+  {caption && <figcaption>{caption}</figcaption>}
+  <dialog class="zoom" aria-label={caption ?? 'Diagram'}>
+    <button type="button" class="close" data-diagram-close aria-label="Close diagram">
+      ×
+    </button>
+    <div set:html={html} />
+  </dialog>
+</figure>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-diagram]').forEach((root) => {
+    const dialog = root.querySelector('dialog')!;
+    root.querySelector('[data-diagram-open]')!.addEventListener('click', () => dialog.showModal());
+    root.querySelector('[data-diagram-close]')!.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', (e) => e.target === dialog && dialog.close());
+  });
+</script>
+
+<style>
+  @layer components {
+    .diagram {
+      margin-block: var(--space-6);
+    }
+
+    .open {
+      display: block;
+      inline-size: 100%;
+      padding: var(--space-4);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      background: var(--color-surface);
+      cursor: zoom-in;
+    }
+
+    .open :global(svg) {
+      inline-size: 100%;
+      block-size: auto;
+    }
+
+    figcaption {
+      margin-block-start: var(--space-2);
+      font-size: var(--text-sm);
+      color: var(--color-text-subtle);
+    }
+
+    .zoom {
+      inline-size: min(90vw, 72rem);
+      padding: var(--space-5);
+      border: 1px solid var(--color-border-strong);
+      border-radius: var(--radius-lg);
+      background: var(--color-surface);
+      color: var(--color-text);
+    }
+
+    .zoom :global(svg) {
+      inline-size: 100%;
+      block-size: auto;
+    }
+
+    .close {
+      position: absolute;
+      inset-block-start: var(--space-2);
+      inset-inline-end: var(--space-3);
+      border: 0;
+      background: transparent;
+      font-size: var(--text-2xl);
+      cursor: pointer;
+    }
+  }
+</style>
