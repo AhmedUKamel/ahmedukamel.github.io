@@ -1,0 +1,44 @@
+{
+  "extends": ["stylelint-config-standard"],
+  "overrides": [
+    {
+      "files": ["**/*.astro"],
+      "customSyntax": "postcss-html"
+    }
+  ],
+  "rules": {
+    "color-no-hex": [
+      true,
+      {
+        "severity": "error"
+      }
+    ],
+    "function-disallowed-list": ["rgb", "rgba", "hsl", "hsla"],
+    "declaration-no-important": true,
+    "selector-max-id": 0,
+    "selector-max-specificity": "0,3,1",
+    "max-nesting-depth": 2,
+    "declaration-property-value-disallowed-list": {
+      "/^(margin|padding|gap)/": ["/^\\d+px$/"],
+      "font-size": ["/px$/"]
+    },
+    "selector-pseudo-class-no-unknown": [
+      true,
+      {
+        "ignorePseudoClasses": ["global"]
+      }
+    ],
+    "selector-class-pattern": null,
+    "media-feature-range-notation": "prefix",
+    "custom-property-empty-line-before": null,
+    "custom-property-pattern": [
+      "^_?[a-z][a-z0-9]*(-[a-z0-9]+)*$",
+      {
+        "message": "Expected kebab-case custom property"
+      }
+    ],
+    "no-descending-specificity": null,
+    "import-notation": "string"
+  },
+  "ignoreFiles": ["src/styles/tokens.css", "src/styles/reset.css", "dist/**", ".astro/**"]
+}

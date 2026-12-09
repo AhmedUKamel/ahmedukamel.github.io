@@ -17,7 +17,7 @@ body {
   line-height: var(--leading-normal);
   font-feature-settings: 'cv11', 'ss01';
   -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
+  text-rendering: optimizelegibility;
 }
 
 h1,
@@ -106,6 +106,7 @@ hr {
     scroll-behavior: auto;
   }
 
+  /* stylelint-disable declaration-no-important */
   *,
   *::before,
   *::after {

@@ -1,4 +1,4 @@
-.visually-hidden:not(:focus):not(:active) {
+.visually-hidden:not(:focus, :active) {
   position: absolute;
   inline-size: 1px;
   block-size: 1px;

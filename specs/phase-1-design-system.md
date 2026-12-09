@@ -113,7 +113,7 @@ Exact values MUST be tuned so every text/background pair below meets contrast ta
 
 - Install via `@fontsource-variable/inter` and `@fontsource-variable/jetbrains-mono`, import only the `latin` subset CSS.
 - `font-display: swap`.
-- `<link rel="preload" as="font" type="font/woff2" crossorigin>` **only** for the Inter latin file.
+- ~~`<link rel="preload" as="font" …>` for the Inter latin file.~~ **Dropped in Phase 6:** with the preload, Lighthouse (mobile, simulated) held the hero headline until the 48 KB font arrived (LCP ≈ 1.81 s, over the 1.8 s gate); without it LCP ≈ 1.74 s and CLS stays ≈ 0.011 thanks to the metric-matched fallback below.
 - Use `size-adjust`/`ascent-override` fallback (`@font-face { font-family: 'Inter Fallback'; src: local('Arial'); size-adjust: 107%; … }`) to keep CLS ≈ 0. Astro's experimental fonts API or `fontaine` MAY generate this automatically.
 - Enable `font-feature-settings: 'cv11', 'ss01'` (Inter: single-storey a off, straight-sided digits) and `font-variant-numeric: tabular-nums` on dates/metrics.
 

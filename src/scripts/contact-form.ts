@@ -63,6 +63,9 @@ if (new URLSearchParams(location.search).get('sent') === '1') {
   showSuccess('');
 }
 
+// Lets tests (and anything else) know the enhancement is attached; the script loads lazily.
+if (form) form.dataset.ready = 'true';
+
 form?.addEventListener('submit', async (e) => {
   e.preventDefault();
   if (!validate(form)) return;
