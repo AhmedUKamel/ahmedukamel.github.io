@@ -87,7 +87,10 @@ const projects = defineCollection({
         logo: image().optional(),
         stack: z.array(z.string()),
         categories: z.array(z.enum(['backend', 'api', 'mobile', 'web', 'saas', 'infra', 'data'])),
-        metrics: z.array(z.object({ value: z.string(), label: z.string() })).max(4).default([]),
+        metrics: z
+          .array(z.object({ value: z.string(), label: z.string() }))
+          .max(4)
+          .default([]),
         links: z
           .object({
             repo: z.string().url(),
