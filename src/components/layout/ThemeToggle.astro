@@ -1,12 +1,25 @@
 ---
 import Icon from '../ui/Icon.astro';
+import { getLocale, useT } from '../../lib/i18n';
+
+const t = useT(getLocale(Astro));
+const messages = {
+  system: t('theme.system'),
+  light: t('theme.light'),
+  dark: t('theme.dark'),
+  label: t('theme.label'),
+};
 ---
 
 <button
   type="button"
   class="theme-toggle"
   data-theme-toggle
-  aria-label="Theme: system (click to switch to light)"
+  aria-label={t('theme.label', {
+    mode: messages.system,
+    next: messages.light,
+  })}
+  data-i18n={JSON.stringify(messages)}
 >
   <Icon name="lucide:monitor" class="i-system" />
   <Icon name="lucide:sun" class="i-light" />

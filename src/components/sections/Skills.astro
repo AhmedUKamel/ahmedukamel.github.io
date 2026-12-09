@@ -1,16 +1,20 @@
 ---
-import { getCollection } from 'astro:content';
 import SectionHeading from '../ui/SectionHeading.astro';
 import Tag from '../ui/Tag.astro';
 import Icon from '../ui/Icon.astro';
 
-const groups = (await getCollection('skills')).sort((a, b) => a.data.order - b.data.order);
+import { getLocale, useT } from '../../lib/i18n';
+import { getSkills } from '../../lib/localized';
+
+const locale = getLocale(Astro);
+const t = useT(locale);
+const groups = (await getSkills(locale)).sort((a, b) => a.data.order - b.data.order);
 ---
 
 <section id="skills" class="section" aria-labelledby="skills-title">
   <div class="container">
     <div data-reveal>
-      <SectionHeading eyebrow="03 — Skills" title="Skills" id="skills-title" />
+      <SectionHeading eyebrow={t('skills.eyebrow')} title={t('skills.title')} id="skills-title" />
     </div>
 
     <dl class="skills">
@@ -28,7 +32,7 @@ const groups = (await getCollection('skills')).sort((a, b) => a.data.order - b.d
         </div>
       ))}
     </dl>
-    <p class="legend">Highlighted chips are my daily drivers.</p>
+    <p class="legend">{t('skills.legend')}</p>
   </div>
 </section>
 

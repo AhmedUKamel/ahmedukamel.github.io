@@ -21,6 +21,7 @@ module.exports = {
       startServerReadyPattern: 'Accepting connections',
       url: [
         `${ORIGIN}/`,
+        `${ORIGIN}/ar`,
         ...projects.slice(0, 2).map((p) => `${ORIGIN}${p}`),
         `${ORIGIN}/writing`,
         ...posts.slice(0, 1).map((p) => `${ORIGIN}${p}`),

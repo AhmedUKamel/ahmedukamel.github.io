@@ -1,6 +1,7 @@
 ---
 import Icon from './Icon.astro';
 import VisuallyHidden from './VisuallyHidden.astro';
+import { getLocale, useT } from '../../lib/i18n';
 
 interface Props {
   href?: string;
@@ -26,6 +27,7 @@ const {
   ...rest
 } = Astro.props;
 
+const t = useT(getLocale(Astro));
 const Tag = href ? 'a' : 'button';
 const attrs = href
   ? { href, ...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {}) }
@@ -38,7 +40,7 @@ const attrs = href
     <slot />
   </span>
   {icon && iconPosition === 'end' && <Icon name={icon} />}
-  {external && <VisuallyHidden>(opens in new tab)</VisuallyHidden>}
+  {external && <VisuallyHidden>({t('common.opensInNewTab')})</VisuallyHidden>}
 </Tag>
 
 <style>

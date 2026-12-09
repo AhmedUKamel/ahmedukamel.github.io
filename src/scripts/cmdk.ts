@@ -18,6 +18,10 @@ const list = dialog.querySelector<HTMLElement>('#cmdk-list')!;
 const empty = dialog.querySelector<HTMLElement>('[data-cmdk-empty]')!;
 const toast = document.querySelector<HTMLElement>('[data-cmdk-toast]')!;
 const commands: Command[] = JSON.parse(document.getElementById('cmdk-data')!.textContent!);
+const home = dialog.dataset.home ?? '/';
+const messages: { noResults: string; emailCopied: string; emailFailed: string } = JSON.parse(
+  dialog.dataset.i18n ?? '{}',
+);
 
 let visible: Command[] = [];
 let active = 0;
@@ -46,7 +50,9 @@ function render() {
   visible = filter(input.value);
   list.replaceChildren();
   empty.hidden = visible.length > 0;
-  empty.textContent = visible.length ? '' : `No results for “${input.value}”`;
+  empty.textContent = visible.length
+    ? ''
+    : (messages.noResults ?? 'No results for “{q}”').replace('{q}', input.value);
 
   let group = '';
   let box: HTMLElement | null = null;
@@ -95,12 +101,12 @@ function showToast(msg: string) {
 
 function goTo(id: string) {
   const el = document.getElementById(id);
-  const onHome = location.pathname === '/' || location.pathname === '/index';
+  const onHome = /^\/(ar)?\/?(index)?$/.test(location.pathname);
   if (onHome && el) {
     el.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth' });
     history.replaceState(null, '', `#${id}`);
   } else {
-    location.href = `/#${id}`;
+    location.href = `${home}#${id}`;
   }
 }
 
@@ -117,8 +123,8 @@ function run(c: Command) {
     case 'copy':
       navigator.clipboard
         .writeText(c.value!)
-        .then(() => showToast('Email copied'))
-        .catch(() => showToast('Could not copy email'));
+        .then(() => showToast(messages.emailCopied ?? 'Email copied'))
+        .catch(() => showToast(messages.emailFailed ?? 'Could not copy email'));
       break;
     case 'download': {
       const a = document.createElement('a');

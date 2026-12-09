@@ -3,19 +3,29 @@ import { getPosts, minutesFor } from '../../lib/posts';
 import { formatPostDate, isoDate } from '../../lib/writing';
 import SectionHeading from '../ui/SectionHeading.astro';
 import Card from '../ui/Card.astro';
+import { getLocale, useT } from '../../lib/i18n';
 
+const locale = getLocale(Astro);
+const t = useT(locale);
 const posts = (await getPosts()).slice(0, 3);
+// Posts are English only; mark them so screen readers switch voice and the card lays out LTR.
+const postLang = locale === 'ar' ? { lang: 'en', dir: 'ltr' } : {};
 ---
 
 {posts.length > 0 && (
   <section id="writing" class="section" aria-labelledby="writing-title">
     <div class="container">
       <div data-reveal>
-        <SectionHeading eyebrow="Latest writing" title="Writing" id="writing-title" />
+        <SectionHeading
+          eyebrow={t('writing.eyebrow')}
+          title={t('writing.title')}
+          id="writing-title"
+          description={locale === 'ar' ? t('writing.englishOnly') : undefined}
+        />
       </div>
       <ul role="list" class="grid">
         {posts.map((p, i) => (
-          <li data-reveal style={`--i: ${i}`}>
+          <li data-reveal style={`--i: ${i}`} {...postLang}>
             <Card as="article" interactive>
               <p class="meta mono tabular">
                 <time datetime={isoDate(p.data.published)}>{formatPostDate(p.data.published)}</time>
@@ -33,7 +43,9 @@ const posts = (await getPosts()).slice(0, 3);
         ))}
       </ul>
       <p class="all">
-        <a href="/writing">All writing →</a>
+        <a href="/writing" {...(locale === 'ar' ? { hreflang: 'en' } : {})}>
+          {t('writing.all')}
+        </a>
       </p>
     </div>
   </section>

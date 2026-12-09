@@ -1,27 +1,8 @@
 ---
-import { getCollection, render } from 'astro:content';
-import CaseStudyLayout from '../../layouts/CaseStudyLayout.astro';
-import Figure from '../../components/mdx/Figure.astro';
-import Diagram from '../../components/mdx/Diagram.astro';
-import Callout from '../../components/mdx/Callout.astro';
-import Metric from '../../components/mdx/Metric.astro';
-import H2 from '../../components/mdx/H2.astro';
-import H3 from '../../components/mdx/H3.astro';
+import Project from '../../views/Project.astro';
+import { projectPaths } from '../../lib/localized';
 
-export async function getStaticPaths() {
-  const projects = (await getCollection('projects', (p) => !p.data.draft)).sort(
-    (a, b) => a.data.order - b.data.order,
-  );
-  return projects.map((project, i) => ({
-    params: { slug: project.id },
-    props: { project, prev: projects[i - 1], next: projects[i + 1] },
-  }));
-}
-
-const { project, prev, next } = Astro.props;
-const { Content } = await render(project);
+export const getStaticPaths = () => projectPaths('en');
 ---
 
-<CaseStudyLayout project={project} prev={prev} next={next}>
-  <Content components={{ Figure, Diagram, Callout, Metric, h2: H2, h3: H3 }} />
-</CaseStudyLayout>
+<Project {...Astro.props} />

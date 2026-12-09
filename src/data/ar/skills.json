@@ -1,0 +1,42 @@
+{
+  "_notice": "Machine-generated Arabic translation of the English data in ../ (generated 2026-12-09). The English source data is itself out of date and will be updated later; regenerate / review this file after that update. English remains the source of truth.",
+  "entries": {
+    "programming-languages": {
+      "label": "لغات البرمجة"
+    },
+    "node-js-ecosystem": {
+      "label": "منظومة Node.js"
+    },
+    "java-spring": {
+      "label": "Java وSpring"
+    },
+    "databases-streaming": {
+      "label": "قواعد البيانات وتدفق البيانات"
+    },
+    "cloud-infrastructure": {
+      "label": "السحابة والبنية التحتية"
+    },
+    "architecture-design": {
+      "label": "العمارة والتصميم",
+      "items": {
+        "SaaS Multi-Tenancy": "تعدد المستأجرين في SaaS"
+      }
+    },
+    "networking-security": {
+      "label": "الشبكات والأمان",
+      "items": {
+        "DNS Management": "إدارة DNS",
+        "Firewall/VPN Configuration": "إعداد جدار الحماية وVPN"
+      }
+    },
+    "tools-leadership": {
+      "label": "الأدوات والقيادة",
+      "items": {
+        "Team Leadership": "قيادة الفرق",
+        "Technical Mentoring": "الإرشاد التقني",
+        "Strategic Roadmap Planning": "تخطيط خارطة الطريق الاستراتيجية",
+        "n8n Automation": "الأتمتة باستخدام n8n"
+      }
+    }
+  }
+}

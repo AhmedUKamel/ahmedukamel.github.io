@@ -1,0 +1,75 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionHeading from '../components/ui/SectionHeading.astro';
+import Prose from '../components/layout/Prose.astro';
+import H2 from '../components/mdx/H2.astro';
+import { INTL, getLocale, useT } from '../lib/i18n';
+import { getNow, getProfile } from '../lib/localized';
+import { isoDate } from '../lib/writing';
+
+const locale = getLocale(Astro);
+const t = useT(locale);
+const profile = getProfile(locale);
+const entry = await getNow(locale);
+const { Content } = await render(entry);
+const formatDate = (d: Date) =>
+  new Intl.DateTimeFormat(INTL[locale], {
+    month: 'short',
+    day: 'numeric',
+    year: 'numeric',
+    timeZone: 'UTC',
+  }).format(d);
+const { updated } = entry.data;
+---
+
+<BaseLayout
+  title={t('pages.now.title')}
+  description={t('pages.now.description', { name: profile.name })}
+  modifiedTime={updated.toISOString()}
+>
+  <main id="main" tabindex="-1" class="section">
+    <div class="container container--narrow">
+      <SectionHeading
+        eyebrow={t('pages.now.title')}
+        title={t('pages.now.title')}
+        id="now-title"
+        as="h1"
+      />
+      <p class="updated mono tabular">
+        {t('pages.now.updated')} <time datetime={isoDate(updated)}>{formatDate(updated)}</time>
+      </p>
+      <Prose>
+        <Content components={{ h2: H2 }} />
+      </Prose>
+      <p class="about">
+        {t('pages.now.inspired')}{' '}
+        <a href="https://nownownow.com/about" target="_blank" rel="noopener noreferrer">
+          <bdi dir="ltr">{t('pages.now.movement')}</bdi>
+          <span class="visually-hidden">({t('common.opensInNewTab')})</span>
+        </a>
+        .
+      </p>
+    </div>
+  </main>
+</BaseLayout>
+
+<style>
+  @layer components {
+    .updated {
+      display: inline-block;
+      margin-block: calc(-1 * var(--space-5)) var(--space-6);
+      padding: var(--space-1) var(--space-3);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-full);
+      background: var(--color-accent-soft);
+      font-size: var(--text-sm);
+    }
+
+    .about {
+      margin-block-start: var(--space-7);
+      font-size: var(--text-sm);
+      color: var(--color-text-muted);
+    }
+  }
+</style>

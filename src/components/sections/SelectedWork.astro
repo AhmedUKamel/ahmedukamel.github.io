@@ -1,14 +1,15 @@
 ---
-import { getCollection } from 'astro:content';
 import SectionHeading from '../ui/SectionHeading.astro';
 import Tag from '../ui/Tag.astro';
 import Icon from '../ui/Icon.astro';
 import ProjectCard from './ProjectCard.astro';
 import { formatYears } from '../../lib/dates';
+import { getLocale, localePath, useT } from '../../lib/i18n';
+import { getProjects } from '../../lib/localized';
 
-const all = (await getCollection('projects', (p) => !p.data.draft)).sort(
-  (a, b) => a.data.order - b.data.order,
-);
+const locale = getLocale(Astro);
+const t = useT(locale);
+const all = (await getProjects(locale)).sort((a, b) => a.data.order - b.data.order);
 const featured = all.filter((p) => p.data.featured).slice(0, 4);
 const rest = all.filter((p) => !featured.includes(p));
 // An odd count would leave a gap in the 2-column grid, so the first card spans both columns.
@@ -23,7 +24,7 @@ const primaryLink = (p: (typeof all)[number]) => {
 <section id="projects" class="section" aria-labelledby="projects-title">
   <div class="container">
     <div data-reveal>
-      <SectionHeading eyebrow="01 — Work" title="Selected work" id="projects-title" />
+      <SectionHeading eyebrow={t('work.eyebrow')} title={t('work.title')} id="projects-title" />
     </div>
 
     <ul role="list" class="grid">
@@ -36,11 +37,11 @@ const primaryLink = (p: (typeof all)[number]) => {
 
     {rest.length > 0 && (
       <div class="more" data-reveal>
-        <h3>More projects</h3>
+        <h3>{t('work.more')}</h3>
         <ul role="list">
           {rest.map((p) => {
             const hasBody = !!p.body?.trim();
-            const href = hasBody ? `/projects/${p.id}` : primaryLink(p);
+            const href = hasBody ? localePath(`/projects/${p.id}`, locale) : primaryLink(p);
             const external = !hasBody;
             return (
               <li class="row">
@@ -58,7 +59,7 @@ const primaryLink = (p: (typeof all)[number]) => {
                   ))}
                 </span>
                 <span class="mono tabular year">
-                  {formatYears(p.data.period.start, p.data.period.end)}
+                  {formatYears(p.data.period.start, p.data.period.end, t('common.present'))}
                 </span>
                 <Icon name={external ? 'lucide:arrow-up-right' : 'lucide:arrow-right'} />
               </li>

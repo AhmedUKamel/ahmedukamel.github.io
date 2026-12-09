@@ -1,5 +1,10 @@
+---
+import { getLocale, useT } from '../../lib/i18n';
+const t = useT(getLocale(Astro));
+---
+
 <a class="skip" href="#main">
-  Skip to content
+  {t('skip')}
 </a>
 
 <style>

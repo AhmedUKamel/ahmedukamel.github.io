@@ -1,12 +1,16 @@
 ---
 import { getCollection } from 'astro:content';
-import { profile } from '../../lib/profile';
+import { getProfile } from '../../lib/localized';
+import { getLocale, useT } from '../../lib/i18n';
 import { SITE_URL } from '../../lib/site';
 import { utcOffsetLabel } from '../../lib/dates';
 import SectionHeading from '../ui/SectionHeading.astro';
 import Button from '../ui/Button.astro';
 import Icon from '../ui/Icon.astro';
 
+const locale = getLocale(Astro);
+const t = useT(locale);
+const profile = getProfile(locale);
 const socials = await getCollection('socials');
 const linkedin = socials.find((s) => s.id === 'linkedin')?.data;
 
@@ -21,10 +25,10 @@ const action = key ? 'https://api.web3forms.com/submit' : `mailto:${profile.emai
   <div class="container">
     <div data-reveal>
       <SectionHeading
-        eyebrow="05 — Contact"
-        title="Let's build something reliable."
+        eyebrow={t('contact.eyebrow')}
+        title={t('contact.title')}
         id="contact-title"
-        description={`${profile.availability.label}. I typically reply within 48 hours.`}
+        description={`${profile.availability.label}. ${t('contact.reply')}`}
       />
     </div>
 
@@ -32,28 +36,40 @@ const action = key ? 'https://api.web3forms.com/submit' : `mailto:${profile.emai
       <div class="info stack">
         <p class="email">
           <Icon name="lucide:mail" />
-          <a id="contact-email" href={`mailto:${profile.email}`}>
+          <a id="contact-email" href={`mailto:${profile.email}`} dir="ltr">
             {profile.email}
           </a>
-          <button type="button" class="copy" data-copy-email={profile.email}>
-            <span data-copy-label>Copy</span>
+          <button
+            type="button"
+            class="copy"
+            data-copy-email={profile.email}
+            data-i18n={JSON.stringify({
+              copy: t('contact.copy'),
+              copied: t('contact.copied'),
+              press: t('contact.pressCopy'),
+              announceOk: t('contact.emailCopied'),
+              announceSelect: t('contact.emailSelected'),
+            })}
+          >
+            <span data-copy-label>{t('contact.copy')}</span>
           </button>
         </p>
         {linkedin && (
           <p>
             <Icon name="simple-icons:linkedin" />
             <a href={linkedin.url} target="_blank" rel="noopener noreferrer">
-              LinkedIn<span class="visually-hidden"> (opens in new tab)</span>
+              LinkedIn<span class="visually-hidden"> ({t('common.opensInNewTab')})</span>
             </a>
           </p>
         )}
         <p class="muted">
           <Icon name="lucide:map-pin" />
-          Based in {profile.location} · {utcOffsetLabel(profile.timezone)}
+          {t('contact.basedIn', { location: profile.location })} ·{' '}
+          <span dir="ltr">{utcOffsetLabel(profile.timezone)}</span>
         </p>
         <p class="muted">
           <Icon name="lucide:clock" />
-          Typically replies within 48 h
+          {t('contact.repliesWithin')}
         </p>
       </div>
 
@@ -66,13 +82,33 @@ const action = key ? 'https://api.web3forms.com/submit' : `mailto:${profile.emai
           novalidate
           data-endpoint={key ? action : undefined}
           data-email={profile.email}
+          data-i18n={JSON.stringify({
+            nameMissing: t('contact.err.nameMissing'),
+            emailMissing: t('contact.err.emailMissing'),
+            emailInvalid: t('contact.err.emailInvalid'),
+            messageMissing: t('contact.err.messageMissing'),
+            messageInvalid: t('contact.err.messageInvalid'),
+            thanks: t('contact.thanks'),
+            thanksNamed: t('contact.thanksNamed', { name: '{name}' }),
+            thanksBody: t('contact.thanksBody'),
+            sent: t('contact.sent'),
+            sending: t('contact.sending'),
+            failed: t('contact.failed'),
+            emailDirect: t('contact.emailDirect'),
+            mailSubject: t('contact.mailSubject', { name: '{name}' }),
+            mailFallbackName: t('contact.mailFallbackName'),
+          })}
         >
           {key && (
             <>
               <input type="hidden" name="access_key" value={key} />
-              <input type="hidden" name="subject" value="New message from ahmedukamel.me" />
+              <input type="hidden" name="subject" value={t('contact.subject')} />
               <input type="hidden" name="from_name" value="ahmedukamel.me" />
-              <input type="hidden" name="redirect" value={`${SITE_URL}/?sent=1#contact`} />
+              <input
+                type="hidden"
+                name="redirect"
+                value={`${SITE_URL}${locale === 'ar' ? '/ar' : '/'}?sent=1#contact`}
+              />
             </>
           )}
           <input
@@ -84,9 +120,9 @@ const action = key ? 'https://api.web3forms.com/submit' : `mailto:${profile.emai
             aria-hidden="true"
           />
 
-          <p class="note">All fields are required.</p>
+          <p class="note">{t('contact.allRequired')}</p>
           <div class="field">
-            <label for="cf-name">Name</label>
+            <label for="cf-name">{t('contact.name')}</label>
             <input
               id="cf-name"
               name="name"
@@ -98,11 +134,12 @@ const action = key ? 'https://api.web3forms.com/submit' : `mailto:${profile.emai
             <p class="error" id="cf-name-error"></p>
           </div>
           <div class="field">
-            <label for="cf-email">Email</label>
+            <label for="cf-email">{t('contact.email')}</label>
             <input
               id="cf-email"
               name="email"
               type="email"
+              dir="ltr"
               autocomplete="email"
               required
               aria-describedby="cf-email-error"
@@ -110,7 +147,7 @@ const action = key ? 'https://api.web3forms.com/submit' : `mailto:${profile.emai
             <p class="error" id="cf-email-error"></p>
           </div>
           <div class="field">
-            <label for="cf-message">Message</label>
+            <label for="cf-message">{t('contact.message')}</label>
             <textarea
               id="cf-message"
               name="message"
@@ -124,7 +161,7 @@ const action = key ? 'https://api.web3forms.com/submit' : `mailto:${profile.emai
           </div>
 
           <Button type="submit" variant="primary" icon="lucide:send" iconPosition="end">
-            Send message
+            {t('contact.send')}
           </Button>
           <p id="cf-status" role="status" aria-live="polite"></p>
         </form>
@@ -138,11 +175,12 @@ const action = key ? 'https://api.web3forms.com/submit' : `mailto:${profile.emai
 
   document.querySelectorAll<HTMLButtonElement>('[data-copy-email]').forEach((btn) => {
     const label = btn.querySelector<HTMLElement>('[data-copy-label]')!;
+    const m = JSON.parse(btn.dataset.i18n ?? '{}') as Record<string, string>;
     btn.addEventListener('click', async () => {
       const ok = await copyText(btn.dataset.copyEmail!, document.getElementById('contact-email'));
-      label.textContent = ok ? 'Copied ✓' : 'Press Ctrl+C';
-      announce(ok ? 'Email copied to clipboard' : 'Email selected; press Ctrl+C to copy');
-      setTimeout(() => (label.textContent = 'Copy'), 2000);
+      label.textContent = ok ? m.copied : m.press;
+      announce(ok ? m.announceOk : m.announceSelect);
+      setTimeout(() => (label.textContent = m.copy), 2000);
     });
   });
 

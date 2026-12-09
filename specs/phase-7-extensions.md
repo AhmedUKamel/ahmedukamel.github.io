@@ -1,6 +1,8 @@
 # Phase 7 — Optional Extensions
 
-> **Status:** 7.1 writing, 7.2 `/uses`, 7.3 GitHub strip, 7.5 résumé and 7.7 `/now` are implemented. **7.4 Arabic/RTL** is deferred (needs real translations and an audience decision) and **7.6 testimonials** is deferred (needs real, permissioned quotes). Seed content for `/uses`, `/now` and the first post is limited to facts verifiable from this repository; edit it freely.
+> **Status:** 7.1 writing, 7.2 `/uses`, 7.3 GitHub strip, 7.4 Arabic/RTL (machine-generated, see below), 7.5 résumé and 7.7 `/now` are implemented. **7.6 testimonials is the remaining point** (needs real, permissioned quotes). Seed content for `/uses`, `/now` and the first post is limited to facts verifiable from this repository; edit it freely.
+>
+> **⚠ Content is out of date.** The English data in `src/data/*.json`, `src/content/**` and the seed pages is **not current** and **will be updated later**. The Arabic content (7.4) was machine-generated from that out-of-date English on 2026-12-09, so it is stale in the same way and is additionally **unreviewed by a human translator**. After the English update: re-generate or review everything listed under "Arabic content inventory" in §7.4 and bump the `translatedFrom` dates.
 
 Independent add-ons, each shippable on its own after Phases 0–6. Ordered by value for a senior-engineer profile.
 
@@ -58,16 +60,45 @@ Build-time fetch (no runtime API calls, no rate-limit issues for visitors):
 
 ---
 
-## 7.4 Arabic localisation & RTL
+## 7.4 Arabic localisation & RTL — **implemented (machine-generated, review pending)**
 
 Relevant if targeting MENA clients/employers.
 
-- Astro i18n routing: `i18n: { locales: ['en', 'ar'], defaultLocale: 'en', routing: { prefixDefaultLocale: false } }` → `/` (en), `/ar/` (ar).
-- Content: `src/data/<locale>/…` and `src/content/projects/<locale>/…`; UI strings in `src/i18n/{en,ar}.json` with a typed `t()` helper.
-- `<html lang="ar" dir="rtl">`. Because Phase 1 mandates logical properties, layout mirrors automatically; audit any remaining physical properties and directional icons (arrows flip via `[dir=rtl] .icon-directional { scale: -1 1; }`).
-- Arabic font: **IBM Plex Sans Arabic** or **Noto Kufi Arabic**, self-hosted, Arabic subset only on `/ar/`.
-- Language switcher in header and palette; `hreflang` alternates + `x-default` in `<head>`; sitemap with i18n option.
-- Dates via `Intl.DateTimeFormat('ar-EG')`; numbers MAY stay Latin digits for technical metrics (decide and apply consistently).
+**What shipped**
+
+- Astro i18n routing (`astro.config.mjs`): `locales: ['en', 'ar']`, `defaultLocale: 'en'`, `prefixDefaultLocale: false` → `/` (en), `/ar` (ar). Components read the locale from the URL (`Astro.currentLocale`) via `getLocale()`; `src/views/*` are shared page bodies mounted by both `src/pages/` and `src/pages/ar/`.
+- UI strings in `src/i18n/{en,ar}.json` with a typed `useT(locale)` helper (`src/lib/i18n.ts`). Client scripts receive their strings serialised into `data-i18n` attributes (no runtime fetch). A unit test fails when the two files' keys or `{placeholders}` differ.
+- Content: English is the source of truth; Arabic files hold only the translatable fields and are overlaid by `id` (`src/lib/localized.ts`), so dates, stacks, links and logos cannot drift. An overlay with no English counterpart fails the build.
+- `<html lang="ar" dir="rtl">`. Phase 1's logical properties mirror the layout; the forward arrow icon, card-arrow nudge and prev/next arrows are flipped; `letter-spacing`/`text-transform` are reset for Arabic.
+- Font: **IBM Plex Sans Arabic** (400/500/700, Arabic subset only), self-hosted through `@fontsource/ibm-plex-sans-arabic` and emitted only on `/ar/*` (`ArabicSupport.astro`); Latin text keeps Inter.
+- Language switcher in the header and the command palette. It lands on the same page when a translation exists, otherwise on the other language's home. `hreflang` alternates + `x-default` in `<head>` (only for pages that exist in both languages) and sitemap `i18n` alternates.
+- Dates and numbers: `Intl` with `ar-EG-u-nu-latn`. **Decision: Latin digits everywhere** (years, durations, metrics), month names in Arabic.
+- Every Arabic page shows a notice (`TranslationNotice.astro`) that the text is machine-translated, that the source content is itself out of date, and links to the English page.
+- Tests: unit (`tests/unit/i18n.test.ts`), e2e (`tests/e2e/i18n.spec.ts`), and every Arabic page is in the axe scans for both themes and in Lighthouse CI.
+
+**Translated pages:** `/ar` (all sections), `/ar/projects/<slug>`, `/ar/uses`, `/ar/now`.
+**English only (by design, for now):** `/writing` and posts, `/rss.xml`, `/resume` (and its PDF), `/404`, OG images. On Arabic pages these are linked with `hreflang="en"`, and post cards are marked `lang="en" dir="ltr"`.
+
+**Arabic content inventory (re-generate / review after the English update)**
+
+| File | Source it was generated from |
+| --- | --- |
+| `src/i18n/ar.json` | `src/i18n/en.json` |
+| `src/data/ar/profile.json` | `src/data/profile.json` |
+| `src/data/ar/experience.json` | `src/data/experience.json` |
+| `src/data/ar/education.json` | `src/data/education.json` |
+| `src/data/ar/skills.json` | `src/data/skills.json` |
+| `src/data/ar/uses.json` | `src/data/uses.json` |
+| `src/content/projects/ar/*.mdx` | `src/content/projects/*.mdx` |
+| `src/content/now/now.ar.mdx` | `src/content/now/now.mdx` |
+
+Each data file carries a `_notice` field and each MDX file `machineTranslated: true` + `translatedFrom`.
+
+**Still open within 7.4**
+
+- Human review of all Arabic text (technical terms deliberately kept in English: stack names, Kubernetes, RBAC, …).
+- Arabic résumé (`/ar/resume` + PDF), Arabic OG images (needs an Arabic font in the Satori pipeline), and Arabic writing.
+- Re-generation after the English data update (see the status note at the top).
 
 ---
 
@@ -81,7 +112,9 @@ Generate the résumé from `profile.json` + `experience.json` + `skills.json` so
 
 ---
 
-## 7.6 Testimonials
+## 7.6 Testimonials — **remaining (not started)**
+
+Blocked on real, permissioned quotes. Nothing is built; the Arabic translation (7.4) will need to cover them when they exist.
 
 Short quotes from managers/clients (with permission): name, role, company, optional avatar, LinkedIn link. Placed between Experience and Skills. Max 3, no carousel.
 
@@ -99,5 +132,5 @@ Short quotes from managers/clients (with permission): name, role, company, optio
 2. 7.1 Writing
 3. 7.3 GitHub strip
 4. 7.2 /uses, 7.7 /now
-5. 7.4 Arabic (only if the audience warrants it)
-6. 7.6 Testimonials (once quotes are collected)
+5. ~~7.4 Arabic~~ (done, machine-generated; review pending)
+6. 7.6 Testimonials (once quotes are collected) — **the only remaining point**

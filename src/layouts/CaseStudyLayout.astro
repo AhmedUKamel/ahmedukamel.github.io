@@ -9,6 +9,7 @@ import { formatYears } from '../lib/dates';
 import JsonLd from '../components/seo/JsonLd.astro';
 import { clip } from '../lib/site';
 import { caseStudyGraph } from '../lib/structured-data';
+import { getLocale, localePath, useT } from '../lib/i18n';
 
 interface Props {
   project: CollectionEntry<'projects'>;
@@ -17,16 +18,28 @@ interface Props {
 }
 
 const { project, prev, next } = Astro.props;
+const locale = getLocale(Astro);
+const t = useT(locale);
+const back = locale === 'ar' ? '→' : '←';
+const forward = locale === 'ar' ? '←' : '→';
 const { data } = project;
 const l = data.links;
 const external = [
-  l.live && { href: l.live, label: 'Live', icon: 'lucide:globe' },
-  l.repo && { href: l.repo, label: 'Source', icon: 'simple-icons:github' },
-  l.googlePlay && { href: l.googlePlay, label: 'Google Play', icon: 'simple-icons:googleplay' },
-  l.appStore && { href: l.appStore, label: 'App Store', icon: 'simple-icons:appstore' },
+  l.live && { href: l.live, label: t('projectLink.live'), icon: 'lucide:globe' },
+  l.repo && { href: l.repo, label: t('projectLink.repo'), icon: 'simple-icons:github' },
+  l.googlePlay && {
+    href: l.googlePlay,
+    label: t('projectLink.googlePlay'),
+    icon: 'simple-icons:googleplay',
+  },
+  l.appStore && {
+    href: l.appStore,
+    label: t('projectLink.appStore'),
+    icon: 'simple-icons:appstore',
+  },
   l.caseStudyExternal && {
     href: l.caseStudyExternal,
-    label: 'Case study',
+    label: t('projectLink.caseStudy'),
     icon: 'lucide:file-text',
   },
 ].filter(Boolean) as { href: string; label: string; icon: string }[];
@@ -39,20 +52,20 @@ const external = [
   publishedTime={`${data.period.start}-01`}
   modifiedTime={`${data.period.end ?? data.period.start}-01`}
 >
-  <JsonLd slot="head" data={caseStudyGraph(project)} />
+  <JsonLd slot="head" data={caseStudyGraph(project, locale)} />
   <main id="main" tabindex="-1" class="case">
     <article class="container container--narrow">
       <p class="back">
-        <a href="/#projects">← Back to work</a>
+        <a href={localePath('/#projects', locale)}>{t('common.backToWork')}</a>
       </p>
 
       <header class="head">
         <p class="meta mono tabular">
-          {data.categories.join(' · ')} ·{' '}
+          {data.categories.map((c) => t(`category.${c}`)).join(' · ')} ·{' '}
           <time datetime={data.period.start}>
-            {formatYears(data.period.start, data.period.end)}
+            {formatYears(data.period.start, data.period.end, t('common.present'))}
           </time>{' '}
-          · {data.context} · {data.role}
+          · {t(`context.${data.context}`)} · {data.role}
         </p>
         <h1 style={`view-transition-name: project-title-${project.id}`}>{data.title}</h1>
         <p class="lead">{data.tagline}</p>
@@ -96,24 +109,39 @@ const external = [
         <slot />
       </Prose>
 
-      <p class="stack-label mono">Stack</p>
+      <p class="stack-label mono">{t('common.stack')}</p>
       <div class="cluster">
         {data.stack.map((t) => (
           <Tag label={t} />
         ))}
       </div>
 
-      <nav class="pager" aria-label="Other projects">
-        {prev ? <a href={`/projects/${prev.id}`}>← {prev.data.title}</a> : <span />}
-        {next && <a href={`/projects/${next.id}`}>{next.data.title} →</a>}
+      <nav class="pager" aria-label={t('common.otherProjects')}>
+        {prev ? (
+          <a href={localePath(`/projects/${prev.id}`, locale)}>
+            {back} {prev.data.title}
+          </a>
+        ) : (
+          <span />
+        )}
+        {next && (
+          <a href={localePath(`/projects/${next.id}`, locale)}>
+            {next.data.title} {forward}
+          </a>
+        )}
       </nav>
     </article>
 
     <aside class="band">
       <div class="container container--narrow band-inner">
-        <h2>Like what you see?</h2>
-        <Button href="/#contact" variant="primary" icon="lucide:arrow-right" iconPosition="end">
-          Get in touch
+        <h2>{t('case.cta')}</h2>
+        <Button
+          href={localePath('/#contact', locale)}
+          variant="primary"
+          icon="lucide:arrow-right"
+          iconPosition="end"
+        >
+          {t('hero.getInTouch')}
         </Button>
       </div>
     </aside>

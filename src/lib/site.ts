@@ -1,3 +1,5 @@
+import { stripLocale } from './i18n';
+
 export const SITE_URL = 'https://ahmedukamel.me';
 export const SITE_NAME = 'Ahmed Kamel';
 export const GITHUB_LOGIN = 'AhmedUKamel';
@@ -12,7 +14,9 @@ export function absoluteUrl(path: string): string {
 
 /** Path of the generated Open Graph image for a route (`/` → `/og/index.png`). */
 export function ogImagePath(pathname: string): string {
-  const clean = pathname.replace(/^\/|\/$/g, '').replace(/\.html$/, '');
+  const clean = stripLocale(pathname.replace(/(^|\/)index\.html$/, '$1'))
+    .replace(/^\/|\/$/g, '')
+    .replace(/\.html$/, '');
   if (clean === '') return '/og/index.png';
   if (/^(projects|writing)\/[^/]+$/.test(clean) && !clean.startsWith('writing/tags/')) {
     return `/og/${clean}.png`;

@@ -1,5 +1,6 @@
 ---
 import { SITE_NAME, absoluteUrl, ogImagePath } from '../../lib/site';
+import { OG_LOCALE, getLocale, localeOfPath, translatedPath, useT } from '../../lib/i18n';
 
 interface Props {
   title?: string;
@@ -30,7 +31,24 @@ const {
   tags = [],
 } = Astro.props;
 
-const fullTitle = title ? `${title} — ${SITE_NAME}` : `${SITE_NAME} — Senior Software Engineer`;
+const locale = getLocale(Astro);
+const t = useT(locale);
+const fullTitle = title
+  ? `${title} — ${SITE_NAME}`
+  : `${SITE_NAME} — ${locale === 'ar' ? 'مهندس برمجيات أول' : 'Senior Software Engineer'}`;
+// hreflang alternates only for pages that exist in both languages; `x-default` is the English page.
+const here = Astro.url.pathname;
+const enPath = translatedPath(here, 'en');
+const arPath = translatedPath(here, 'ar');
+const alternates =
+  enPath && arPath
+    ? [
+        { hreflang: 'en', href: absoluteUrl(enPath) },
+        { hreflang: 'ar', href: absoluteUrl(arPath) },
+        { hreflang: 'x-default', href: absoluteUrl(enPath) },
+      ]
+    : [];
+const otherLocale = localeOfPath(here) === 'ar' ? 'en' : 'ar';
 const canonical = canonicalOverride ?? absoluteUrl(Astro.url.pathname);
 const ogImage = image ?? absoluteUrl(ogImagePath(Astro.url.pathname));
 const ogAlt = imageAlt ?? `${title ?? SITE_NAME} — preview card`;
@@ -39,6 +57,9 @@ const ogAlt = imageAlt ?? `${title ?? SITE_NAME} — preview card`;
 <title>{fullTitle}</title>
 <meta name="description" content={description} />
 <link rel="canonical" href={canonical} />
+{alternates.map((a) => (
+  <link rel="alternate" hreflang={a.hreflang} href={a.href} />
+))}
 {noindex && <meta name="robots" content="noindex, nofollow" />}
 <meta name="author" content={SITE_NAME} />
 <meta name="generator" content={Astro.generator} />
@@ -52,7 +73,8 @@ const ogAlt = imageAlt ?? `${title ?? SITE_NAME} — preview card`;
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content={ogAlt} />
-<meta property="og:locale" content="en_US" />
+<meta property="og:locale" content={OG_LOCALE[locale]} />
+{alternates.length > 0 && <meta property="og:locale:alternate" content={OG_LOCALE[otherLocale]} />}
 {type === 'profile' && (
   <>
     <meta property="profile:first_name" content="Ahmed" />
@@ -77,4 +99,9 @@ const ogAlt = imageAlt ?? `${title ?? SITE_NAME} — preview card`;
 <meta name="theme-color" content="#fbf8f5" media="(prefers-color-scheme: light)" />
 <meta name="theme-color" content="#0d1620" media="(prefers-color-scheme: dark)" />
 <link rel="sitemap" href="/sitemap-index.xml" />
-<link rel="alternate" type="application/rss+xml" title={`${SITE_NAME} — Writing`} href="/rss.xml" />
+<link
+  rel="alternate"
+  type="application/rss+xml"
+  title={`${SITE_NAME} — ${t('nav.writing')}`}
+  href="/rss.xml"
+/>

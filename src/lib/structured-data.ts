@@ -1,11 +1,14 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import { profile } from './profile';
+import { localePath, useT, type Locale } from './i18n';
 import { SITE_NAME, SITE_URL, absoluteUrl } from './site';
 
 const PERSON_ID = `${SITE_URL}/#person`;
 
 /** Person + WebSite + ProfilePage, generated from profile, socials, experience and education. */
-export async function homeGraph(buildDate = new Date()) {
+export async function homeGraph(buildDate = new Date(), locale: Locale = 'en') {
+  // The Person entity stays in English: one stable @id, with the same data in every language.
+  const homeUrl = `${SITE_URL}${localePath('/', locale) === '/' ? '' : localePath('/', locale)}`;
   const [socials, experience, education] = await Promise.all([
     getCollection('socials'),
     getCollection('experience'),
@@ -52,7 +55,8 @@ export async function homeGraph(buildDate = new Date()) {
       },
       {
         '@type': 'ProfilePage',
-        url: SITE_URL,
+        url: homeUrl,
+        inLanguage: locale,
         mainEntity: { '@id': PERSON_ID },
         dateModified: buildDate.toISOString(),
       },
@@ -61,9 +65,10 @@ export async function homeGraph(buildDate = new Date()) {
 }
 
 /** CreativeWork (SoftwareApplication when there is a store link) + BreadcrumbList. */
-export function caseStudyGraph(project: CollectionEntry<'projects'>) {
+export function caseStudyGraph(project: CollectionEntry<'projects'>, locale: Locale = 'en') {
   const { data, id } = project;
-  const url = absoluteUrl(`/projects/${id}`);
+  const t = useT(locale);
+  const url = absoluteUrl(localePath(`/projects/${id}`, locale));
   const isApp = Boolean(data.links.googlePlay || data.links.appStore);
 
   return {
@@ -75,6 +80,7 @@ export function caseStudyGraph(project: CollectionEntry<'projects'>) {
         name: data.title,
         description: data.tagline,
         url,
+        inLanguage: locale,
         image: absoluteUrl(`/og/projects/${id}.png`),
         author: { '@id': PERSON_ID },
         dateCreated: data.period.start,
@@ -83,8 +89,18 @@ export function caseStudyGraph(project: CollectionEntry<'projects'>) {
       {
         '@type': 'BreadcrumbList',
         itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL },
-          { '@type': 'ListItem', position: 2, name: 'Work', item: `${SITE_URL}/#projects` },
+          {
+            '@type': 'ListItem',
+            position: 1,
+            name: locale === 'ar' ? 'الرئيسية' : 'Home',
+            item: absoluteUrl(localePath('/', locale)),
+          },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: t('nav.work'),
+            item: `${SITE_URL}${localePath('/#projects', locale)}`,
+          },
           { '@type': 'ListItem', position: 3, name: data.title, item: url },
         ],
       },

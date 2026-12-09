@@ -1,0 +1,206 @@
+{
+  "lang": {
+    "switchTo": "English",
+    "switchLabel": "Switch to English",
+    "code": "en"
+  },
+  "skip": "انتقل إلى المحتوى",
+  "nav": {
+    "primary": "التنقل الرئيسي",
+    "mobile": "التنقل في الجوال",
+    "work": "الأعمال",
+    "experience": "الخبرات",
+    "skills": "المهارات",
+    "about": "نبذة",
+    "contact": "تواصل",
+    "writing": "المقالات",
+    "openMenu": "فتح القائمة",
+    "closeMenu": "إغلاق القائمة",
+    "menu": "القائمة",
+    "openPalette": "فتح لوحة الأوامر"
+  },
+  "theme": {
+    "system": "النظام",
+    "light": "فاتح",
+    "dark": "داكن",
+    "label": "المظهر: {mode} (اضغط للتبديل إلى {next})"
+  },
+  "common": {
+    "opensInNewTab": "يفتح في تبويب جديد",
+    "present": "حتى الآن",
+    "remote": "عن بُعد",
+    "total": "إجمالًا",
+    "minRead": "دقائق قراءة",
+    "stars": "النجوم",
+    "updated": "آخر تحديث",
+    "backToWork": "→ العودة إلى الأعمال",
+    "otherProjects": "مشاريع أخرى",
+    "stack": "التقنيات",
+    "email": "البريد الإلكتروني"
+  },
+  "units": {
+    "yr": "سنة",
+    "yrs": "سنوات",
+    "mo": "شهر",
+    "mos": "أشهر"
+  },
+  "employment": {
+    "Full-time": "دوام كامل",
+    "Part-time": "دوام جزئي",
+    "Contract": "عقد",
+    "Freelance": "عمل حر",
+    "Internship": "تدريب"
+  },
+  "context": {
+    "Employment": "وظيفة",
+    "Freelance": "عمل حر",
+    "Open Source": "مفتوح المصدر",
+    "Personal": "شخصي"
+  },
+  "category": {
+    "backend": "الواجهة الخلفية",
+    "api": "واجهات برمجية",
+    "mobile": "تطبيقات الجوال",
+    "web": "الويب",
+    "saas": "برمجيات كخدمة",
+    "infra": "البنية التحتية",
+    "data": "البيانات"
+  },
+  "projectLink": {
+    "live": "الموقع المباشر",
+    "repo": "الشيفرة المصدرية",
+    "googlePlay": "Google Play",
+    "appStore": "App Store",
+    "caseStudy": "دراسة الحالة"
+  },
+  "hero": {
+    "viewWork": "استعرض الأعمال",
+    "getInTouch": "تواصل معي",
+    "resume": "السيرة الذاتية",
+    "currentlyAt": "أعمل حاليًا في {company}"
+  },
+  "work": {
+    "eyebrow": "01 — الأعمال",
+    "title": "أعمال مختارة",
+    "more": "مشاريع أخرى",
+    "readCaseStudy": "اقرأ دراسة الحالة"
+  },
+  "openSource": {
+    "eyebrow": "المصادر المفتوحة",
+    "title": "على GitHub",
+    "all": "جميع المستودعات على GitHub"
+  },
+  "experience": {
+    "eyebrow": "02 — الخبرات",
+    "title": "الخبرات العملية",
+    "more": "عرض المزيد",
+    "less": "عرض أقل"
+  },
+  "skills": {
+    "eyebrow": "03 — المهارات",
+    "title": "المهارات",
+    "legend": "الوسوم المميّزة هي أدواتي اليومية."
+  },
+  "writing": {
+    "eyebrow": "أحدث المقالات",
+    "title": "المقالات",
+    "all": "جميع المقالات ←",
+    "englishOnly": "المقالات متاحة باللغة الإنجليزية فقط حاليًا."
+  },
+  "about": {
+    "eyebrow": "04 — نبذة",
+    "title": "نبذة عني",
+    "aside": "المزيد عني",
+    "education": "التعليم",
+    "currently": "حاليًا",
+    "reading": "أقرأ",
+    "learning": "أتعلّم",
+    "elsewhere": "في أماكن أخرى"
+  },
+  "contact": {
+    "eyebrow": "05 — تواصل",
+    "title": "لنبنِ معًا شيئًا موثوقًا.",
+    "reply": "أرد عادةً خلال 48 ساعة.",
+    "copy": "نسخ",
+    "copied": "تم النسخ ✓",
+    "pressCopy": "اضغط Ctrl+C",
+    "emailCopied": "تم نسخ البريد الإلكتروني إلى الحافظة",
+    "emailSelected": "تم تحديد البريد الإلكتروني؛ اضغط Ctrl+C لنسخه",
+    "basedIn": "مقيم في {location}",
+    "repliesWithin": "أرد عادةً خلال 48 ساعة",
+    "allRequired": "جميع الحقول مطلوبة.",
+    "name": "الاسم",
+    "email": "البريد الإلكتروني",
+    "message": "الرسالة",
+    "send": "إرسال الرسالة",
+    "sending": "جارٍ الإرسال…",
+    "subject": "رسالة جديدة من ahmedukamel.me",
+    "thanks": "شكرًا لك!",
+    "thanksBody": "رسالتك في طريقها إليّ — سأرد خلال 48 ساعة.",
+    "sent": "تم إرسال الرسالة.",
+    "failed": "عذرًا، لم يتم الإرسال. رسالتك محفوظة — يمكنك المحاولة مرة أخرى أو ",
+    "emailDirect": "مراسلتي مباشرةً عبر البريد",
+    "mailSubject": "رسالة من {name}",
+    "mailFallbackName": "موقعك",
+    "err": {
+      "nameMissing": "أدخل اسمك.",
+      "emailMissing": "أدخل بريدك الإلكتروني.",
+      "emailInvalid": "أدخل بريدًا إلكترونيًا بصيغة name@example.com.",
+      "messageMissing": "اكتب رسالة.",
+      "messageInvalid": "اكتب 10 أحرف على الأقل ليتوفر لدي سياق كافٍ للرد."
+    },
+    "thanksNamed": "شكرًا لك يا {name}!"
+  },
+  "footer": {
+    "site": "الموقع",
+    "social": "حسابات التواصل",
+    "uses": "أدواتي",
+    "now": "الآن",
+    "resume": "السيرة الذاتية",
+    "rss": "RSS",
+    "builtWith": "مبني باستخدام Astro",
+    "source": "الشيفرة المصدرية",
+    "lastUpdated": "آخر تحديث {date}"
+  },
+  "palette": {
+    "label": "لوحة الأوامر",
+    "search": "البحث في الأوامر",
+    "placeholder": "اكتب أمرًا أو ابحث…",
+    "commands": "الأوامر",
+    "noResults": "لا نتائج لـ «{q}»",
+    "navigate": "التنقل",
+    "goTo": "الانتقال إلى {label}",
+    "projects": "المشاريع",
+    "pages": "الصفحات",
+    "actions": "إجراءات",
+    "links": "روابط",
+    "copyEmail": "نسخ البريد الإلكتروني",
+    "emailCopied": "تم نسخ البريد الإلكتروني",
+    "emailFailed": "تعذّر نسخ البريد الإلكتروني",
+    "downloadResume": "تحميل السيرة الذاتية",
+    "toggleTheme": "تبديل المظهر",
+    "language": "تغيير اللغة"
+  },
+  "pages": {
+    "uses": {
+      "title": "أدواتي",
+      "description": "العتاد والبرمجيات والخدمات التي أستخدمها لبناء البرمجيات وإطلاقها."
+    },
+    "now": {
+      "title": "الآن",
+      "description": "ما يشغل {name} في الوقت الحالي.",
+      "updated": "آخر تحديث",
+      "inspired": "مستوحاة من",
+      "movement": "حركة /now"
+    },
+    "home": {
+      "description": "{role} في {location}. {headline}، بخبرة عميقة في المعمارية المعتمدة على الخدمات المصغّرة وKubernetes ومنصات SaaS."
+    }
+  },
+  "notice": {
+    "machineTranslated": "هذه الصفحة مترجمة آليًا من النسخة الإنجليزية، والمحتوى الأصلي نفسه قيد التحديث وقد لا يكون محدّثًا. ستتم مراجعة الترجمة وتحديثها لاحقًا. النسخة الإنجليزية هي المرجع."
+  },
+  "case": {
+    "cta": "أعجبك ما رأيت؟"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "_notice": "Machine-generated Arabic translation of the English data in ../ (generated 2026-12-09). The English source data is itself out of date and will be updated later; regenerate / review this file after that update. English remains the source of truth.",
+  "entries": {
+    "system": {
+      "label": "النظام",
+      "items": {
+        "Omarchy": "Arch Linux مع Hyprland، على جهازي اليومي"
+      }
+    },
+    "ai": {
+      "label": "أدوات الذكاء الاصطناعي",
+      "items": {
+        "Claude Code": "برمجة ثنائية في الطرفية؛ استُخدم لبناء هذا الموقع"
+      }
+    },
+    "site": {
+      "label": "هذا الموقع",
+      "items": {
+        "Astro": "مخرجات ثابتة ومجموعات محتوى مُنمّطة",
+        "pnpm": "مدير الحزم",
+        "Vitest": "اختبارات الوحدة",
+        "Playwright + axe-core": "اختبارات شاملة واختبارات إمكانية الوصول في المظهرين",
+        "Lighthouse CI": "ميزانيات الأداء مع كل طلب دمج"
+      }
+    }
+  }
+}

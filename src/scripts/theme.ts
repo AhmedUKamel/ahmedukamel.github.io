@@ -1,6 +1,11 @@
 type Mode = 'system' | 'light' | 'dark';
 const ORDER: Mode[] = ['system', 'light', 'dark'];
-const LABEL: Record<Mode, string> = { system: 'system', light: 'light', dark: 'dark' };
+const FALLBACK = {
+  system: 'system',
+  light: 'light',
+  dark: 'dark',
+  label: 'Theme: {mode} (click to switch to {next})',
+};
 
 const root = document.documentElement;
 
@@ -35,7 +40,8 @@ function apply(mode: Mode) {
 function render(btn: HTMLElement) {
   const mode = current();
   const next = ORDER[(ORDER.indexOf(mode) + 1) % ORDER.length];
-  btn.setAttribute('aria-label', `Theme: ${LABEL[mode]} (click to switch to ${LABEL[next]})`);
+  const m: typeof FALLBACK = btn.dataset.i18n ? JSON.parse(btn.dataset.i18n) : FALLBACK;
+  btn.setAttribute('aria-label', m.label.replace('{mode}', m[mode]).replace('{next}', m[next]));
   btn.dataset.mode = mode;
 }
 

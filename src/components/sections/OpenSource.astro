@@ -4,9 +4,12 @@ import { GITHUB_LOGIN } from '../../lib/site';
 import SectionHeading from '../ui/SectionHeading.astro';
 import Card from '../ui/Card.astro';
 import Icon from '../ui/Icon.astro';
+import { INTL, getLocale, useT } from '../../lib/i18n';
 
+const locale = getLocale(Astro);
+const t = useT(locale);
 const repos = (await loadPinnedRepos()).slice(0, 6);
-const month = new Intl.DateTimeFormat('en-US', {
+const month = new Intl.DateTimeFormat(INTL[locale], {
   month: 'short',
   year: 'numeric',
   timeZone: 'UTC',
@@ -17,7 +20,11 @@ const month = new Intl.DateTimeFormat('en-US', {
   <section id="open-source" class="section" aria-labelledby="open-source-title">
     <div class="container">
       <div data-reveal>
-        <SectionHeading eyebrow="Open source" title="On GitHub" id="open-source-title" />
+        <SectionHeading
+          eyebrow={t('openSource.eyebrow')}
+          title={t('openSource.title')}
+          id="open-source-title"
+        />
       </div>
       <ul role="list" class="grid">
         {repos.map((r, i) => (
@@ -26,10 +33,14 @@ const month = new Intl.DateTimeFormat('en-US', {
               <h3 class="mono">
                 <a href={r.url} data-card-link target="_blank" rel="noopener noreferrer">
                   {r.name}
-                  <span class="visually-hidden"> (opens in new tab)</span>
+                  <span class="visually-hidden"> ({t('common.opensInNewTab')})</span>
                 </a>
               </h3>
-              {r.description && <p class="desc">{r.description}</p>}
+              {r.description && (
+                <p class="desc" lang="en" dir="auto">
+                  {r.description}
+                </p>
+              )}
               <p class="stats mono tabular">
                 {r.language && (
                   <span class="lang">
@@ -43,10 +54,12 @@ const month = new Intl.DateTimeFormat('en-US', {
                 )}
                 <span class="stars">
                   <Icon name="lucide:star" size="14px" />
-                  <span class="visually-hidden">Stars: </span>
+                  <span class="visually-hidden">{t('common.stars')}: </span>
                   {r.stars}
                 </span>
-                <span>Updated {month.format(new Date(r.pushedAt))}</span>
+                <span>
+                  {t('common.updated')} {month.format(new Date(r.pushedAt))}
+                </span>
               </p>
             </Card>
           </li>
@@ -54,7 +67,8 @@ const month = new Intl.DateTimeFormat('en-US', {
       </ul>
       <p class="all">
         <a href={`https://github.com/${GITHUB_LOGIN}`} target="_blank" rel="noopener noreferrer">
-          All repositories on GitHub<span class="visually-hidden"> (opens in new tab)</span> ↗
+          {t('openSource.all')}
+          <span class="visually-hidden"> ({t('common.opensInNewTab')})</span> ↗
         </a>
       </p>
     </div>

@@ -6,6 +6,9 @@ import Footer from '../components/layout/Footer.astro';
 import CommandPalette from '../components/layout/CommandPalette.astro';
 import Analytics from '../components/seo/Analytics.astro';
 import Seo from '../components/seo/Seo.astro';
+import ArabicSupport from '../components/layout/ArabicSupport.astro';
+import TranslationNotice from '../components/layout/TranslationNotice.astro';
+import { dirOf, getLocale } from '../lib/i18n';
 
 interface Props {
   title?: string;
@@ -20,10 +23,11 @@ interface Props {
 
 const { title, description, noindex, type, publishedTime, modifiedTime, canonical, tags } =
   Astro.props;
+const locale = getLocale(Astro);
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={locale} dir={dirOf(locale)}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -36,6 +40,7 @@ const { title, description, noindex, type, publishedTime, modifiedTime, canonica
       })();
     </script>
     <Seo {title} {description} {noindex} {type} {publishedTime} {modifiedTime} {canonical} {tags} />
+    {locale === 'ar' && <ArabicSupport />}
     <slot name="head" />
     {/* No font preload on purpose: it made the hero headline wait for the 48 KB font on slow links
         (LCP ≈ 1.8 s vs ≈ 1.1 s). `Inter Fallback` is metric-matched, so the swap costs CLS ≈ 0.01. */}
@@ -43,6 +48,7 @@ const { title, description, noindex, type, publishedTime, modifiedTime, canonica
   <body>
     <SkipLink />
     <Header />
+    {locale === 'ar' && <TranslationNotice />}
     <slot />
     <Footer />
     <div id="announcer" class="visually-hidden" aria-live="polite" role="status"></div>
