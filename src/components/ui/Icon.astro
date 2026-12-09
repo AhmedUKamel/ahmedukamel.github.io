@@ -11,9 +11,13 @@ interface Props {
 }
 
 const { name, size = '1.25em', label, class: className } = Astro.props;
+// "Forward" arrows must point the other way in right-to-left layouts (see ArabicSupport.astro).
+const classes = [className, name === 'lucide:arrow-right' && 'icon-directional']
+  .filter(Boolean)
+  .join(' ');
 const a11y = label
   ? ({ role: 'img', 'aria-label': label } as const)
   : ({ 'aria-hidden': 'true' } as const);
 ---
 
-<AstroIcon name={name} width={size} height={size} class={className} {...a11y} />
+<AstroIcon name={name} width={size} height={size} class={classes || undefined} {...a11y} />

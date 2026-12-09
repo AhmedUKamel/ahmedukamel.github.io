@@ -1,0 +1,206 @@
+{
+  "lang": {
+    "switchTo": "العربية",
+    "switchLabel": "Switch to Arabic (العربية)",
+    "code": "ar"
+  },
+  "skip": "Skip to content",
+  "nav": {
+    "primary": "Primary",
+    "mobile": "Mobile",
+    "work": "Work",
+    "experience": "Experience",
+    "skills": "Skills",
+    "about": "About",
+    "contact": "Contact",
+    "writing": "Writing",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "menu": "Menu",
+    "openPalette": "Open command palette"
+  },
+  "theme": {
+    "system": "system",
+    "light": "light",
+    "dark": "dark",
+    "label": "Theme: {mode} (click to switch to {next})"
+  },
+  "common": {
+    "opensInNewTab": "opens in new tab",
+    "present": "Present",
+    "remote": "Remote",
+    "total": "total",
+    "minRead": "min read",
+    "stars": "Stars",
+    "updated": "Updated",
+    "backToWork": "← Back to work",
+    "otherProjects": "Other projects",
+    "stack": "Stack",
+    "email": "Email"
+  },
+  "units": {
+    "yr": "yr",
+    "yrs": "yrs",
+    "mo": "mo",
+    "mos": "mos"
+  },
+  "employment": {
+    "Full-time": "Full-time",
+    "Part-time": "Part-time",
+    "Contract": "Contract",
+    "Freelance": "Freelance",
+    "Internship": "Internship"
+  },
+  "context": {
+    "Employment": "Employment",
+    "Freelance": "Freelance",
+    "Open Source": "Open Source",
+    "Personal": "Personal"
+  },
+  "category": {
+    "backend": "backend",
+    "api": "api",
+    "mobile": "mobile",
+    "web": "web",
+    "saas": "saas",
+    "infra": "infra",
+    "data": "data"
+  },
+  "projectLink": {
+    "live": "Live",
+    "repo": "Source",
+    "googlePlay": "Google Play",
+    "appStore": "App Store",
+    "caseStudy": "Case study"
+  },
+  "hero": {
+    "viewWork": "View work",
+    "getInTouch": "Get in touch",
+    "resume": "Résumé",
+    "currentlyAt": "Currently @ {company}"
+  },
+  "work": {
+    "eyebrow": "01 — Work",
+    "title": "Selected work",
+    "more": "More projects",
+    "readCaseStudy": "Read case study"
+  },
+  "openSource": {
+    "eyebrow": "Open source",
+    "title": "On GitHub",
+    "all": "All repositories on GitHub"
+  },
+  "experience": {
+    "eyebrow": "02 — Experience",
+    "title": "Experience",
+    "more": "Show more",
+    "less": "Show less"
+  },
+  "skills": {
+    "eyebrow": "03 — Skills",
+    "title": "Skills",
+    "legend": "Highlighted chips are my daily drivers."
+  },
+  "writing": {
+    "eyebrow": "Latest writing",
+    "title": "Writing",
+    "all": "All writing →",
+    "englishOnly": ""
+  },
+  "about": {
+    "eyebrow": "04 — About",
+    "title": "About",
+    "aside": "More about me",
+    "education": "Education",
+    "currently": "Currently",
+    "reading": "Reading",
+    "learning": "Learning",
+    "elsewhere": "Elsewhere"
+  },
+  "contact": {
+    "eyebrow": "05 — Contact",
+    "title": "Let's build something reliable.",
+    "reply": "I typically reply within 48 hours.",
+    "copy": "Copy",
+    "copied": "Copied ✓",
+    "pressCopy": "Press Ctrl+C",
+    "emailCopied": "Email copied to clipboard",
+    "emailSelected": "Email selected; press Ctrl+C to copy",
+    "basedIn": "Based in {location}",
+    "repliesWithin": "Typically replies within 48 h",
+    "allRequired": "All fields are required.",
+    "name": "Name",
+    "email": "Email",
+    "message": "Message",
+    "send": "Send message",
+    "sending": "Sending…",
+    "subject": "New message from ahmedukamel.me",
+    "thanks": "Thanks!",
+    "thanksBody": "Your message is on its way — I'll reply within 48 hours.",
+    "sent": "Message sent.",
+    "failed": "Sorry, that did not go through. Your message is kept — you can retry, or ",
+    "emailDirect": "email me directly",
+    "mailSubject": "Message from {name}",
+    "mailFallbackName": "your website",
+    "err": {
+      "nameMissing": "Enter your name.",
+      "emailMissing": "Enter your email address.",
+      "emailInvalid": "Enter an email like name@example.com.",
+      "messageMissing": "Enter a message.",
+      "messageInvalid": "Write at least 10 characters so I have enough context to reply."
+    },
+    "thanksNamed": "Thanks, {name}!"
+  },
+  "footer": {
+    "site": "Site",
+    "social": "Social",
+    "uses": "Uses",
+    "now": "Now",
+    "resume": "Résumé",
+    "rss": "RSS",
+    "builtWith": "Built with Astro",
+    "source": "Source",
+    "lastUpdated": "Last updated {date}"
+  },
+  "palette": {
+    "label": "Command palette",
+    "search": "Search commands",
+    "placeholder": "Type a command or search…",
+    "commands": "Commands",
+    "noResults": "No results for “{q}”",
+    "navigate": "Navigate",
+    "goTo": "Go to {label}",
+    "projects": "Projects",
+    "pages": "Pages",
+    "actions": "Actions",
+    "links": "Links",
+    "copyEmail": "Copy email",
+    "emailCopied": "Email copied",
+    "emailFailed": "Could not copy email",
+    "downloadResume": "Download résumé",
+    "toggleTheme": "Toggle theme",
+    "language": "Switch language"
+  },
+  "pages": {
+    "uses": {
+      "title": "Uses",
+      "description": "The hardware, software and services I use to build and ship software."
+    },
+    "now": {
+      "title": "Now",
+      "description": "What {name} is focused on at the moment.",
+      "updated": "Last updated",
+      "inspired": "Inspired by",
+      "movement": "the /now movement"
+    },
+    "home": {
+      "description": "{role} in {location}. {headline}, with deep experience in microservices, Kubernetes and SaaS platforms."
+    }
+  },
+  "notice": {
+    "machineTranslated": ""
+  },
+  "case": {
+    "cta": "Like what you see?"
+  }
+}

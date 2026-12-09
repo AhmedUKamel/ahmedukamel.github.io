@@ -1,0 +1,41 @@
+---
+// Shared by `/` and `/ar`: sections read the locale from the URL (`Astro.currentLocale`).
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/sections/Hero.astro';
+import SelectedWork from '../components/sections/SelectedWork.astro';
+import OpenSource from '../components/sections/OpenSource.astro';
+import Experience from '../components/sections/Experience.astro';
+import Skills from '../components/sections/Skills.astro';
+import LatestWriting from '../components/sections/LatestWriting.astro';
+import About from '../components/sections/About.astro';
+import Contact from '../components/sections/Contact.astro';
+import JsonLd from '../components/seo/JsonLd.astro';
+import { getProfile } from '../lib/localized';
+import { getLocale, useT } from '../lib/i18n';
+import { homeGraph } from '../lib/structured-data';
+import { clip } from '../lib/site';
+
+const locale = getLocale(Astro);
+const profile = getProfile(locale);
+const description = clip(
+  useT(locale)('pages.home.description', {
+    role: profile.role,
+    location: profile.location,
+    headline: profile.headline,
+  }),
+);
+---
+
+<BaseLayout description={description} type="profile">
+  <JsonLd slot="head" data={await homeGraph(new Date(), locale)} />
+  <main id="main" tabindex="-1">
+    <Hero />
+    <SelectedWork />
+    <OpenSource />
+    <Experience />
+    <Skills />
+    <LatestWriting />
+    <About />
+    <Contact />
+  </main>
+</BaseLayout>

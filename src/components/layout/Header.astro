@@ -6,6 +6,7 @@ import Button from '../ui/Button.astro';
 import { SITE_NAME } from '../../lib/site';
 import { sections } from '../../lib/sections';
 import { getPosts } from '../../lib/posts';
+import { getLocale, localePath, translatedPath, useT } from '../../lib/i18n';
 
 const links = sections.filter((s) => s.nav === true);
 const cta = sections.find((s) => s.nav === 'cta');
@@ -13,26 +14,32 @@ const socials = await getCollection('socials');
 const hasPosts = (await getPosts()).length > 0;
 const path = Astro.url.pathname;
 const onWriting = path.startsWith('/writing');
+const locale = getLocale(Astro);
+const t = useT(locale);
+const other = locale === 'ar' ? 'en' : 'ar';
+const switchHref = translatedPath(path, other) ?? localePath('/', other);
+// Writing exists in English only; the link says so for assistive tech and search engines.
+const writingLang = locale === 'ar' ? { hreflang: 'en' } : {};
 ---
 
 <div class="sentinel" data-header-sentinel aria-hidden="true"></div>
 <header class="site-header" data-site-header>
   <div class="container bar">
-    <a class="brand" href="/">
+    <a class="brand" href={localePath('/', locale)}>
       <span class="mark mono" aria-hidden="true">
         AK
       </span>
       <span class="name">{SITE_NAME}</span>
     </a>
-    <nav class="nav" aria-label="Primary">
+    <nav class="nav" aria-label={t('nav.primary')}>
       {links.map((s) => (
-        <a href={`/#${s.id}`} data-nav-link={s.id}>
-          {s.label}
+        <a href={localePath(`/#${s.id}`, locale)} data-nav-link={s.id}>
+          {t(`nav.${s.key}`)}
         </a>
       ))}
       {hasPosts && (
-        <a href="/writing" aria-current={onWriting ? 'page' : undefined}>
-          Writing
+        <a href="/writing" aria-current={onWriting ? 'page' : undefined} {...writingLang}>
+          {t('nav.writing')}
         </a>
       )}
     </nav>
@@ -41,7 +48,8 @@ const onWriting = path.startsWith('/writing');
         type="button"
         class="cmdk-trigger"
         data-cmdk-open
-        aria-label="Open command palette Ctrl K"
+        aria-label={`${t('nav.openPalette')} Ctrl K`}
+        data-label={t('nav.openPalette')}
         aria-keyshortcuts="Control+K Meta+K"
       >
         <Icon name="lucide:search" />
@@ -49,17 +57,20 @@ const onWriting = path.startsWith('/writing');
           Ctrl K
         </kbd>
       </button>
+      <a class="lang-switch" href={switchHref} lang={other} hreflang={other} data-lang-switch>
+        {t('lang.switchTo')}
+      </a>
       <ThemeToggle />
       {cta && (
         <span class="cta">
           <Button
-            href={`/#${cta.id}`}
+            href={localePath(`/#${cta.id}`, locale)}
             variant="primary"
             size="sm"
             icon="lucide:arrow-right"
             iconPosition="end"
           >
-            {cta.label}
+            {t(`nav.${cta.key}`)}
           </Button>
         </span>
       )}
@@ -69,7 +80,9 @@ const onWriting = path.startsWith('/writing');
         data-menu-open
         aria-expanded="false"
         aria-controls="mobile-nav"
-        aria-label="Open menu"
+        aria-label={t('nav.openMenu')}
+        data-label-open={t('nav.openMenu')}
+        data-label-close={t('nav.closeMenu')}
       >
         <Icon name="lucide:menu" />
       </button>
@@ -77,7 +90,7 @@ const onWriting = path.startsWith('/writing');
   </div>
 </header>
 
-<dialog id="mobile-nav" class="sheet" aria-label="Menu" data-mobile-nav>
+<dialog id="mobile-nav" class="sheet" aria-label={t('nav.menu')} data-mobile-nav>
   <div class="sheet-head">
     <span class="brand">
       <span class="mark mono" aria-hidden="true">
@@ -85,38 +98,43 @@ const onWriting = path.startsWith('/writing');
       </span>{' '}
       {SITE_NAME}
     </span>
-    <button type="button" class="menu-btn" data-menu-close aria-label="Close menu">
+    <button type="button" class="menu-btn" data-menu-close aria-label={t('nav.closeMenu')}>
       <Icon name="lucide:x" />
     </button>
   </div>
-  <nav aria-label="Mobile">
+  <nav aria-label={t('nav.mobile')}>
     <ul role="list" class="sheet-links">
       {links.map((s) => (
         <li>
-          <a href={`/#${s.id}`} data-nav-link={s.id}>
-            {s.label}
+          <a href={localePath(`/#${s.id}`, locale)} data-nav-link={s.id}>
+            {t(`nav.${s.key}`)}
           </a>
         </li>
       ))}
       {hasPosts && (
         <li>
-          <a href="/writing" aria-current={onWriting ? 'page' : undefined}>
-            Writing
+          <a href="/writing" aria-current={onWriting ? 'page' : undefined} {...writingLang}>
+            {t('nav.writing')}
           </a>
         </li>
       )}
     </ul>
   </nav>
   {cta && (
-    <Button href={`/#${cta.id}`} variant="primary" icon="lucide:arrow-right" iconPosition="end">
-      {cta.label}
+    <Button
+      href={localePath(`/#${cta.id}`, locale)}
+      variant="primary"
+      icon="lucide:arrow-right"
+      iconPosition="end"
+    >
+      {t(`nav.${cta.key}`)}
     </Button>
   )}
   <ul role="list" class="cluster sheet-social">
     {socials.map(({ data: s }) => (
       <li>
         <a href={s.url} target="_blank" rel="noopener noreferrer" class="icon-link">
-          <Icon name={s.icon} size="20px" label={`${s.label} (opens in new tab)`} />
+          <Icon name={s.icon} size="20px" label={`${s.label} (${t('common.opensInNewTab')})`} />
         </a>
       </li>
     ))}
@@ -270,6 +288,20 @@ const onWriting = path.startsWith('/writing');
 
     .cmdk-trigger kbd {
       font-size: var(--text-xs);
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      align-items: center;
+      min-block-size: 2.75rem;
+      padding-inline: var(--space-2);
+      color: var(--color-text-muted);
+      font-size: var(--text-sm);
+      text-decoration: none;
+    }
+
+    .lang-switch:hover {
+      color: var(--color-text);
     }
 
     .menu-btn {

@@ -2,6 +2,7 @@
 import type { CollectionEntry } from 'astro:content';
 import { Image, Picture } from 'astro:assets';
 import { formatYears } from '../../lib/dates';
+import { getLocale, localePath, useT } from '../../lib/i18n';
 import Card from '../ui/Card.astro';
 import Tag from '../ui/Tag.astro';
 import Icon from '../ui/Icon.astro';
@@ -11,6 +12,8 @@ interface Props {
 }
 
 const { project } = Astro.props;
+const locale = getLocale(Astro);
+const t = useT(locale);
 const { data } = project;
 const MAX_TAGS = 4;
 const tags = data.stack.slice(0, MAX_TAGS);
@@ -46,14 +49,14 @@ const extra = data.stack.length - tags.length;
     </div>
     <div class="body">
       <p class="meta">
-        <span>{data.categories.join(' · ')}</span>
+        <span>{data.categories.map((c) => t(`category.${c}`)).join(' · ')}</span>
         <time class="tabular" datetime={data.period.start}>
-          {formatYears(data.period.start, data.period.end)}
+          {formatYears(data.period.start, data.period.end, t('common.present'))}
         </time>
       </p>
       <h3>
         <a
-          href={`/projects/${project.id}`}
+          href={localePath(`/projects/${project.id}`, locale)}
           data-card-link
           style={`view-transition-name: project-title-${project.id}`}
         >
@@ -68,15 +71,15 @@ const extra = data.stack.length - tags.length;
         </p>
       )}
       <div class="cluster tags">
-        {tags.map((t) => (
-          <Tag label={t} />
+        {tags.map((tag) => (
+          <Tag label={tag} />
         ))}
         {extra > 0 && <Tag label={`+${extra}`} />}
       </div>
       <p class="more">
-        Read case study{' '}
+        {t('work.readCaseStudy')}{' '}
         <span data-card-arrow aria-hidden="true">
-          →
+          {locale === 'ar' ? '←' : '→'}
         </span>
       </p>
     </div>

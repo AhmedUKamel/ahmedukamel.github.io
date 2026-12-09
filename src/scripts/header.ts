@@ -15,7 +15,7 @@ document.querySelectorAll<HTMLAnchorElement>('[data-nav-link]').forEach((a) => {
 });
 
 if (links.size) {
-  const onHome = location.pathname === '/' || location.pathname === '/index';
+  const onHome = /^\/(ar)?\/?(index)?$/.test(location.pathname);
   const sections = onHome
     ? [...links.keys()]
         .map((id) => document.getElementById(id))
@@ -46,7 +46,7 @@ if (menu && openBtn) {
   openBtn.addEventListener('click', () => {
     menu.showModal();
     openBtn.setAttribute('aria-expanded', 'true');
-    openBtn.setAttribute('aria-label', 'Close menu');
+    openBtn.setAttribute('aria-label', openBtn.dataset.labelClose ?? 'Close menu');
   });
   menu.querySelector('[data-menu-close]')?.addEventListener('click', () => menu.close());
   menu.addEventListener('click', (e) => {
@@ -54,7 +54,7 @@ if (menu && openBtn) {
   });
   menu.addEventListener('close', () => {
     openBtn.setAttribute('aria-expanded', 'false');
-    openBtn.setAttribute('aria-label', 'Open menu');
+    openBtn.setAttribute('aria-label', openBtn.dataset.labelOpen ?? 'Open menu');
     openBtn.focus();
   });
   // Close if the viewport grows past the mobile breakpoint while open.

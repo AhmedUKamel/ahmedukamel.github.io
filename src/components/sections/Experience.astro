@@ -1,12 +1,15 @@
 ---
-import { getCollection } from 'astro:content';
 import { Image } from 'astro:assets';
 import SectionHeading from '../ui/SectionHeading.astro';
 import Tag from '../ui/Tag.astro';
 import Icon from '../ui/Icon.astro';
 import { formatYearMonth, formatDuration } from '../../lib/dates';
+import { INTL, getLocale, useT } from '../../lib/i18n';
+import { getExperience } from '../../lib/localized';
 
-const entries = (await getCollection('experience')).sort((a, b) =>
+const locale = getLocale(Astro);
+const t = useT(locale);
+const entries = (await getExperience(locale)).sort((a, b) =>
   b.data.start.localeCompare(a.data.start),
 );
 
@@ -24,7 +27,11 @@ const VISIBLE = 2;
 <section id="experience" class="section" aria-labelledby="experience-title">
   <div class="container">
     <div data-reveal>
-      <SectionHeading eyebrow="02 — Experience" title="Experience" id="experience-title" />
+      <SectionHeading
+        eyebrow={t('experience.eyebrow')}
+        title={t('experience.title')}
+        id="experience-title"
+      />
     </div>
 
     <ol role="list" class="companies">
@@ -42,13 +49,15 @@ const VISIBLE = 2;
                   <a href={first.companyUrl} target="_blank" rel="noopener noreferrer">
                     {first.company}
                     <Icon name="lucide:arrow-up-right" />
-                    <span class="visually-hidden">(opens in new tab)</span>
+                    <span class="visually-hidden">({t('common.opensInNewTab')})</span>
                   </a>
                 ) : (
                   first.company
                 )}
               </h3>
-              <p class="mono tabular total">{formatDuration(oldest.start, first.end)} total</p>
+              <p class="mono tabular total">
+                {formatDuration(oldest.start, first.end, new Date(), locale)} {t('common.total')}
+              </p>
             </header>
 
             <ol role="list" class="roles">
@@ -59,15 +68,20 @@ const VISIBLE = 2;
                 return (
                   <li class:list={['role', { current }]}>
                     <p class="dates mono tabular">
-                      <time datetime={e.start}>{formatYearMonth(e.start)}</time> –{' '}
-                      {e.end ? <time datetime={e.end}>{formatYearMonth(e.end)}</time> : 'Present'}
+                      <time datetime={e.start}>{formatYearMonth(e.start, INTL[locale])}</time> –{' '}
+                      {e.end ? (
+                        <time datetime={e.end}>{formatYearMonth(e.end, INTL[locale])}</time>
+                      ) : (
+                        t('common.present')
+                      )}
                     </p>
                     <div class="content">
                       <h4>{e.role}</h4>
                       <p class="meta mono tabular">
-                        {formatDuration(e.start, e.end)} · {e.employmentType}
+                        {formatDuration(e.start, e.end, new Date(), locale)} ·{' '}
+                        {t(`employment.${e.employmentType}`)}
                         {e.location && ` · ${e.location}`}
-                        {e.remote && ' · Remote'}
+                        {e.remote && ` · ${t('common.remote')}`}
                       </p>
                       <p class="summary">{e.summary}</p>
                       <ul class="highlights">
@@ -78,8 +92,8 @@ const VISIBLE = 2;
                       {hasMore && (
                         <details class="disclosure" open={gi === 0 && ri === 0}>
                           <summary>
-                            <span class="more">Show more</span>
-                            <span class="less">Show less</span>
+                            <span class="more">{t('experience.more')}</span>
+                            <span class="less">{t('experience.less')}</span>
                           </summary>
                           <ul class="highlights">
                             {rest.map((h) => (

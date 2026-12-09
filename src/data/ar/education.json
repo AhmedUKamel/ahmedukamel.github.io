@@ -1,0 +1,21 @@
+{
+  "_notice": "Machine-generated Arabic translation of the English data in ../ (generated 2026-12-09). The English source data is itself out of date and will be updated later; regenerate / review this file after that update. English remains the source of truth.",
+  "entries": {
+    "bsu-cs": {
+      "institution": "كلية الحاسبات والذكاء الاصطناعي، جامعة بني سويف",
+      "degree": "بكالوريوس العلوم",
+      "field": "علوم الحاسب",
+      "grade": "جيد جدًا",
+      "notes": [
+        "البرمجة كائنية التوجه",
+        "هياكل البيانات والخوارزميات",
+        "هندسة البرمجيات واختبارها",
+        "أنظمة قواعد البيانات",
+        "شبكات الحاسب",
+        "أنظمة التشغيل",
+        "تصميم الأنظمة",
+        "تعلّم الآلة"
+      ]
+    }
+  }
+}

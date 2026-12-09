@@ -2,10 +2,14 @@ import { announce } from './clipboard';
 
 const form = document.querySelector<HTMLFormElement>('#contact-form');
 const status = document.getElementById('cf-status');
+// Strings are rendered per locale by Contact.astro; `{name}` is filled in here.
+const m = JSON.parse(form?.dataset.i18n ?? '{}') as Record<string, string>;
 
 function mailto(data: Record<string, string>): string {
   const email = form?.dataset.email ?? '';
-  const subject = encodeURIComponent(`Message from ${data.name ?? 'your website'}`);
+  const subject = encodeURIComponent(
+    m.mailSubject.replace('{name}', data.name || m.mailFallbackName),
+  );
   const body = encodeURIComponent(
     `${data.message ?? ''}\n\n— ${data.name ?? ''} (${data.email ?? ''})`,
   );
@@ -18,25 +22,19 @@ function showSuccess(name: string) {
   panel.className = 'cf-success';
   panel.tabIndex = -1;
   const h = document.createElement('h3');
-  h.textContent = `Thanks${name ? `, ${name}` : ''}!`;
+  h.textContent = name ? m.thanksNamed.replace('{name}', name) : m.thanks;
   const p = document.createElement('p');
-  p.textContent = "Your message is on its way — I'll reply within 48 hours.";
+  p.textContent = m.thanksBody;
   panel.append(h, p);
   form.replaceWith(panel);
   panel.focus();
-  announce('Message sent.');
+  announce(m.sent);
 }
 
 const MESSAGES: Record<string, { missing: string; invalid?: string }> = {
-  name: { missing: 'Enter your name.' },
-  email: {
-    missing: 'Enter your email address.',
-    invalid: 'Enter an email like name@example.com.',
-  },
-  message: {
-    missing: 'Enter a message.',
-    invalid: 'Write at least 10 characters so I have enough context to reply.',
-  },
+  name: { missing: m.nameMissing },
+  email: { missing: m.emailMissing, invalid: m.emailInvalid },
+  message: { missing: m.messageMissing, invalid: m.messageInvalid },
 };
 
 function errorText(el: HTMLInputElement | HTMLTextAreaElement): string {
@@ -85,7 +83,7 @@ form?.addEventListener('submit', async (e) => {
   const idle = label.textContent;
   button.disabled = true;
   button.setAttribute('aria-busy', 'true');
-  label.textContent = 'Sending…';
+  label.textContent = m.sending;
   if (status) status.textContent = '';
 
   const ctrl = new AbortController();
@@ -102,11 +100,10 @@ form?.addEventListener('submit', async (e) => {
     showSuccess(data.name ?? '');
   } catch {
     if (status) {
-      status.textContent =
-        'Sorry, that did not go through. Your message is kept — you can retry, or ';
+      status.textContent = m.failed;
       const a = document.createElement('a');
       a.href = mailto(data);
-      a.textContent = 'email me directly';
+      a.textContent = m.emailDirect;
       status.append(a, '.');
     }
     button.disabled = false;

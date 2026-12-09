@@ -1,0 +1,18 @@
+---
+import CaseStudyLayout from '../layouts/CaseStudyLayout.astro';
+import Figure from '../components/mdx/Figure.astro';
+import Diagram from '../components/mdx/Diagram.astro';
+import Callout from '../components/mdx/Callout.astro';
+import Metric from '../components/mdx/Metric.astro';
+import H2 from '../components/mdx/H2.astro';
+import H3 from '../components/mdx/H3.astro';
+import { getLocale } from '../lib/i18n';
+import { renderProject } from '../lib/localized';
+
+const { project, prev, next } = Astro.props;
+const { Content } = await renderProject(getLocale(Astro), project);
+---
+
+<CaseStudyLayout project={project} prev={prev} next={next}>
+  <Content components={{ Figure, Diagram, Callout, Metric, h2: H2, h3: H3 }} />
+</CaseStudyLayout>

@@ -1,13 +1,17 @@
 ---
 import { getCollection } from 'astro:content';
-import { profile } from '../../lib/profile';
+import { getExperience, getProfile } from '../../lib/localized';
+import { getLocale, useT } from '../../lib/i18n';
 import { utcOffsetLabel } from '../../lib/dates';
 import Badge from '../ui/Badge.astro';
 import Button from '../ui/Button.astro';
 import HeroVisual from './HeroVisual.astro';
 
+const locale = getLocale(Astro);
+const t = useT(locale);
+const profile = getProfile(locale);
 const socials = (await getCollection('socials')).filter((s) => s.data.showInHero);
-const experience = (await getCollection('experience')).sort((a, b) =>
+const experience = (await getExperience(locale)).sort((a, b) =>
   b.data.start.localeCompare(a.data.start),
 );
 const current = experience.find((e) => !e.data.end)?.data;
@@ -26,9 +30,9 @@ const current = experience.find((e) => !e.data.end)?.data;
       <p class="headline">{profile.headline}</p>
       <div class="cluster actions">
         <Button href="#projects" variant="primary" icon="lucide:arrow-down" iconPosition="end">
-          View work
+          {t('hero.viewWork')}
         </Button>
-        <Button href="#contact">Get in touch</Button>
+        <Button href="#contact">{t('hero.getInTouch')}</Button>
       </div>
       <div class="cluster links">
         {socials.map(({ data: s }) => (
@@ -43,12 +47,12 @@ const current = experience.find((e) => !e.data.end)?.data;
           icon="lucide:download"
           download="Ahmed-Kamel-Resume.pdf"
         >
-          Résumé
+          {t('hero.resume')}
         </Button>
       </div>
       <p class="meta mono">
-        {profile.location} · {utcOffsetLabel(profile.timezone)}
-        {current && <> · Currently @ {current.company}</>}
+        {profile.location} · <span dir="ltr">{utcOffsetLabel(profile.timezone)}</span>
+        {current && <> · {t('hero.currentlyAt', { company: current.company })}</>}
       </p>
     </div>
     <div class="art">

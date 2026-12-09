@@ -1,6 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import {
+  arabicPages,
   extensionPages,
   form,
   formReady,
@@ -34,6 +35,7 @@ for (const theme of themes) {
       '/404-page-that-does-not-exist',
       ...projectSlugs.map((s) => `/projects/${s}`),
       ...extensionPages,
+      ...arabicPages,
       ...postSlugs.map((s) => `/writing/${s}`),
       '/writing/tags/astro',
     ];

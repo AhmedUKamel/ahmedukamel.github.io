@@ -1,13 +1,16 @@
 ---
 import { getCollection } from 'astro:content';
-import { profile } from '../../lib/profile';
 import { sections } from '../../lib/sections';
 import { getPosts } from '../../lib/posts';
+import { getLocale, localePath, translatedPath, useT } from '../../lib/i18n';
+import { getProfile, getProjects } from '../../lib/localized';
 import Icon from '../ui/Icon.astro';
 
-const projects = (await getCollection('projects', (p) => !p.data.draft)).sort(
-  (a, b) => b.data.order - a.data.order,
-);
+const locale = getLocale(Astro);
+const t = useT(locale);
+const other = locale === 'ar' ? 'en' : 'ar';
+const profile = getProfile(locale);
+const projects = (await getProjects(locale)).sort((a, b) => b.data.order - a.data.order);
 const socials = await getCollection('socials');
 const posts = await getPosts();
 
@@ -15,32 +18,32 @@ const posts = await getPosts();
 const commands = [
   ...sections.map((s) => ({
     id: `nav-${s.id}`,
-    group: 'Navigate',
-    label: `Go to ${s.label}`,
+    group: t('palette.navigate'),
+    label: t('palette.goTo', { label: t(`nav.${s.key}`) }),
     kind: 'nav',
     target: s.id,
   })),
   ...projects.map((p) => ({
     id: `project-${p.id}`,
-    group: 'Projects',
+    group: t('palette.projects'),
     label: p.data.title,
     keywords: p.data.stack.join(' '),
     kind: 'link',
-    href: `/projects/${p.id}`,
+    href: localePath(`/projects/${p.id}`, locale),
   })),
   ...(posts.length > 0
     ? [
         {
           id: 'page-writing',
-          group: 'Pages',
-          label: 'Writing',
-          keywords: 'blog posts articles',
+          group: t('palette.pages'),
+          label: t('nav.writing'),
+          keywords: 'writing blog posts articles مقالات مدونة',
           kind: 'link',
           href: '/writing',
         },
         ...posts.map((p) => ({
           id: `post-${p.id}`,
-          group: 'Pages',
+          group: t('palette.pages'),
           label: p.data.title,
           keywords: p.data.tags.join(' '),
           kind: 'link',
@@ -50,33 +53,53 @@ const commands = [
     : []),
   {
     id: 'page-uses',
-    group: 'Pages',
-    label: 'Uses',
-    keywords: 'tools setup hardware',
+    group: t('palette.pages'),
+    label: t('footer.uses'),
+    keywords: 'uses tools setup hardware أدوات',
     kind: 'link',
-    href: '/uses',
+    href: localePath('/uses', locale),
   },
   {
     id: 'page-now',
-    group: 'Pages',
-    label: 'Now',
-    keywords: 'focus current',
+    group: t('palette.pages'),
+    label: t('footer.now'),
+    keywords: 'now focus current الآن',
     kind: 'link',
-    href: '/now',
+    href: localePath('/now', locale),
   },
-  { id: 'copy-email', group: 'Actions', label: 'Copy email', kind: 'copy', value: profile.email },
+  {
+    id: 'copy-email',
+    group: t('palette.actions'),
+    label: t('palette.copyEmail'),
+    kind: 'copy',
+    value: profile.email,
+  },
   {
     id: 'resume',
-    group: 'Actions',
-    label: 'Download résumé',
-    keywords: 'cv pdf',
+    group: t('palette.actions'),
+    label: t('palette.downloadResume'),
+    keywords: 'cv pdf resume',
     kind: 'download',
     href: profile.resume,
   },
-  { id: 'theme', group: 'Actions', label: 'Toggle theme', keywords: 'dark light', kind: 'theme' },
+  {
+    id: 'theme',
+    group: t('palette.actions'),
+    label: t('palette.toggleTheme'),
+    keywords: 'dark light theme مظهر',
+    kind: 'theme',
+  },
+  {
+    id: 'language',
+    group: t('palette.actions'),
+    label: t('palette.language'),
+    keywords: 'language arabic english عربي لغة العربية English',
+    kind: 'link',
+    href: translatedPath(Astro.url.pathname, other) ?? localePath('/', other),
+  },
   ...socials.map(({ data: s }) => ({
     id: `social-${s.id}`,
-    group: 'Links',
+    group: t('palette.links'),
     label: s.label,
     kind: 'link',
     href: s.url,
@@ -85,7 +108,17 @@ const commands = [
 ];
 ---
 
-<dialog class="cmdk" aria-label="Command palette" data-cmdk>
+<dialog
+  class="cmdk"
+  aria-label={t('palette.label')}
+  data-cmdk
+  data-home={localePath('/', locale)}
+  data-i18n={JSON.stringify({
+    noResults: t('palette.noResults', { q: '{q}' }),
+    emailCopied: t('palette.emailCopied'),
+    emailFailed: t('palette.emailFailed'),
+  })}
+>
   <div class="cmdk-search">
     <Icon name="lucide:search" />
     <input
@@ -95,13 +128,13 @@ const commands = [
       aria-expanded="true"
       aria-controls="cmdk-list"
       aria-autocomplete="list"
-      aria-label="Search commands"
-      placeholder="Type a command or search…"
+      aria-label={t('palette.search')}
+      placeholder={t('palette.placeholder')}
       autocomplete="off"
       spellcheck="false"
     />
   </div>
-  <div id="cmdk-list" role="listbox" aria-label="Commands"></div>
+  <div id="cmdk-list" role="listbox" aria-label={t('palette.commands')}></div>
   <p class="cmdk-empty" data-cmdk-empty hidden></p>
 </dialog>
 <div class="cmdk-toast" role="status" data-cmdk-toast></div>
@@ -112,9 +145,10 @@ const commands = [
   document.querySelectorAll('[data-cmdk-hint]').forEach((el) => {
     el.textContent = isMac ? '⌘ K' : 'Ctrl K';
     // Keep the accessible name in step with the visible shortcut (WCAG 2.5.3).
-    el.closest('[data-cmdk-open]')?.setAttribute(
+    const trigger = el.closest<HTMLElement>('[data-cmdk-open]');
+    trigger?.setAttribute(
       'aria-label',
-      `Open command palette ${el.textContent}`,
+      `${trigger.dataset.label ?? 'Open command palette'} ${el.textContent}`,
     );
   });
 

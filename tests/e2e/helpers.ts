@@ -19,6 +19,14 @@ export const postSlugs: string[] = readdirSync(
 /** Pages added by the Phase 7 extensions. */
 export const extensionPages = ['/writing', '/uses', '/now', '/resume'];
 
+/** Arabic (7.4) pages: home, `/uses`, `/now` and one case study per English case study. */
+export const arabicPages = [
+  '/ar',
+  '/ar/uses',
+  '/ar/now',
+  ...projectSlugs.map((s) => `/ar/projects/${s}`),
+];
+
 export const SECTION_IDS = ['projects', 'experience', 'skills', 'about', 'contact'];
 
 /** Persist a theme choice before any page script runs (mirrors what the toggle stores). */

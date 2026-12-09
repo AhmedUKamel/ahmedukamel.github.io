@@ -1,15 +1,20 @@
 ---
 import { getCollection } from 'astro:content';
-import { profile } from '../../lib/profile';
+import { getProfile } from '../../lib/localized';
 import { SITE_NAME, REPO_URL } from '../../lib/site';
+import { INTL, getLocale, localePath, useT } from '../../lib/i18n';
 import { lastUpdated } from '../../lib/build-info';
 import { getPosts } from '../../lib/posts';
 import Icon from '../ui/Icon.astro';
 
 const socials = await getCollection('socials');
 const hasPosts = (await getPosts()).length > 0;
+const locale = getLocale(Astro);
+const t = useT(locale);
+const profile = getProfile(locale);
+const writingLang = locale === 'ar' ? { hreflang: 'en' } : {};
 const now = new Date();
-const updated = new Intl.DateTimeFormat('en-US', { month: 'short', year: 'numeric' }).format(
+const updated = new Intl.DateTimeFormat(INTL[locale], { month: 'short', year: 'numeric' }).format(
   lastUpdated(),
 );
 ---
@@ -20,53 +25,73 @@ const updated = new Intl.DateTimeFormat('en-US', { month: 'short', year: 'numeri
       <span class="mono mark" aria-hidden="true">
         AK
       </span>
-      <strong>{SITE_NAME}</strong> — {profile.role}
+      <strong>{locale === 'ar' ? profile.name : SITE_NAME}</strong> — {profile.role}
     </p>
-    <nav aria-label="Site">
+    <nav aria-label={t('footer.site')}>
       <ul role="list" class="cluster pages">
         {hasPosts && (
           <li>
-            <a href="/writing">Writing</a>
+            <a href="/writing" {...writingLang}>
+              {t('nav.writing')}
+            </a>
           </li>
         )}
         <li>
-          <a href="/uses">Uses</a>
+          <a href={localePath('/uses', locale)}>{t('footer.uses')}</a>
         </li>
         <li>
-          <a href="/now">Now</a>
+          <a href={localePath('/now', locale)}>{t('footer.now')}</a>
         </li>
         <li>
-          <a href="/resume">Résumé</a>
+          <a href="/resume" {...writingLang}>
+            {t('footer.resume')}
+          </a>
         </li>
         {hasPosts && (
           <li>
-            <a href="/rss.xml">RSS</a>
+            <a href="/rss.xml" {...writingLang}>
+              {t('footer.rss')}
+            </a>
           </li>
         )}
       </ul>
     </nav>
-    <nav aria-label="Social">
+    <nav aria-label={t('footer.social')}>
       <ul role="list" class="cluster icons">
         {socials.map(({ data: s }) => (
           <li>
             <a href={s.url} target="_blank" rel="noopener noreferrer" class="icon-link">
-              <Icon name={s.icon} size="20px" label={`${s.label} (opens in new tab)`} />
+              <Icon name={s.icon} size="20px" label={`${s.label} (${t('common.opensInNewTab')})`} />
             </a>
           </li>
         ))}
         <li>
           <a href={`mailto:${profile.email}`} class="icon-link">
-            <Icon name="lucide:mail" size="20px" label="Email" />
+            <Icon name="lucide:mail" size="20px" label={t('common.email')} />
           </a>
         </li>
       </ul>
     </nav>
     <p class="fine">
-      © {now.getFullYear()} {SITE_NAME} · Built with Astro ·
+      © {now.getFullYear()} {SITE_NAME} · {t('footer.builtWith')} ·
       <a href={REPO_URL} target="_blank" rel="noopener noreferrer">
-        Source<span class="visually-hidden"> (opens in new tab)</span> ↗
+        {t('footer.source')}
+        <span class="visually-hidden"> ({t('common.opensInNewTab')})</span> ↗
       </a>{' '}
-      · Last updated {updated} · Press <kbd data-cmdk-hint>Ctrl K</kbd> for the command palette
+      · {t('footer.lastUpdated', { date: updated })} ·{' '}
+      {locale === 'ar' ? (
+        <>
+          اضغط{' '}
+          <kbd data-cmdk-hint dir="ltr">
+            Ctrl K
+          </kbd>{' '}
+          لفتح لوحة الأوامر
+        </>
+      ) : (
+        <>
+          Press <kbd data-cmdk-hint>Ctrl K</kbd> for the command palette
+        </>
+      )}
     </p>
   </div>
 </footer>
