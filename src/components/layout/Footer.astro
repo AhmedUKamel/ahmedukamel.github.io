@@ -20,20 +20,22 @@ const updated = new Intl.DateTimeFormat('en-US', { month: 'short', year: 'numeri
       </span>
       <strong>{SITE_NAME}</strong> — {profile.role}
     </p>
-    <ul role="list" class="cluster icons">
-      {socials.map(({ data: s }) => (
+    <nav aria-label="Social">
+      <ul role="list" class="cluster icons">
+        {socials.map(({ data: s }) => (
+          <li>
+            <a href={s.url} target="_blank" rel="noopener noreferrer" class="icon-link">
+              <Icon name={s.icon} size="20px" label={`${s.label} (opens in new tab)`} />
+            </a>
+          </li>
+        ))}
         <li>
-          <a href={s.url} target="_blank" rel="noopener noreferrer" class="icon-link">
-            <Icon name={s.icon} size="20px" label={`${s.label} (opens in new tab)`} />
+          <a href={`mailto:${profile.email}`} class="icon-link">
+            <Icon name="lucide:mail" size="20px" label="Email" />
           </a>
         </li>
-      ))}
-      <li>
-        <a href={`mailto:${profile.email}`} class="icon-link">
-          <Icon name="lucide:mail" size="20px" label="Email" />
-        </a>
-      </li>
-    </ul>
+      </ul>
+    </nav>
     <p class="fine">
       © {now.getFullYear()} {SITE_NAME} · Built with Astro ·
       <a href={REPO_URL} target="_blank" rel="noopener noreferrer">

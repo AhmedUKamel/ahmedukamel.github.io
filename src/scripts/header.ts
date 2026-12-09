@@ -46,6 +46,7 @@ if (menu && openBtn) {
   openBtn.addEventListener('click', () => {
     menu.showModal();
     openBtn.setAttribute('aria-expanded', 'true');
+    openBtn.setAttribute('aria-label', 'Close menu');
   });
   menu.querySelector('[data-menu-close]')?.addEventListener('click', () => menu.close());
   menu.addEventListener('click', (e) => {
@@ -53,6 +54,7 @@ if (menu && openBtn) {
   });
   menu.addEventListener('close', () => {
     openBtn.setAttribute('aria-expanded', 'false');
+    openBtn.setAttribute('aria-label', 'Open menu');
     openBtn.focus();
   });
   // Close if the viewport grows past the mobile breakpoint while open.

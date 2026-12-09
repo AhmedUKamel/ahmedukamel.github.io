@@ -27,6 +27,24 @@ function showSuccess(name: string) {
   announce('Message sent.');
 }
 
+const MESSAGES: Record<string, { missing: string; invalid?: string }> = {
+  name: { missing: 'Enter your name.' },
+  email: {
+    missing: 'Enter your email address.',
+    invalid: 'Enter an email like name@example.com.',
+  },
+  message: {
+    missing: 'Enter a message.',
+    invalid: 'Write at least 10 characters so I have enough context to reply.',
+  },
+};
+
+function errorText(el: HTMLInputElement | HTMLTextAreaElement): string {
+  const m = MESSAGES[el.name];
+  if (!m) return el.validationMessage;
+  return el.validity.valueMissing ? m.missing : (m.invalid ?? el.validationMessage);
+}
+
 function validate(f: HTMLFormElement): boolean {
   let first: HTMLElement | null = null;
   f.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('[name]').forEach((el) => {
@@ -34,7 +52,7 @@ function validate(f: HTMLFormElement): boolean {
     const err = document.getElementById(`${el.id}-error`);
     const ok = el.checkValidity();
     el.setAttribute('aria-invalid', String(!ok));
-    if (err) err.textContent = ok ? '' : el.validationMessage;
+    if (err) err.textContent = ok ? '' : errorText(el);
     if (!ok && !first) first = el;
   });
   (first as HTMLElement | null)?.focus();

@@ -4,7 +4,7 @@ import { Image } from 'astro:assets';
 import SectionHeading from '../ui/SectionHeading.astro';
 import Tag from '../ui/Tag.astro';
 import Icon from '../ui/Icon.astro';
-import { formatRange, formatDuration } from '../../lib/dates';
+import { formatYearMonth, formatDuration } from '../../lib/dates';
 
 const entries = (await getCollection('experience')).sort((a, b) =>
   b.data.start.localeCompare(a.data.start),
@@ -58,7 +58,10 @@ const VISIBLE = 2;
                 const hasMore = rest.length > 0 || e.stack.length > 0;
                 return (
                   <li class:list={['role', { current }]}>
-                    <p class="dates mono tabular">{formatRange(e.start, e.end)}</p>
+                    <p class="dates mono tabular">
+                      <time datetime={e.start}>{formatYearMonth(e.start)}</time> –{' '}
+                      {e.end ? <time datetime={e.end}>{formatYearMonth(e.end)}</time> : 'Present'}
+                    </p>
                     <div class="content">
                       <h4>{e.role}</h4>
                       <p class="meta mono tabular">
