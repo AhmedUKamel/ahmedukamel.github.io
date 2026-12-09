@@ -1,0 +1,241 @@
+---
+import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
+import SectionHeading from '../ui/SectionHeading.astro';
+import Tag from '../ui/Tag.astro';
+import Icon from '../ui/Icon.astro';
+import { formatRange, formatDuration } from '../../lib/dates';
+
+const entries = (await getCollection('experience')).sort((a, b) =>
+  b.data.start.localeCompare(a.data.start),
+);
+
+// Consecutive roles at the same company share one header.
+const groups: (typeof entries)[] = [];
+for (const e of entries) {
+  const last = groups.at(-1);
+  if (last && last[0].data.company === e.data.company) last.push(e);
+  else groups.push([e]);
+}
+
+const VISIBLE = 2;
+---
+
+<section id="experience" class="section" aria-labelledby="experience-title">
+  <div class="container">
+    <div data-reveal>
+      <SectionHeading eyebrow="02 — Experience" title="Experience" id="experience-title" />
+    </div>
+
+    <ol role="list" class="companies">
+      {groups.map((roles, gi) => {
+        const first = roles[0].data;
+        const oldest = roles[roles.length - 1].data;
+        return (
+          <li class="company" data-reveal style={`--i: ${gi}`}>
+            <header class="company-head">
+              {first.logo && (
+                <Image src={first.logo} alt="" width={40} height={40} class="logo" loading="lazy" />
+              )}
+              <h3>
+                {first.companyUrl ? (
+                  <a href={first.companyUrl} target="_blank" rel="noopener noreferrer">
+                    {first.company}
+                    <Icon name="lucide:arrow-up-right" />
+                    <span class="visually-hidden">(opens in new tab)</span>
+                  </a>
+                ) : (
+                  first.company
+                )}
+              </h3>
+              <p class="mono tabular total">{formatDuration(oldest.start, first.end)} total</p>
+            </header>
+
+            <ol role="list" class="roles">
+              {roles.map(({ data: e }, ri) => {
+                const current = !e.end;
+                const rest = e.highlights.slice(VISIBLE);
+                const hasMore = rest.length > 0 || e.stack.length > 0;
+                return (
+                  <li class:list={['role', { current }]}>
+                    <p class="dates mono tabular">{formatRange(e.start, e.end)}</p>
+                    <div class="content">
+                      <h4>{e.role}</h4>
+                      <p class="meta mono tabular">
+                        {formatDuration(e.start, e.end)} · {e.employmentType}
+                        {e.location && ` · ${e.location}`}
+                        {e.remote && ' · Remote'}
+                      </p>
+                      <p class="summary">{e.summary}</p>
+                      <ul class="highlights">
+                        {e.highlights.slice(0, VISIBLE).map((h) => (
+                          <li>{h}</li>
+                        ))}
+                      </ul>
+                      {hasMore && (
+                        <details class="disclosure" open={gi === 0 && ri === 0}>
+                          <summary>
+                            <span class="more">Show more</span>
+                            <span class="less">Show less</span>
+                          </summary>
+                          <ul class="highlights">
+                            {rest.map((h) => (
+                              <li>{h}</li>
+                            ))}
+                          </ul>
+                          {e.stack.length > 0 && (
+                            <div class="cluster tags">
+                              {e.stack.map((t) => (
+                                <Tag label={t} />
+                              ))}
+                            </div>
+                          )}
+                        </details>
+                      )}
+                    </div>
+                  </li>
+                );
+              })}
+            </ol>
+          </li>
+        );
+      })}
+    </ol>
+  </div>
+</section>
+
+<style>
+  @layer components {
+    .companies {
+      display: grid;
+      gap: var(--space-8);
+    }
+
+    .company-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-3);
+      margin-block-end: var(--space-5);
+    }
+
+    .company-head :global(.logo) {
+      inline-size: 2.5rem;
+      block-size: 2.5rem;
+      object-fit: contain;
+      border-radius: var(--radius-sm);
+    }
+
+    .company-head h3 a {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-1);
+      color: var(--color-text);
+      text-decoration: none;
+    }
+
+    .total {
+      margin-inline-start: auto;
+      font-size: var(--text-sm);
+      color: var(--color-text-subtle);
+    }
+
+    .roles {
+      display: grid;
+      gap: var(--space-6);
+      padding-inline-start: var(--space-5);
+      border-inline-start: 1px solid var(--color-border);
+    }
+
+    .role {
+      position: relative;
+      display: grid;
+      gap: var(--space-2) var(--space-5);
+    }
+
+    @media (min-width: 60rem) {
+      .role {
+        grid-template-columns: 12rem 1fr;
+      }
+
+      .dates {
+        position: sticky;
+        inset-block-start: calc(var(--header-h) + var(--space-4));
+        align-self: start;
+      }
+    }
+
+    /* timeline dot on the rule; accent for the current role */
+    .role::before {
+      content: '';
+      position: absolute;
+      inset-inline-start: calc(-1 * var(--space-5) - 4px);
+      inset-block-start: 0.5em;
+      inline-size: 7px;
+      block-size: 7px;
+      border-radius: var(--radius-full);
+      background: var(--color-border-strong);
+    }
+
+    .role.current::before {
+      background: var(--color-accent);
+    }
+
+    .dates,
+    .meta {
+      font-size: var(--text-sm);
+      color: var(--color-text-subtle);
+    }
+
+    .content {
+      display: grid;
+      gap: var(--space-3);
+    }
+
+    .summary {
+      color: var(--color-text-muted);
+    }
+
+    .highlights {
+      display: grid;
+      gap: var(--space-2);
+      padding-inline-start: var(--space-5);
+      list-style: disc;
+    }
+
+    .highlights::marker,
+    .highlights li::marker {
+      color: var(--color-accent);
+    }
+
+    .disclosure {
+      display: grid;
+      gap: var(--space-3);
+    }
+
+    .disclosure summary {
+      justify-self: start;
+      color: var(--color-accent);
+      font-size: var(--text-sm);
+      font-weight: var(--weight-medium);
+      cursor: pointer;
+    }
+
+    .disclosure .less,
+    .disclosure[open] .more {
+      display: none;
+    }
+
+    .disclosure[open] .less {
+      display: inline;
+    }
+
+    .disclosure .highlights:empty {
+      display: none;
+    }
+
+    .disclosure[open] > :not(summary) {
+      margin-block-start: var(--space-3);
+    }
+  }
+</style>

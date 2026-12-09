@@ -1,0 +1,241 @@
+---
+import { getCollection } from 'astro:content';
+import { profile } from '../../lib/profile';
+import { sections } from '../../lib/sections';
+import Icon from '../ui/Icon.astro';
+
+const projects = (await getCollection('projects', (p) => !p.data.draft)).sort(
+  (a, b) => b.data.order - a.data.order,
+);
+const socials = await getCollection('socials');
+
+// Serialised at build time; no runtime fetch.
+const commands = [
+  ...sections.map((s) => ({
+    id: `nav-${s.id}`,
+    group: 'Navigate',
+    label: `Go to ${s.label}`,
+    kind: 'nav',
+    target: s.id,
+  })),
+  ...projects.map((p) => ({
+    id: `project-${p.id}`,
+    group: 'Projects',
+    label: p.data.title,
+    keywords: p.data.stack.join(' '),
+    kind: 'link',
+    href: `/projects/${p.id}`,
+  })),
+  { id: 'copy-email', group: 'Actions', label: 'Copy email', kind: 'copy', value: profile.email },
+  {
+    id: 'resume',
+    group: 'Actions',
+    label: 'Download résumé',
+    keywords: 'cv pdf',
+    kind: 'download',
+    href: profile.resume,
+  },
+  { id: 'theme', group: 'Actions', label: 'Toggle theme', keywords: 'dark light', kind: 'theme' },
+  ...socials.map(({ data: s }) => ({
+    id: `social-${s.id}`,
+    group: 'Links',
+    label: s.label,
+    kind: 'link',
+    href: s.url,
+    external: true,
+  })),
+];
+---
+
+<dialog class="cmdk" aria-label="Command palette" data-cmdk>
+  <div class="cmdk-search">
+    <Icon name="lucide:search" />
+    <input
+      type="text"
+      id="cmdk-input"
+      role="combobox"
+      aria-expanded="true"
+      aria-controls="cmdk-list"
+      aria-autocomplete="list"
+      aria-label="Search commands"
+      placeholder="Type a command or search…"
+      autocomplete="off"
+      spellcheck="false"
+    />
+  </div>
+  <div id="cmdk-list" role="listbox" aria-label="Commands"></div>
+  <p class="cmdk-empty" data-cmdk-empty hidden></p>
+</dialog>
+<div class="cmdk-toast" role="status" data-cmdk-toast></div>
+<script type="application/json" id="cmdk-data" set:html={JSON.stringify(commands)} />
+<script>
+  // Eager part: only the key listener. The palette itself loads on first trigger.
+  const isMac = /Mac|iPhone|iPad/.test(navigator.userAgent);
+  document.querySelectorAll('[data-cmdk-hint]').forEach((el) => {
+    el.textContent = isMac ? '⌘ K' : 'Ctrl K';
+  });
+
+  // Keystrokes typed while the module is still loading are replayed into the input.
+  let buffer: string | null = null;
+  const load = () => {
+    if (buffer !== null) return;
+    buffer = '';
+    import('../../scripts/cmdk').then((m) => {
+      const seed = buffer ?? '';
+      buffer = null;
+      m.open(seed);
+    });
+  };
+  document.addEventListener('keydown', (e) => {
+    if (buffer !== null) {
+      if (e.key.length === 1 && !e.metaKey && !e.ctrlKey) buffer += e.key;
+      e.preventDefault();
+      return;
+    }
+    const t = e.target as HTMLElement | null;
+    const typing = !!t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName));
+    if ((e.key === 'k' || e.key === 'K') && (e.metaKey || e.ctrlKey)) {
+      e.preventDefault();
+      load();
+    } else if (e.key === '/' && !typing && !e.metaKey && !e.ctrlKey && !e.altKey) {
+      e.preventDefault();
+      load();
+    }
+  });
+  document.querySelectorAll('[data-cmdk-open]').forEach((b) => b.addEventListener('click', load));
+</script>
+
+<style is:global>
+  @layer components {
+    .cmdk {
+      inline-size: min(36rem, 100% - 2 * var(--gutter));
+      max-block-size: min(28rem, 80dvh);
+      margin: 12dvh auto auto;
+      padding: 0;
+      border: 1px solid var(--color-border-strong);
+      border-radius: var(--radius-lg);
+      background: var(--color-surface);
+      color: var(--color-text);
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+      opacity: 0;
+      scale: 0.98;
+      transition:
+        opacity var(--duration-fast) var(--ease-out),
+        scale var(--duration-fast) var(--ease-out),
+        overlay var(--duration-fast) allow-discrete,
+        display var(--duration-fast) allow-discrete;
+    }
+
+    .cmdk[open] {
+      display: flex;
+      flex-direction: column;
+      opacity: 1;
+      scale: 1;
+    }
+
+    @starting-style {
+      .cmdk[open] {
+        opacity: 0;
+        scale: 0.98;
+      }
+    }
+
+    .cmdk::backdrop {
+      background: color-mix(in oklch, var(--navy-950) 55%, transparent);
+      opacity: 0;
+      transition:
+        opacity var(--duration-fast) var(--ease-out),
+        overlay var(--duration-fast) allow-discrete,
+        display var(--duration-fast) allow-discrete;
+    }
+
+    .cmdk[open]::backdrop {
+      opacity: 1;
+    }
+
+    @starting-style {
+      .cmdk[open]::backdrop {
+        opacity: 0;
+      }
+    }
+
+    .cmdk-search {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      padding-inline: var(--space-4);
+      border-block-end: 1px solid var(--color-border);
+      color: var(--color-text-muted);
+    }
+
+    .cmdk-search input {
+      flex: 1;
+      padding-block: var(--space-4);
+      border: 0;
+      background: transparent;
+      outline: none;
+    }
+
+    #cmdk-list {
+      overflow-y: auto;
+      padding: var(--space-2);
+    }
+
+    .cmdk-group-label {
+      padding: var(--space-2) var(--space-3);
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      letter-spacing: var(--tracking-wide);
+      text-transform: uppercase;
+      color: var(--color-text-subtle);
+    }
+
+    .cmdk-option {
+      display: flex;
+      justify-content: space-between;
+      gap: var(--space-3);
+      padding: var(--space-2) var(--space-3);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+    }
+
+    .cmdk-option[aria-selected='true'] {
+      background: var(--color-accent-soft);
+      color: var(--color-text);
+    }
+
+    .cmdk-option small {
+      color: var(--color-text-subtle);
+      font-family: var(--font-mono);
+    }
+
+    .cmdk-empty {
+      padding: var(--space-5);
+      color: var(--color-text-muted);
+    }
+
+    .cmdk-toast {
+      position: fixed;
+      inset-block-end: var(--space-5);
+      inset-inline: 0;
+      z-index: 30;
+      inline-size: max-content;
+      max-inline-size: 90vw;
+      margin-inline: auto;
+      padding: var(--space-2) var(--space-4);
+      border: 1px solid var(--color-border-strong);
+      border-radius: var(--radius-full);
+      background: var(--color-surface);
+      box-shadow: var(--shadow-md);
+      font-size: var(--text-sm);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity var(--duration-base) var(--ease-out);
+    }
+
+    .cmdk-toast.is-visible {
+      opacity: 1;
+    }
+  }
+</style>

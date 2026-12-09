@@ -8,9 +8,12 @@ const schema = z.object({
   location: z.string(),
   timezone: z.string(),
   availability: z.object({ open: z.boolean(), label: z.string() }),
-  email: z.string().email(),
+  email: z.email(),
   resume: z.string().startsWith('/'),
   about: z.array(z.string()).min(1),
+  currently: z
+    .object({ reading: z.string().optional(), learning: z.string().optional() })
+    .optional(),
   keywords: z.array(z.string()),
 });
 

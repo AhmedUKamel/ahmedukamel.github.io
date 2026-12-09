@@ -1,0 +1,19 @@
+---
+import { Icon as AstroIcon } from 'astro-icon/components';
+
+interface Props {
+  /** Iconify id, e.g. "lucide:mail" or "simple-icons:github". */
+  name: string;
+  size?: string;
+  /** Accessible name. Omit for decorative icons. */
+  label?: string;
+  class?: string;
+}
+
+const { name, size = '1.25em', label, class: className } = Astro.props;
+const a11y = label
+  ? ({ role: 'img', 'aria-label': label } as const)
+  : ({ 'aria-hidden': 'true' } as const);
+---
+
+<AstroIcon name={name} width={size} height={size} class={className} {...a11y} />

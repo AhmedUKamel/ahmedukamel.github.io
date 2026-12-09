@@ -1,0 +1,121 @@
+---
+import { getCollection } from 'astro:content';
+import { profile } from '../../lib/profile';
+import { utcOffsetLabel } from '../../lib/dates';
+import Badge from '../ui/Badge.astro';
+import Button from '../ui/Button.astro';
+import HeroVisual from './HeroVisual.astro';
+
+const socials = (await getCollection('socials')).filter((s) => s.data.showInHero);
+const experience = (await getCollection('experience')).sort((a, b) =>
+  b.data.start.localeCompare(a.data.start),
+);
+const current = experience.find((e) => !e.data.end)?.data;
+---
+
+<section id="top" class="hero" aria-labelledby="hero-title">
+  <div class="container grid-12 hero-grid">
+    <div class="copy">
+      {profile.availability.open && (
+        <Badge tone="success" pulse>
+          {profile.availability.label}
+        </Badge>
+      )}
+      <h1 id="hero-title">{profile.name}</h1>
+      <p class="role">{profile.role}</p>
+      <p class="headline">{profile.headline}</p>
+      <div class="cluster actions">
+        <Button href="#projects" variant="primary" icon="lucide:arrow-down" iconPosition="end">
+          View work
+        </Button>
+        <Button href="#contact">Get in touch</Button>
+      </div>
+      <div class="cluster links">
+        {socials.map(({ data: s }) => (
+          <Button href={s.url} variant="ghost" size="sm" icon={s.icon} external>
+            {s.label}
+          </Button>
+        ))}
+        <Button
+          href={profile.resume}
+          variant="ghost"
+          size="sm"
+          icon="lucide:download"
+          download="Ahmed-Kamel-Resume.pdf"
+        >
+          Résumé
+        </Button>
+      </div>
+      <p class="meta mono">
+        {profile.location} · {utcOffsetLabel(profile.timezone)}
+        {current && <> · Currently @ {current.company}</>}
+      </p>
+    </div>
+    <div class="art">
+      <HeroVisual />
+    </div>
+  </div>
+</section>
+
+<style>
+  @layer components {
+    .hero {
+      display: grid;
+      align-items: center;
+      min-block-size: min(72svh, 44rem);
+      padding-block: var(--space-7);
+      background: radial-gradient(circle at 80% 0%, var(--color-accent-soft), transparent 50%);
+    }
+
+    .copy {
+      display: grid;
+      gap: var(--space-4);
+      justify-items: start;
+    }
+
+    @media (min-width: 60rem) {
+      .copy {
+        grid-column: 1 / span 7;
+      }
+
+      .art {
+        grid-column: 9 / span 4;
+      }
+    }
+
+    .art {
+      display: none;
+    }
+
+    @media (min-width: 60rem) {
+      .art {
+        display: block;
+      }
+    }
+
+    .role {
+      font-size: var(--text-xl);
+      color: var(--color-text-muted);
+    }
+
+    .headline {
+      max-inline-size: 28ch;
+      font-size: var(--text-2xl);
+      line-height: var(--leading-snug);
+      text-wrap: balance;
+    }
+
+    .actions {
+      margin-block-start: var(--space-3);
+    }
+
+    .links {
+      margin-inline-start: calc(-1 * var(--space-4));
+    }
+
+    .meta {
+      font-size: var(--text-sm);
+      color: var(--color-text-subtle);
+    }
+  }
+</style>

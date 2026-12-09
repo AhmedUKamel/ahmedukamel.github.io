@@ -1,26 +1,25 @@
 ---
 import { getCollection, render } from 'astro:content';
-import BaseLayout from '../../layouts/BaseLayout.astro';
-import { formatPeriod } from '../../lib/dates';
+import CaseStudyLayout from '../../layouts/CaseStudyLayout.astro';
+import Figure from '../../components/mdx/Figure.astro';
+import Diagram from '../../components/mdx/Diagram.astro';
+import Callout from '../../components/mdx/Callout.astro';
+import Metric from '../../components/mdx/Metric.astro';
 
 export async function getStaticPaths() {
-  const projects = await getCollection('projects', (p) => !p.data.draft);
-  return projects.map((project) => ({ params: { slug: project.id }, props: { project } }));
+  const projects = (await getCollection('projects', (p) => !p.data.draft)).sort(
+    (a, b) => a.data.order - b.data.order,
+  );
+  return projects.map((project, i) => ({
+    params: { slug: project.id },
+    props: { project, prev: projects[i - 1], next: projects[i + 1] },
+  }));
 }
 
-const { project } = Astro.props;
+const { project, prev, next } = Astro.props;
 const { Content } = await render(project);
-const { data } = project;
 ---
 
-<BaseLayout title={`${data.title} — Ahmed Kamel`} description={data.tagline}>
-  <p>
-    <a href="/#projects">← All projects</a>
-  </p>
-  <h1>{data.title}</h1>
-  <p>
-    {data.role} · {formatPeriod(data.period.start, data.period.end)}
-  </p>
-  <Content />
-  <p>{data.stack.join(' · ')}</p>
-</BaseLayout>
+<CaseStudyLayout project={project} prev={prev} next={next}>
+  <Content components={{ Figure, Diagram, Callout, Metric }} />
+</CaseStudyLayout>

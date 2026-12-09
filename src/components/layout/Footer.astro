@@ -1,0 +1,100 @@
+---
+import { getCollection } from 'astro:content';
+import { profile } from '../../lib/profile';
+import { SITE_NAME, REPO_URL } from '../../lib/site';
+import { lastUpdated } from '../../lib/build-info';
+import Icon from '../ui/Icon.astro';
+
+const socials = await getCollection('socials');
+const now = new Date();
+const updated = new Intl.DateTimeFormat('en-US', { month: 'short', year: 'numeric' }).format(
+  lastUpdated(),
+);
+---
+
+<footer class="footer">
+  <div class="container stack">
+    <p class="brand">
+      <span class="mono mark" aria-hidden="true">
+        AK
+      </span>
+      <strong>{SITE_NAME}</strong> — {profile.role}
+    </p>
+    <ul role="list" class="cluster icons">
+      {socials.map(({ data: s }) => (
+        <li>
+          <a href={s.url} target="_blank" rel="noopener noreferrer" class="icon-link">
+            <Icon name={s.icon} size="20px" label={`${s.label} (opens in new tab)`} />
+          </a>
+        </li>
+      ))}
+      <li>
+        <a href={`mailto:${profile.email}`} class="icon-link">
+          <Icon name="lucide:mail" size="20px" label="Email" />
+        </a>
+      </li>
+    </ul>
+    <p class="fine">
+      © {now.getFullYear()} {SITE_NAME} · Built with Astro ·
+      <a href={REPO_URL} target="_blank" rel="noopener noreferrer">
+        Source<span class="visually-hidden"> (opens in new tab)</span> ↗
+      </a>{' '}
+      · Last updated {updated} · Press <kbd data-cmdk-hint>Ctrl K</kbd> for the command palette
+    </p>
+  </div>
+</footer>
+
+<style>
+  @layer components {
+    .footer {
+      padding-block: var(--space-7);
+      border-block-start: 1px solid var(--color-border);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+    }
+
+    .mark {
+      display: inline-grid;
+      place-items: center;
+      inline-size: 2rem;
+      block-size: 2rem;
+      border-radius: var(--radius-sm);
+      background: var(--color-accent);
+      color: var(--color-accent-fg);
+      font-size: var(--text-xs);
+      font-weight: var(--weight-bold);
+    }
+
+    .icons {
+      gap: var(--space-1);
+    }
+
+    .icon-link {
+      display: inline-grid;
+      place-items: center;
+      inline-size: 2.75rem;
+      block-size: 2.75rem;
+      border-radius: var(--radius-md);
+      color: var(--color-text-muted);
+    }
+
+    .icon-link:hover {
+      background: var(--color-surface-muted);
+      color: var(--color-text);
+    }
+
+    .fine {
+      max-inline-size: none;
+      font-size: var(--text-sm);
+      color: var(--color-text-subtle);
+    }
+
+    .fine a {
+      color: inherit;
+    }
+  }
+</style>

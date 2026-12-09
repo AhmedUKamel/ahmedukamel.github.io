@@ -1,0 +1,263 @@
+---
+import { getCollection } from 'astro:content';
+import { profile } from '../../lib/profile';
+import { SITE_URL } from '../../lib/site';
+import { utcOffsetLabel } from '../../lib/dates';
+import SectionHeading from '../ui/SectionHeading.astro';
+import Button from '../ui/Button.astro';
+import Icon from '../ui/Icon.astro';
+
+const socials = await getCollection('socials');
+const linkedin = socials.find((s) => s.id === 'linkedin')?.data;
+
+// Web3Forms access keys are public-safe by design. Without one the form degrades to a mailto hand-off.
+const key = import.meta.env.PUBLIC_WEB3FORMS_KEY as string | undefined;
+if (!key)
+  console.warn('[contact] PUBLIC_WEB3FORMS_KEY is not set; the form will fall back to mailto.');
+const action = key ? 'https://api.web3forms.com/submit' : `mailto:${profile.email}`;
+---
+
+<section id="contact" class="section" aria-labelledby="contact-title">
+  <div class="container">
+    <div data-reveal>
+      <SectionHeading
+        eyebrow="05 — Contact"
+        title="Let's build something reliable."
+        id="contact-title"
+        description={`${profile.availability.label}. I typically reply within 48 hours.`}
+      />
+    </div>
+
+    <div class="grid" data-reveal style="--i: 1">
+      <div class="info stack">
+        <p class="email">
+          <Icon name="lucide:mail" />
+          <a id="contact-email" href={`mailto:${profile.email}`}>
+            {profile.email}
+          </a>
+          <button type="button" class="copy" data-copy-email={profile.email}>
+            <span data-copy-label>Copy</span>
+          </button>
+        </p>
+        {linkedin && (
+          <p>
+            <Icon name="simple-icons:linkedin" />
+            <a href={linkedin.url} target="_blank" rel="noopener noreferrer">
+              LinkedIn<span class="visually-hidden"> (opens in new tab)</span>
+            </a>
+          </p>
+        )}
+        <p class="muted">
+          <Icon name="lucide:map-pin" />
+          Based in {profile.location} · {utcOffsetLabel(profile.timezone)}
+        </p>
+        <p class="muted">
+          <Icon name="lucide:clock" />
+          Typically replies within 48 h
+        </p>
+      </div>
+
+      <div class="card">
+        <form
+          id="contact-form"
+          action={action}
+          method="POST"
+          enctype={key ? undefined : 'text/plain'}
+          novalidate
+          data-endpoint={key ? action : undefined}
+          data-email={profile.email}
+        >
+          {key && (
+            <>
+              <input type="hidden" name="access_key" value={key} />
+              <input type="hidden" name="subject" value="New message from ahmedukamel.me" />
+              <input type="hidden" name="from_name" value="ahmedukamel.me" />
+              <input type="hidden" name="redirect" value={`${SITE_URL}/?sent=1#contact`} />
+            </>
+          )}
+          <input
+            type="checkbox"
+            name="botcheck"
+            class="visually-hidden"
+            tabindex="-1"
+            autocomplete="off"
+            aria-hidden="true"
+          />
+
+          <div class="field">
+            <label for="cf-name">Name</label>
+            <input
+              id="cf-name"
+              name="name"
+              autocomplete="name"
+              required
+              maxlength="100"
+              aria-describedby="cf-name-error"
+            />
+            <p class="error" id="cf-name-error"></p>
+          </div>
+          <div class="field">
+            <label for="cf-email">Email</label>
+            <input
+              id="cf-email"
+              name="email"
+              type="email"
+              autocomplete="email"
+              required
+              aria-describedby="cf-email-error"
+            />
+            <p class="error" id="cf-email-error"></p>
+          </div>
+          <div class="field">
+            <label for="cf-message">Message</label>
+            <textarea
+              id="cf-message"
+              name="message"
+              rows="6"
+              required
+              minlength="10"
+              maxlength="5000"
+              aria-describedby="cf-message-error"
+            ></textarea>
+            <p class="error" id="cf-message-error"></p>
+          </div>
+
+          <Button type="submit" variant="primary" icon="lucide:send" iconPosition="end">
+            Send message
+          </Button>
+          <p id="cf-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { announce, copyText } from '../../scripts/clipboard';
+
+  document.querySelectorAll<HTMLButtonElement>('[data-copy-email]').forEach((btn) => {
+    const label = btn.querySelector<HTMLElement>('[data-copy-label]')!;
+    btn.addEventListener('click', async () => {
+      const ok = await copyText(btn.dataset.copyEmail!, document.getElementById('contact-email'));
+      label.textContent = ok ? 'Copied ✓' : 'Press Ctrl+C';
+      announce(ok ? 'Email copied to clipboard' : 'Email selected; press Ctrl+C to copy');
+      setTimeout(() => (label.textContent = 'Copy'), 2000);
+    });
+  });
+
+  // Load the form enhancement only once the form is near the viewport.
+  const form = document.getElementById('contact-form');
+  if (form) {
+    const load = () => import('../../scripts/contact-form');
+    if (new URLSearchParams(location.search).get('sent') === '1') load();
+    else {
+      const io = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((e) => e.isIntersecting)) {
+            io.disconnect();
+            load();
+          }
+        },
+        { rootMargin: '200px' },
+      );
+      io.observe(form);
+    }
+  }
+</script>
+
+<style>
+  @layer components {
+    .grid {
+      display: grid;
+      gap: var(--space-7);
+    }
+
+    @media (min-width: 60rem) {
+      .grid {
+        grid-template-columns: 5fr 7fr;
+        align-items: start;
+      }
+    }
+
+    .info p {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+    }
+
+    .muted {
+      color: var(--color-text-muted);
+    }
+
+    .copy {
+      padding: var(--space-1) var(--space-3);
+      border: 1px solid var(--color-border-strong);
+      border-radius: var(--radius-sm);
+      background: var(--color-surface);
+      font-size: var(--text-sm);
+      cursor: pointer;
+    }
+
+    .copy:hover {
+      background: var(--color-surface-muted);
+    }
+
+    .card {
+      padding: var(--space-6);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      background: var(--color-surface);
+    }
+
+    form {
+      display: grid;
+      gap: var(--space-5);
+      justify-items: start;
+    }
+
+    .field {
+      display: grid;
+      gap: var(--space-2);
+      inline-size: 100%;
+    }
+
+    label {
+      font-weight: var(--weight-medium);
+      font-size: var(--text-sm);
+    }
+
+    input:not([type='checkbox']),
+    textarea {
+      inline-size: 100%;
+      padding: var(--space-3) var(--space-4);
+      border: 1px solid var(--color-border-strong);
+      border-radius: var(--radius-md);
+      background: var(--color-bg);
+      color: var(--color-text);
+    }
+
+    input[aria-invalid='true'],
+    textarea[aria-invalid='true'] {
+      border-color: var(--color-accent);
+    }
+
+    .error {
+      min-block-size: 0;
+      font-size: var(--text-sm);
+      color: var(--color-accent);
+    }
+
+    .error:empty {
+      display: none;
+    }
+
+    #cf-status:empty {
+      display: none;
+    }
+
+    .card :global(.cf-success) {
+      display: grid;
+      gap: var(--space-2);
+    }
+  }
+</style>

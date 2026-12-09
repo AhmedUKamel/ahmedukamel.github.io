@@ -1,0 +1,23 @@
+<a class="skip" href="#main">
+  Skip to content
+</a>
+
+<style>
+  @layer components {
+    .skip {
+      position: absolute;
+      inset-block-start: var(--space-2);
+      inset-inline-start: var(--space-2);
+      z-index: 50;
+      padding: var(--space-2) var(--space-4);
+      border-radius: var(--radius-md);
+      background: var(--color-accent);
+      color: var(--color-accent-fg);
+      transform: translateY(-200%);
+    }
+
+    .skip:focus {
+      transform: none;
+    }
+  }
+</style>

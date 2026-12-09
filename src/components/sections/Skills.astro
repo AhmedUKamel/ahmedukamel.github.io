@@ -1,0 +1,82 @@
+---
+import { getCollection } from 'astro:content';
+import SectionHeading from '../ui/SectionHeading.astro';
+import Tag from '../ui/Tag.astro';
+import Icon from '../ui/Icon.astro';
+
+const groups = (await getCollection('skills')).sort((a, b) => a.data.order - b.data.order);
+---
+
+<section id="skills" class="section" aria-labelledby="skills-title">
+  <div class="container">
+    <div data-reveal>
+      <SectionHeading eyebrow="03 — Skills" title="Skills" id="skills-title" />
+    </div>
+
+    <dl class="skills">
+      {groups.map(({ data: g }, i) => (
+        <div class="row" data-reveal style={`--i: ${i}`}>
+          <dt>{g.label}</dt>
+          <dd class="cluster">
+            {g.items.map((item) => (
+              <span class="chip">
+                {item.icon && <Icon name={item.icon} size="14px" />}
+                <Tag label={item.name} primary={item.primary} />
+              </span>
+            ))}
+          </dd>
+        </div>
+      ))}
+    </dl>
+    <p class="legend">Highlighted chips are my daily drivers.</p>
+  </div>
+</section>
+
+<style>
+  @layer components {
+    .skills {
+      display: grid;
+      gap: var(--space-5);
+    }
+
+    .row {
+      display: grid;
+      gap: var(--space-2) var(--space-5);
+      padding-block-end: var(--space-5);
+      border-block-end: 1px solid var(--color-border);
+    }
+
+    @media (min-width: 60rem) {
+      .row {
+        grid-template-columns: 14rem 1fr;
+        align-items: baseline;
+      }
+    }
+
+    dt {
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      font-weight: var(--weight-medium);
+      letter-spacing: var(--tracking-wide);
+      text-transform: uppercase;
+      color: var(--color-text-subtle);
+    }
+
+    dd {
+      margin: 0;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-1);
+      color: var(--color-text-muted);
+    }
+
+    .legend {
+      margin-block-start: var(--space-4);
+      font-size: var(--text-sm);
+      color: var(--color-text-subtle);
+    }
+  }
+</style>

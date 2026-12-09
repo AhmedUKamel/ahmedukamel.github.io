@@ -1,0 +1,141 @@
+---
+import { getCollection } from 'astro:content';
+import SectionHeading from '../ui/SectionHeading.astro';
+import Tag from '../ui/Tag.astro';
+import Icon from '../ui/Icon.astro';
+import ProjectCard from './ProjectCard.astro';
+import { formatYears } from '../../lib/dates';
+
+const all = (await getCollection('projects', (p) => !p.data.draft)).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+const featured = all.filter((p) => p.data.featured).slice(0, 4);
+const rest = all.filter((p) => !featured.includes(p));
+// An odd count would leave a gap in the 2-column grid, so the first card spans both columns.
+const spanFirst = featured.length % 2 === 1;
+
+const primaryLink = (p: (typeof all)[number]) => {
+  const l = p.data.links;
+  return l.live ?? l.repo ?? l.caseStudyExternal ?? l.googlePlay ?? l.appStore;
+};
+---
+
+<section id="projects" class="section" aria-labelledby="projects-title">
+  <div class="container">
+    <div data-reveal>
+      <SectionHeading eyebrow="01 — Work" title="Selected work" id="projects-title" />
+    </div>
+
+    <ul role="list" class="grid">
+      {featured.map((p, i) => (
+        <li class:list={{ span: spanFirst && i === 0 }} data-reveal style={`--i: ${i}`}>
+          <ProjectCard project={p} />
+        </li>
+      ))}
+    </ul>
+
+    {rest.length > 0 && (
+      <div class="more" data-reveal>
+        <h3>More projects</h3>
+        <ul role="list">
+          {rest.map((p) => {
+            const hasBody = !!p.body?.trim();
+            const href = hasBody ? `/projects/${p.id}` : primaryLink(p);
+            const external = !hasBody;
+            return (
+              <li class="row">
+                <a
+                  class="title"
+                  href={href}
+                  {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                >
+                  {p.data.title}
+                </a>
+                <span class="tagline">{p.data.tagline}</span>
+                <span class="cluster tags">
+                  {p.data.stack.slice(0, 3).map((t) => (
+                    <Tag label={t} />
+                  ))}
+                </span>
+                <span class="mono tabular year">
+                  {formatYears(p.data.period.start, p.data.period.end)}
+                </span>
+                <Icon name={external ? 'lucide:arrow-up-right' : 'lucide:arrow-right'} />
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    )}
+  </div>
+</section>
+
+<style>
+  @layer components {
+    .grid {
+      display: grid;
+      gap: var(--space-5);
+    }
+
+    @media (min-width: 60rem) {
+      .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .span {
+        grid-column: 1 / -1;
+      }
+    }
+
+    .grid > li {
+      display: grid;
+    }
+
+    .more {
+      margin-block-start: var(--space-8);
+    }
+
+    .more h3 {
+      margin-block-end: var(--space-4);
+      font-size: var(--text-lg);
+    }
+
+    .row {
+      position: relative;
+      display: grid;
+      gap: var(--space-2) var(--space-4);
+      padding-block: var(--space-4);
+      border-block-start: 1px solid var(--color-border);
+      align-items: center;
+    }
+
+    @media (min-width: 60rem) {
+      .row {
+        grid-template-columns: minmax(10rem, 1fr) 2fr auto auto auto;
+      }
+    }
+
+    .title {
+      font-weight: var(--weight-semibold);
+      color: var(--color-text);
+      text-decoration: none;
+    }
+
+    /* single stretched link per row */
+    .title::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+    }
+
+    .tagline {
+      color: var(--color-text-muted);
+      font-size: var(--text-sm);
+    }
+
+    .year {
+      font-size: var(--text-sm);
+      color: var(--color-text-subtle);
+    }
+  }
+</style>
