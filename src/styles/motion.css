@@ -9,8 +9,13 @@
   @supports (animation-timeline: view()) {
     [data-reveal] {
       --_step: calc(min(var(--i, 0), 6) * 4%);
-      animation: reveal linear both;
-      animation-timeline: view();
+      /* Longhands, with the timeline via a custom property: the CSS minifier would otherwise
+         fold these into an `animation` shorthand that browsers reject when it contains view(). */
+      --_timeline: view();
+      animation-name: reveal;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: var(--_timeline);
       animation-range: entry var(--_step) entry calc(40% + var(--_step));
     }
   }

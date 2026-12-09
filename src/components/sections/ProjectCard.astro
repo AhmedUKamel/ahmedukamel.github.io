@@ -19,7 +19,11 @@ const extra = data.stack.length - tags.length;
 
 <Card as="article" interactive flush>
   <div class="layout">
-    <div class="media" data-card-cover>
+    <div
+      class="media"
+      data-card-cover
+      style={data.cover ? `view-transition-name: project-cover-${project.id}` : undefined}
+    >
       {data.cover ? (
         <Picture
           src={data.cover}
@@ -46,7 +50,11 @@ const extra = data.stack.length - tags.length;
         <span class="tabular">{formatYears(data.period.start, data.period.end)}</span>
       </p>
       <h3>
-        <a href={`/projects/${project.id}`} data-card-link>
+        <a
+          href={`/projects/${project.id}`}
+          data-card-link
+          style={`view-transition-name: project-title-${project.id}`}
+        >
           {data.title}
         </a>
       </h3>
