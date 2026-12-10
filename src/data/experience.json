@@ -1,5 +1,35 @@
 [
   {
+    "id": "redline-wear",
+    "company": "RED Line (family brand)",
+    "companyUrl": "https://redline-wear.com",
+    "logo": "../assets/logos/redline-logo.webp",
+    "role": "E-commerce Technical Lead",
+    "employmentType": "Self-employed",
+    "location": "Cairo, Egypt",
+    "remote": true,
+    "start": "2026-11",
+    "summary": "I run the technical side of my family's apparel brand: an Arabic cash-on-delivery EasyOrders store behind Cloudflare, managed as configuration in an open-source repo and changed only through verified, phased releases.",
+    "highlights": [
+      "Turned a CRO blueprint into 22 work items across 4 phases and shipped them all: one-page order form, sticky mobile order bar, size popup, trust bar, new homepage",
+      "Kept every store setting, product and page as YAML in git with a sync state per file: API syncs for catalog and shipping, checklists for dashboard-only settings",
+      "Built read-only headless-Chromium checks across both domains; the final audit ran 267 local-vs-live checks with 0 differences",
+      "Wrote storefront JS/CSS (phone validation, custom add-to-cart, RTL fixes) and ImageMagick pipelines for hero slides, banners and thumbnails",
+      "Set up Cloudflare DNS, HTTPS and redirects, and published the repo after a full-history secret audit, with secret scanning in CI"
+    ],
+    "stack": [
+      "Cloudflare",
+      "EasyOrders API",
+      "YAML",
+      "Bash",
+      "Python",
+      "JavaScript",
+      "CSS",
+      "Headless Chromium",
+      "ImageMagick"
+    ]
+  },
+  {
     "id": "skygate-senior",
     "company": "E-VAS TEL · SkyGate Cloud",
     "companyUrl": "https://skygatecloud.com",
