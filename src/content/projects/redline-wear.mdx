@@ -1,0 +1,94 @@
+---
+title: 'RED Line — Store Operations'
+tagline: 'Store config as code for an Egyptian apparel brand: EasyOrders storefront, Cloudflare and verified phased CRO'
+impact: '4 CRO phases shipped, 267 live checks with 0 drift'
+role: 'Technical lead (family brand)'
+period:
+  start: '2026-11'
+context: Open Source
+featured: false
+order: 70
+cover: '../../assets/projects/redline-wear-cover.webp'
+coverAlt: 'RED Line storefront home page on desktop with a mobile view inset: Arabic hero slider, trust bar and category tiles'
+logo: '../../assets/logos/redline-logo.webp'
+stack:
+  - 'Cloudflare'
+  - 'EasyOrders API'
+  - 'YAML'
+  - 'Bash'
+  - 'Python'
+  - 'JavaScript'
+  - 'CSS'
+  - 'Headless Chromium'
+  - 'ImageMagick'
+categories:
+  - web
+  - infra
+metrics:
+  - { value: '267', label: 'live-vs-local checks, 0 differences' }
+  - { value: '22', label: 'work items across 4 phases' }
+  - { value: '45', label: 'media assets verified byte-for-byte' }
+  - { value: '0', label: 'secrets in public history' }
+links:
+  repo: 'https://github.com/AhmedUKamel/redline-wear'
+  live: 'https://redline-wear.com'
+---
+
+## Context
+
+RED Line is my family's apparel brand. It sells heavy melton tracksuits, hoodies and sweatpants
+across Egypt, paid cash on delivery, through an Arabic storefront. The store runs on the hosted
+EasyOrders platform behind a Cloudflare domain. The team handed me a conversion-rate (CRO)
+blueprint, and I own the technical side: the domain, the store configuration, the catalog and
+every customization.
+
+## Problem
+
+A hosted platform gives you no staging environment, and every save goes straight to production.
+Only products, categories, orders and shipping have a public API. Settings, SEO, theme and pages
+can be changed only by hand in the dashboard, and the dashboard rewrites some content when you
+save it. The custom domain and the platform URL also cache separately, so a change can look done
+on one and not on the other.
+
+## Approach
+
+- **The repository is the source of truth.** Every setting, product, page, image and script is a
+  file under `store/`, with a `_sync` state (`draft → ready → synced → changed`). Each sync is one
+  commit, and a dated change log records what changed and how it was checked.
+- **Two sync paths.** API syncs build their payload from the file. Dashboard-only areas get a
+  route/field/value checklist. Every write is shown first and applied only after approval.
+- **Verify, don't assume.** Read-only headless-Chromium checks render both domains at phone and
+  desktop sizes with every write request blocked. Uploaded images and custom CSS/JS are compared
+  byte-for-byte. Each phase ends with an end-to-end audit.
+- **Media pipelines.** ImageMagick and Chromium scripts build the hero slides, banners and
+  category thumbnails from product photos, with correct Arabic shaping and size budgets.
+
+## Key decisions
+
+- **Full-object `PATCH`, built from a fresh `GET`.** A partial category update wiped fields and
+  cleared product links, so every update sends the complete record.
+- **Custom JavaScript instead of a theme switch.** It adds a sticky mobile order bar, a size-chart
+  popup, a stock badge, Egyptian mobile-number validation and an add-to-cart button next to the
+  one-page order form.
+- **Platform-native workarounds.** A free-shipping threshold is set up as an automatic discount,
+  because the shipping screen has none. A hidden helper category feeds the homepage product grids.
+- **Bidi-safe text.** Phone numbers inside Arabic text are written in local format, after an
+  international format rendered backwards.
+
+## Results
+
+- 4 blueprint phases (A–D) shipped: 22 work items and 43 recorded owner decisions.
+- 5 products with up to 40 variants each, a one-page cash-on-delivery order form, flat shipping
+  with free delivery from 1,500 EGP, and 3 test orders verified and cancelled.
+- The final audit ran 267 local-vs-live checks with 0 differences, and all 45 uploaded images
+  matched.
+- The repository is public with its full history: a secret audit, gitleaks in CI, and push
+  protection. Release tags follow the phases.
+
+No sales or conversion figures yet: tracking pixels are the next phase.
+
+## What I'd do differently
+
+Set up conversion tracking before the CRO changes, so each phase's effect can be measured. Script
+the dashboard-only checks from day one. Measure load time on a throttled mobile connection as part
+of every phase.
