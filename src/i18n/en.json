@@ -49,6 +49,7 @@
     "Part-time": "Part-time",
     "Contract": "Contract",
     "Freelance": "Freelance",
+    "Self-employed": "Self-employed",
     "Internship": "Internship"
   },
   "context": {
