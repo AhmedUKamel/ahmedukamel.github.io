@@ -2,6 +2,7 @@ import { defineCollection, reference } from 'astro:content';
 import { z } from 'astro/zod';
 import { file, glob } from 'astro/loaders';
 import { yearMonth } from './lib/year-month';
+import { pinnedSchema } from './lib/pinned';
 
 const experience = defineCollection({
   loader: file('src/data/experience.json'),
@@ -167,6 +168,12 @@ const uses = defineCollection({
   }),
 });
 
+// Hand-picked posts from this site, LinkedIn, X, DEV, YouTube or anywhere else. See `src/lib/pinned.ts`.
+const pinned = defineCollection({
+  loader: file('src/data/pinned.json'),
+  schema: pinnedSchema,
+});
+
 // A single Markdown file; the `updated` date is shown prominently on the page.
 const now = defineCollection({
   loader: glob({ pattern: 'now.mdx', base: './src/content/now' }),
@@ -186,6 +193,7 @@ export const collections = {
   projects,
   projectsAr,
   posts,
+  pinned,
   uses,
   now,
   nowAr,

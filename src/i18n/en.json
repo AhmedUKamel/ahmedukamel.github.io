@@ -101,6 +101,14 @@
     "title": "Skills",
     "legend": "Highlighted chips are my daily drivers."
   },
+  "pinned": {
+    "eyebrow": "Pinned",
+    "title": "Featured posts",
+    "readOn": "Read on {platform}",
+    "watchOn": "Watch on {platform}",
+    "read": "Read post",
+    "follow": "Follow along on"
+  },
   "writing": {
     "eyebrow": "Latest writing",
     "title": "Writing",
