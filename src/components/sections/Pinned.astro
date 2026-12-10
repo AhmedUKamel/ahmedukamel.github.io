@@ -1,5 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
+import { getSocials } from '../../lib/get-socials';
 import { getPosts, minutesFor } from '../../lib/posts';
 import {
   PLATFORMS,
@@ -33,7 +34,7 @@ const posts = new Map<string, SitePost>(
 const cards = resolvePinned(entries, posts, await fetchRemote(entries)).slice(0, 6);
 
 // "Follow along on LinkedIn · DEV": profile links for the platforms that appear above.
-const socials = await getCollection('socials');
+const socials = await getSocials();
 const profiles = [...new Set(cards.map((c) => PLATFORMS[c.platform].social))]
   .map((id) => socials.find((s) => s.id === id)?.data)
   .filter((s) => s !== undefined);

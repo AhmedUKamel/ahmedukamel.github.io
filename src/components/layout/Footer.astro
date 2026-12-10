@@ -1,5 +1,5 @@
 ---
-import { getCollection } from 'astro:content';
+import { getSocials } from '../../lib/get-socials';
 import { getProfile } from '../../lib/localized';
 import { SITE_NAME, REPO_URL } from '../../lib/site';
 import { INTL, getLocale, localePath, useT } from '../../lib/i18n';
@@ -7,7 +7,7 @@ import { lastUpdated } from '../../lib/build-info';
 import { getPosts } from '../../lib/posts';
 import Icon from '../ui/Icon.astro';
 
-const socials = await getCollection('socials');
+const socials = await getSocials();
 const hasPosts = (await getPosts()).length > 0;
 const locale = getLocale(Astro);
 const t = useT(locale);

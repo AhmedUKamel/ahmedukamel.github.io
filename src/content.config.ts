@@ -3,6 +3,7 @@ import { z } from 'astro/zod';
 import { file, glob } from 'astro/loaders';
 import { yearMonth } from './lib/year-month';
 import { pinnedSchema } from './lib/pinned';
+import { SOCIAL_CATEGORIES } from './lib/socials';
 
 const experience = defineCollection({
   loader: file('src/data/experience.json'),
@@ -62,6 +63,8 @@ const socials = defineCollection({
   schema: z.object({
     id: z.string(),
     label: z.string(),
+    /** Links are grouped by category (in `SOCIAL_CATEGORIES` order), then kept in file order. */
+    category: z.enum(SOCIAL_CATEGORIES),
     url: z.url(),
     icon: z.string(),
     handle: z.string().optional(),

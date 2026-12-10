@@ -1,5 +1,5 @@
 ---
-import { getCollection } from 'astro:content';
+import { getSocials } from '../../lib/get-socials';
 import { sections } from '../../lib/sections';
 import { getPosts } from '../../lib/posts';
 import { getLocale, localePath, translatedPath, useT } from '../../lib/i18n';
@@ -11,7 +11,7 @@ const t = useT(locale);
 const other = locale === 'ar' ? 'en' : 'ar';
 const profile = getProfile(locale);
 const projects = (await getProjects(locale)).sort((a, b) => b.data.order - a.data.order);
-const socials = await getCollection('socials');
+const socials = await getSocials();
 const posts = await getPosts();
 
 // Serialised at build time; no runtime fetch.

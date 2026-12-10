@@ -1,5 +1,5 @@
 ---
-import { getCollection } from 'astro:content';
+import { getSocials } from '../../lib/get-socials';
 import ThemeToggle from './ThemeToggle.astro';
 import Icon from '../ui/Icon.astro';
 import Button from '../ui/Button.astro';
@@ -10,7 +10,7 @@ import { getLocale, localePath, translatedPath, useT } from '../../lib/i18n';
 
 const links = sections.filter((s) => s.nav === true);
 const cta = sections.find((s) => s.nav === 'cta');
-const socials = await getCollection('socials');
+const socials = await getSocials();
 const hasPosts = (await getPosts()).length > 0;
 const path = Astro.url.pathname;
 const onWriting = path.startsWith('/writing');

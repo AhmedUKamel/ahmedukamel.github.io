@@ -1,5 +1,5 @@
 ---
-import { getCollection } from 'astro:content';
+import { getSocials } from '../../lib/get-socials';
 import { getProfile } from '../../lib/localized';
 import { getLocale, useT } from '../../lib/i18n';
 import { SITE_URL } from '../../lib/site';
@@ -11,7 +11,7 @@ import Icon from '../ui/Icon.astro';
 const locale = getLocale(Astro);
 const t = useT(locale);
 const profile = getProfile(locale);
-const socials = await getCollection('socials');
+const socials = await getSocials();
 const linkedin = socials.find((s) => s.id === 'linkedin')?.data;
 
 // Web3Forms access keys are public-safe by design. Without one the form degrades to a mailto hand-off.

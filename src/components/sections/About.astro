@@ -1,5 +1,5 @@
 ---
-import { getCollection } from 'astro:content';
+import { getSocials } from '../../lib/get-socials';
 import { Image } from 'astro:assets';
 import { getEducation, getProfile } from '../../lib/localized';
 import { getLocale, useT } from '../../lib/i18n';
@@ -11,7 +11,7 @@ const locale = getLocale(Astro);
 const t = useT(locale);
 const profile = getProfile(locale);
 const education = await getEducation(locale);
-const socials = await getCollection('socials');
+const socials = await getSocials();
 const currently = profile.currently;
 ---
 

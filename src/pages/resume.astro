@@ -3,6 +3,7 @@
 // Print stylesheet → A4, single column, black on white. `scripts/build-resume-pdf.mjs` prints this page.
 import '../styles/global.css';
 import { getCollection } from 'astro:content';
+import { getSocials } from '../lib/get-socials';
 import Seo from '../components/seo/Seo.astro';
 import { profile } from '../lib/profile';
 import { formatRange } from '../lib/dates';
@@ -15,7 +16,7 @@ const education = (await getCollection('education')).sort((a, b) =>
   b.data.start.localeCompare(a.data.start),
 );
 const skills = (await getCollection('skills')).sort((a, b) => a.data.order - b.data.order);
-const socials = await getCollection('socials');
+const socials = await getSocials();
 
 const bare = (url: string) => url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
 const contact = [

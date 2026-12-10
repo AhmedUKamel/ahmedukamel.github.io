@@ -2,6 +2,7 @@
   {
     "id": "github",
     "label": "GitHub",
+    "category": "code",
     "url": "https://github.com/AhmedUKamel",
     "icon": "simple-icons:github",
     "handle": "AhmedUKamel",
@@ -10,51 +11,66 @@
   {
     "id": "linkedin",
     "label": "LinkedIn",
+    "category": "social",
     "url": "https://www.linkedin.com/in/ahmedukamel",
     "icon": "simple-icons:linkedin",
     "handle": "ahmedukamel",
     "showInHero": true
   },
   {
-    "id": "youtube",
-    "label": "YouTube",
-    "url": "https://www.youtube.com/@ahmedukamel",
-    "icon": "simple-icons:youtube",
+    "id": "x",
+    "label": "X",
+    "category": "social",
+    "url": "https://x.com/ahmedukamel",
+    "icon": "simple-icons:x",
     "handle": "ahmedukamel"
   },
   {
     "id": "telegram",
     "label": "Telegram",
+    "category": "social",
     "url": "https://t.me/ahmedukamel",
     "icon": "simple-icons:telegram",
     "handle": "ahmedukamel"
   },
   {
-    "id": "codeforces",
-    "label": "Codeforces",
-    "url": "https://codeforces.com/profile/AhmedUKamel",
-    "icon": "simple-icons:codeforces",
-    "handle": "AhmedUKamel"
-  },
-  {
-    "id": "leetcode",
-    "label": "LeetCode",
-    "url": "https://leetcode.com/ahmedukamel",
-    "icon": "simple-icons:leetcode",
-    "handle": "ahmedukamel"
-  },
-  {
-    "id": "hackerrank",
-    "label": "HackerRank",
-    "url": "https://www.hackerrank.com/profile/ahmedukamel",
-    "icon": "simple-icons:hackerrank",
+    "id": "youtube",
+    "label": "YouTube",
+    "category": "content",
+    "url": "https://www.youtube.com/@ahmedukamel",
+    "icon": "simple-icons:youtube",
     "handle": "ahmedukamel"
   },
   {
     "id": "devto",
     "label": "DEV.to",
+    "category": "content",
     "url": "https://dev.to/ahmedukamel",
     "icon": "simple-icons:devdotto",
+    "handle": "ahmedukamel"
+  },
+  {
+    "id": "codeforces",
+    "label": "Codeforces",
+    "category": "problem-solving",
+    "url": "https://codeforces.com/profile/AhmedUKamel",
+    "icon": "simple-icons:codeforces",
+    "handle": "AhmedUKamel"
+  },
+  {
+    "id": "hackerrank",
+    "label": "HackerRank",
+    "category": "problem-solving",
+    "url": "https://www.hackerrank.com/profile/ahmedukamel",
+    "icon": "simple-icons:hackerrank",
+    "handle": "ahmedukamel"
+  },
+  {
+    "id": "leetcode",
+    "label": "LeetCode",
+    "category": "problem-solving",
+    "url": "https://leetcode.com/ahmedukamel",
+    "icon": "simple-icons:leetcode",
     "handle": "ahmedukamel"
   }
 ]

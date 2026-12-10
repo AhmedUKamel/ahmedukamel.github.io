@@ -1,4 +1,5 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
+import { getSocials } from './get-socials';
 import { profile } from './profile';
 import { localePath, useT, type Locale } from './i18n';
 import { SITE_NAME, SITE_URL, absoluteUrl } from './site';
@@ -10,7 +11,7 @@ export async function homeGraph(buildDate = new Date(), locale: Locale = 'en') {
   // The Person entity stays in English: one stable @id, with the same data in every language.
   const homeUrl = `${SITE_URL}${localePath('/', locale) === '/' ? '' : localePath('/', locale)}`;
   const [socials, experience, education] = await Promise.all([
-    getCollection('socials'),
+    getSocials(),
     getCollection('experience'),
     getCollection('education'),
   ]);
