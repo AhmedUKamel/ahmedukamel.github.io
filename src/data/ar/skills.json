@@ -53,6 +53,19 @@
         "Strategic Roadmap Planning": "تخطيط خارطة الطريق الاستراتيجية",
         "AI-assisted Engineering (Claude Code)": "الهندسة بمساعدة الذكاء الاصطناعي (Claude Code)"
       }
+    },
+    "ecommerce-web-ops": {
+      "label": "التجارة الإلكترونية وتشغيل المواقع",
+      "items": {
+        "Cloudflare (DNS, SSL, Redirects)": "Cloudflare (DNS وSSL وإعادة التوجيه)",
+        "Conversion Rate Optimization (CRO)": "تحسين معدل التحويل (CRO)",
+        "Configuration as Code": "الإعدادات ككود",
+        "Headless Chrome Automation & QA": "أتمتة واختبار بمتصفح Chrome بدون واجهة",
+        "EasyOrders Platform & API": "منصة EasyOrders وواجهتها البرمجية",
+        "Storefront Theming (JS/CSS)": "تخصيص واجهة المتجر (JS/CSS)",
+        "ImageMagick Media Pipelines": "خطوط إنتاج الوسائط بـ ImageMagick",
+        "Arabic / RTL UX": "تجربة المستخدم العربية / RTL"
+      }
     }
   }
 }

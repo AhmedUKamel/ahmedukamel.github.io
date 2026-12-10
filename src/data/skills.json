@@ -8,6 +8,7 @@
       { "name": "JavaScript", "primary": true },
       { "name": "Java", "primary": true },
       { "name": "SQL", "primary": true },
+      { "name": "Python", "primary": false },
       { "name": "Bash/Shell", "primary": false }
     ]
   },
@@ -116,9 +117,24 @@
     ]
   },
   {
+    "id": "ecommerce-web-ops",
+    "label": "E-commerce & Web Operations",
+    "order": 9,
+    "items": [
+      { "name": "Cloudflare (DNS, SSL, Redirects)", "primary": true },
+      { "name": "Conversion Rate Optimization (CRO)", "primary": true },
+      { "name": "Configuration as Code", "primary": true },
+      { "name": "Headless Chrome Automation & QA", "primary": false },
+      { "name": "EasyOrders Platform & API", "primary": false },
+      { "name": "Storefront Theming (JS/CSS)", "primary": false },
+      { "name": "ImageMagick Media Pipelines", "primary": false },
+      { "name": "Arabic / RTL UX", "primary": false }
+    ]
+  },
+  {
     "id": "tools-leadership",
     "label": "Tools & Leadership",
-    "order": 9,
+    "order": 10,
     "items": [
       { "name": "Git", "primary": true },
       { "name": "GitHub/GitLab", "primary": true },
