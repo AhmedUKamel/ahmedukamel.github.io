@@ -16,6 +16,7 @@ Implementation specs for rebuilding the portfolio at `ahmedukamel.me` into a fas
 | 5 | [Accessibility](./phase-5-accessibility.md) | WCAG 2.2 AA conformance | 2, 3 | 0.5 day |
 | 6 | [Quality Gates & CI](./phase-6-quality-ci.md) | Lint, type-check, Lighthouse CI, link check, analytics | 0 | 0.5 day |
 | 7 | [Optional Extensions](./phase-7-extensions.md) | Blog, /uses, GitHub strip, Arabic/RTL | 1–6 | as needed |
+| 8 | [RED Line project, experience & skills](./phase-8-redline-wear.md) | Open-source case study, Experience entry, skills; history cleanup | 7, RedLine publish | 0.5–1 day |
 
 Recommended execution order: **0 → 1 → 2 → 4 → (3, 5, 6 as one polish pass) → 7**.
 
