@@ -91,7 +91,7 @@ jobs:
           # Root-relative links resolve against dist/. Absolute production URLs are skipped: new pages
           # (and their OG images) are not live until after the deploy this job gates.
           args: >-
-            --no-progress --exclude-mail --accept 200,206,429
+            --no-progress --accept 200,206,429
             --root-dir ${{ github.workspace }}/dist
             --exclude '^https://ahmedukamel\.me'
             'dist/**/*.html'
