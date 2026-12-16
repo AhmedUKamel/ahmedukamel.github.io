@@ -40,7 +40,7 @@ jobs:
       # Also renders the résumé PDF from /resume so it can never drift from the site data.
       - run: pnpm exec playwright install --with-deps chromium
       - run: pnpm resume:pdf --strict
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: dist
 
